@@ -1,0 +1,286 @@
+{
+    "key": "falak-hero-slider",
+    "path": "home.enhanced-slider",
+    "title": {
+        "ar": "صور متحركة",
+        "en": "Hero Slider"
+    },
+    "icon": "image-carousel-line",
+    "preview": "images/sections/enhanced-slider.png",
+    "is_default": true,
+    "default_sort": 10,
+    "areas": [
+        "home"
+    ],
+    "fields": [
+        {
+            "id": "slides",
+            "type": "collection",
+            "format": "collection",
+            "label": {
+                "ar": "الصور",
+                "en": "Slides"
+            },
+            "item_label": {
+                "ar": "صورة",
+                "en": "Slide"
+            },
+            "required": true,
+            "minLength": 1,
+            "maxLength": 10,
+            "value": [
+                {
+                    "slides.image": "/theme-assets/falak-theme-2026/1.0.0/images/slider-placeholder-1600x559.png",
+                    "slides.title": { "ar": "", "en": "" },
+                    "slides.description": { "ar": "", "en": "" }
+                }
+            ],
+            "fields": [
+                {
+                    "id": "slides.image",
+                    "type": "string",
+                    "format": "image",
+                    "label": {
+                        "ar": "صورة البنر",
+                        "en": "Banner image"
+                    },
+                    "description": {
+                        "ar": "المقاس المناسب 1400×580 بكسل. تظهر كلقطة أولية إن أُضيف فيديو",
+                        "en": "Recommended size 1400x580 px. Shown as the poster when a video is added"
+                    },
+                    "required": true
+                },
+                {
+                    "id": "slides.image_mobile",
+                    "type": "string",
+                    "format": "image",
+                    "label": {
+                        "ar": "صورة البنر للجوال",
+                        "en": "Banner image (mobile)"
+                    },
+                    "description": {
+                        "ar": "اختياري. صورة مربعة تُعرض على الجوال بدل الصورة الأساسية، المقاس المناسب 450×450 بكسل",
+                        "en": "Optional. A square image shown on phones instead of the main one, recommended 450x450 px"
+                    },
+                    "required": false
+                },
+                {
+                    "id": "slides.video",
+                    "type": "string",
+                    "format": "video",
+                    "label": {
+                        "ar": "فيديو الخلفية",
+                        "en": "Background video"
+                    },
+                    "description": {
+                        "ar": "اختياري. يُعرض بدلاً من الصورة ويعمل صامتاً بشكل متكرر، وتبقى الصورة كلقطة أولية له",
+                        "en": "Optional. Plays muted on a loop instead of the image, which stays as its poster"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "slides.video_mobile",
+                    "type": "string",
+                    "format": "video",
+                    "label": {
+                        "ar": "فيديو الخلفية للجوال",
+                        "en": "Background video (mobile)"
+                    },
+                    "description": {
+                        "ar": "اختياري. نسخة عمودية أو أخف تُعرض على الجوال بدل الفيديو الأساسي",
+                        "en": "Optional. A portrait or lighter file shown on phones instead of the main video"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "slides.title",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "عنوان رئيسي",
+                        "en": "Main title"
+                    },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 100
+                },
+                {
+                    "id": "slides.description",
+                    "type": "string",
+                    "format": "textarea",
+                    "label": {
+                        "ar": "نص إضافي",
+                        "en": "Description"
+                    },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "slides.button_text",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "نص الزر",
+                        "en": "Button label"
+                    },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 40
+                },
+                {
+                    "id": "slides.button_url",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "رابط الزر",
+                        "en": "Button link"
+                    },
+                    "required": false,
+                    "maxLength": 255,
+                    "conditions": [
+                        {
+                            "id": "slides.button_text",
+                            "operation": "not_empty"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "autoplay",
+            "type": "boolean",
+            "format": "switch",
+            "label": {
+                "ar": "تقديم الشرائح تلقائياً",
+                "en": "Advance slides automatically"
+            },
+            "description": {
+                "ar": "توقف الحركة عند تفاعل المتسوق مع الشريط، وتُعطّل تماماً لمن فعّل تقليل الحركة في نظامه.",
+                "en": "A shopper who interacts with the slider stops it. Motion is disabled entirely for anyone who has asked their system to reduce it."
+            },
+            "value": true
+        },
+        {
+            "id": "autoplay_speed",
+            "type": "string",
+            "format": "dropdown-list",
+            "label": {
+                "ar": "مدة عرض الشريحة",
+                "en": "Seconds per slide"
+            },
+            "value": "5000",
+            "options": [
+                {
+                    "value": "3000",
+                    "label": {
+                        "ar": "٣ ثوانٍ",
+                        "en": "3 seconds"
+                    }
+                },
+                {
+                    "value": "5000",
+                    "label": {
+                        "ar": "٥ ثوانٍ",
+                        "en": "5 seconds"
+                    }
+                },
+                {
+                    "value": "8000",
+                    "label": {
+                        "ar": "٨ ثوانٍ",
+                        "en": "8 seconds"
+                    }
+                },
+                {
+                    "value": "12000",
+                    "label": {
+                        "ar": "١٢ ثانية",
+                        "en": "12 seconds"
+                    }
+                }
+            ],
+            "conditions": [
+                {
+                    "id": "autoplay",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "id": "show_arrows",
+            "type": "boolean",
+            "format": "switch",
+            "label": {
+                "ar": "إظهار الأسهم",
+                "en": "Show arrows"
+            },
+            "value": true
+        },
+        {
+            "id": "show_dots",
+            "type": "boolean",
+            "format": "switch",
+            "label": {
+                "ar": "إظهار النقاط",
+                "en": "Show dots"
+            },
+            "value": true
+        }
+    ],
+    "styleable": [
+        {
+            "id": "slide_content",
+            "label": {
+                "ar": "صندوق محتوى الشريحة",
+                "en": "Slide content box"
+            },
+            "properties": [
+                "max_width",
+                "align_self",
+                "text_align",
+                "padding_block",
+                "padding_inline",
+                "background_color",
+                "border_radius",
+                "border_width",
+                "border_color"
+            ]
+        },
+        {
+            "id": "slide_title",
+            "label": {
+                "ar": "عنوان الشريحة",
+                "en": "Slide title"
+            }
+        },
+        {
+            "id": "slide_text",
+            "label": {
+                "ar": "نص الشريحة",
+                "en": "Slide text"
+            }
+        },
+        {
+            "id": "slide_button",
+            "label": {
+                "ar": "زر الشريحة",
+                "en": "Slide button"
+            },
+            "properties": [
+                "font_size",
+                "font_weight",
+                "color",
+                "background_color",
+                "border_radius",
+                "border_width",
+                "border_color",
+                "padding_block",
+                "padding_inline",
+                "align_self"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+{#
+    Return page for online payment gateways. The component reads
+    ?order_number=… from the URL, verifies with the platform and moves on.
+
+    A declined or cancelled payment does not stop here: app.js listens for
+    the component's verdict on the bus and sends the shopper to the order
+    page (order-url below), whose banner and "Retry payment" button cover
+    the failed case. Pending and success keep the component's own flow.
+#}
+{% extends "layouts.master" %}
+
+{% block title %}{{ trans('checkout.payment_status') }} — {{ store.name }}{% endblock %}
+
+{% block content %}
+    <div class="container payment-status-page">
+        <falak-payment-status thank-you-url="/thank-you/{order}" checkout-url="/checkout"
+                              order-url="/customer/orders/{order}"></falak-payment-status>
+    </div>
+{% endblock %}

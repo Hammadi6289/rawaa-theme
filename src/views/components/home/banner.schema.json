@@ -1,0 +1,135 @@
+{
+    "key": "falak-banner",
+    "path": "home.banner",
+    "title": {
+        "ar": "بنر ترويجي",
+        "en": "Promo Banner"
+    },
+    "icon": "image-line",
+    "preview": "images/sections/banner.png",
+    "is_default": false,
+    "areas": [
+        "home",
+        "pages"
+    ],
+    "styleable": [
+        {
+            "id": "content",
+            "label": {
+                "ar": "صندوق المحتوى",
+                "en": "Content box"
+            },
+            "properties": [
+                "max_width",
+                "align_self",
+                "text_align",
+                "padding_block",
+                "padding_inline",
+                "background_color",
+                "border_radius"
+            ]
+        },
+        {
+            "id": "title",
+            "label": {
+                "ar": "العنوان",
+                "en": "Title"
+            }
+        },
+        {
+            "id": "description",
+            "label": {
+                "ar": "الوصف",
+                "en": "Description"
+            }
+        },
+        {
+            "id": "button_text",
+            "label": {
+                "ar": "الزر",
+                "en": "Button"
+            },
+            "properties": [
+                "font_size",
+                "font_weight",
+                "color",
+                "background_color",
+                "border_radius",
+                "border_width",
+                "border_color",
+                "padding_block",
+                "padding_inline",
+                "align_self"
+            ]
+        }
+    ],
+    "fields": [
+        {
+            "id": "image",
+            "type": "string",
+            "format": "image",
+            "label": {
+                "ar": "صورة الخلفية",
+                "en": "Background image"
+            },
+            "description": {
+                "ar": "المقاس المناسب 1200×340 بكسل",
+                "en": "Recommended size 1200x340 px"
+            },
+            "required": true
+        },
+        {
+            "id": "title",
+            "type": "string",
+            "format": "text",
+            "label": {
+                "ar": "العنوان",
+                "en": "Title"
+            },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 100
+        },
+        {
+            "id": "description",
+            "type": "string",
+            "format": "textarea",
+            "label": {
+                "ar": "الوصف",
+                "en": "Description"
+            },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 255
+        },
+        {
+            "id": "button_text",
+            "type": "string",
+            "format": "text",
+            "label": {
+                "ar": "نص الزر",
+                "en": "Button label"
+            },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 40
+        },
+        {
+            "id": "button_url",
+            "type": "string",
+            "format": "text",
+            "label": {
+                "ar": "رابط الزر",
+                "en": "Button link"
+            },
+            "required": false,
+            "maxLength": 255,
+            "conditions": [
+                {
+                    "id": "button_text",
+                    "operation": "not_empty"
+                }
+            ]
+        }
+    ]
+}

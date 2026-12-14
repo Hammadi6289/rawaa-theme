@@ -1,0 +1,954 @@
+{
+    "name": {
+        "ar": "رواعة",
+        "en": "Rawaa"
+    },
+    "slug": "rawaa-theme",
+    "version": "1.0.0",
+    "author": "Muhammad Hammad",
+    "author_email": "m.hammad@serajj.sa",
+    "support_url": null,
+    "description": {
+        "ar": "ثيم رواعة للأزياء الفاخرة والراقية لمنصة فلك كارت",
+        "en": "Rawaa luxury fashion storefront theme for Falak Cart"
+    },
+    "features": [
+        "fonts",
+        "color",
+        "breadcrumb",
+        "section-styles"
+    ],
+    "compatibility": {
+        "platform_min": "1.0.0",
+        "platform_max": null
+    },
+    "settings": [
+        {
+            "group": "maintenance",
+            "name": {
+                "ar": "إشعار الصيانة",
+                "en": "Maintenance notice"
+            },
+            "icon": "alert-triangle-line",
+            "fields": [
+                {
+                    "id": "maintenance_enabled",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "تفعيل إشعار الصيانة",
+                        "en": "Show a maintenance notice"
+                    },
+                    "description": {
+                        "ar": "شريط بارز أعلى كل صفحة — للصيانة المجدولة أو إيقاف الطلبات مؤقتًا",
+                        "en": "A prominent bar at the top of every page — for scheduled maintenance or a temporary pause on orders"
+                    },
+                    "value": false
+                },
+                {
+                    "id": "maintenance_title",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "العنوان",
+                        "en": "Title"
+                    },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 80
+                },
+                {
+                    "id": "maintenance_message",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "نص الإشعار",
+                        "en": "Notice text"
+                    },
+                    "description": {
+                        "ar": "مثال: المتجر تحت الصيانة المجدولة، سنعود قريبًا",
+                        "en": "Example: The store is under scheduled maintenance, we'll be back soon"
+                    },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 200
+                },
+                {
+                    "id": "maintenance_dismissible",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "السماح للزائر بإغلاق الإشعار",
+                        "en": "Let visitors dismiss the notice"
+                    },
+                    "value": false
+                }
+            ]
+        },
+        {
+            "group": "announcement",
+            "name": {
+                "ar": "شريط الإعلانات",
+                "en": "Announcement bar"
+            },
+            "icon": "megaphone-line",
+            "fields": [
+                {
+                    "id": "announcement_enabled",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "تفعيل شريط الإعلانات",
+                        "en": "Show the announcement bar"
+                    },
+                    "description": {
+                        "ar": "شريط أعلى المتجر لعرض العروض والتنبيهات",
+                        "en": "A strip at the very top of your store for promos and notices"
+                    },
+                    "value": false
+                },
+                {
+                    "id": "announcement_text",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "نص الإعلان",
+                        "en": "Announcement text"
+                    },
+                    "description": {
+                        "ar": "مثال: شحن مجاني للطلبات فوق 200 ريال",
+                        "en": "Example: Free shipping on orders over 200 SAR"
+                    },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 120
+                },
+                {
+                    "id": "announcement_link",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "رابط الإعلان",
+                        "en": "Announcement link"
+                    },
+                    "description": {
+                        "ar": "اختياري — يفتح عند الضغط على الشريط",
+                        "en": "Optional — opens when the bar is clicked"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "announcement_dismissible",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "السماح للزائر بإغلاق الشريط",
+                        "en": "Let visitors dismiss the bar"
+                    },
+                    "value": true
+                }
+            ]
+        },
+        {
+            "group": "header",
+            "name": {
+                "ar": "خيارات أعلى الصفحة",
+                "en": "Top of page options"
+            },
+            "icon": "layout-top-line",
+            "fields": [
+                {
+                    "id": "page_loader_enabled",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "شاشة التحميل",
+                        "en": "Loading screen"
+                    },
+                    "description": {
+                        "ar": "تُعرض علامة المتجر أثناء تحميل الصفحة بدل شاشة بيضاء. تختفي تلقائيًا خلال ثانيتين ونصف كحد أقصى.",
+                        "en": "Shows the store mark while a page loads instead of a blank screen. Clears itself within 2.5 seconds at the latest."
+                    },
+                    "value": true
+                },
+                {
+                    "id": "header_is_sticky",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "تثبيت القائمة الرئيسية أعلى الصفحة عند التمرير",
+                        "en": "Keep the main menu fixed at the top when scrolling"
+                    },
+                    "description": {
+                        "ar": "يُنصح بإلغاء تفعيلها في حال وجود عناصر كثيرة في القائمة",
+                        "en": "Recommended off if the menu has many items"
+                    },
+                    "value": true
+                },
+                {
+                    "id": "topnav_is_dark",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "شريط علوي داكن",
+                        "en": "Dark top bar"
+                    },
+                    "value": false
+                },
+                {
+                    "id": "topnav_links",
+                    "type": "collection",
+                    "format": "collection",
+                    "label": {
+                        "ar": "روابط القائمة الافتراضية",
+                        "en": "Starter menu links"
+                    },
+                    "description": {
+                        "ar": "تظهر في القائمة الرئيسية قبل قائمتك من شاشة القوائم. أوقف «إظهار الرابط» لإخفاء أي رابط",
+                        "en": "Shown in the main menu ahead of your own menu from the Menus screen. Turn off \"Show this link\" to hide one"
+                    },
+                    "item_label": { "ar": "رابط", "en": "Link" },
+                    "maxLength": 5,
+                    "fields": [
+                        {
+                            "id": "topnav_links.label",
+                            "type": "string",
+                            "format": "text",
+                            "label": { "ar": "الاسم", "en": "Label" },
+                            "multilanguage": true,
+                            "required": true,
+                            "maxLength": 40
+                        },
+                        {
+                            "id": "topnav_links.url",
+                            "type": "string",
+                            "format": "text",
+                            "label": { "ar": "الرابط", "en": "Link" },
+                            "description": { "ar": "مثال: /products أو /about", "en": "Example: /products or /about" },
+                            "required": true,
+                            "maxLength": 255
+                        },
+                        {
+                            "id": "topnav_links.visible",
+                            "type": "boolean",
+                            "format": "switch",
+                            "label": { "ar": "إظهار الرابط", "en": "Show this link" },
+                            "value": true
+                        }
+                    ],
+                    "value": [
+                        {
+                            "topnav_links.label": { "ar": "الرئيسية", "en": "Home" },
+                            "topnav_links.url": "/",
+                            "topnav_links.visible": true
+                        },
+                        {
+                            "topnav_links.label": { "ar": "المنتجات", "en": "Products" },
+                            "topnav_links.url": "/products",
+                            "topnav_links.visible": true
+                        },
+                        {
+                            "topnav_links.label": { "ar": "المدونة", "en": "Blog" },
+                            "topnav_links.url": "/blogs",
+                            "topnav_links.visible": true
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "group": "footer",
+            "name": {
+                "ar": "خيارات أسفل الصفحة",
+                "en": "Bottom of page options"
+            },
+            "icon": "layout-bottom-line",
+            "fields": [
+                {
+                    "id": "footer_is_dark",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "الوضع الداكن للفوتر",
+                        "en": "Dark footer"
+                    },
+                    "value": false
+                },
+                {
+                    "id": "footer_about",
+                    "type": "string",
+                    "format": "textarea",
+                    "label": {
+                        "ar": "نبذة عن المتجر",
+                        "en": "About the store"
+                    },
+                    "description": {
+                        "ar": "نص قصير يظهر أسفل اسم المتجر في الفوتر",
+                        "en": "A short line shown under the store name in the footer"
+                    },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 200
+                },
+                {
+                    "id": "footer_newsletter_enabled",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "إظهار نموذج النشرة البريدية",
+                        "en": "Show the newsletter sign-up"
+                    },
+                    "description": {
+                        "ar": "صف في أعلى الفوتر لجمع البريد الإلكتروني",
+                        "en": "A row at the top of the footer for collecting email addresses"
+                    },
+                    "value": true
+                },
+                {
+                    "id": "footer_newsletter_title",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "عنوان النشرة البريدية",
+                        "en": "Newsletter heading"
+                    },
+                    "description": {
+                        "ar": "اتركه فارغاً لاستخدام النص الافتراضي للقالب",
+                        "en": "Leave empty to use the theme default"
+                    },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 120
+                },
+                {
+                    "id": "footer_phone",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "رقم التواصل",
+                        "en": "Contact phone"
+                    },
+                    "description": {
+                        "ar": "مثال: +9665xxxxxxxx — يظهر في الفوتر كرابط اتصال",
+                        "en": "Example: +9665xxxxxxxx — shown in the footer as a call link"
+                    },
+                    "required": false,
+                    "maxLength": 30
+                },
+                {
+                    "id": "footer_email",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "البريد الإلكتروني للتواصل",
+                        "en": "Contact email"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "footer_newsletter_text",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "نص النشرة البريدية",
+                        "en": "Newsletter subtitle"
+                    },
+                    "description": {
+                        "ar": "سطر قصير تحت العنوان داخل بطاقة النشرة",
+                        "en": "A short line under the heading inside the newsletter card"
+                    },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 160
+                },
+                {
+                    "id": "footer_commercial_registry",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "رقم السجل التجاري",
+                        "en": "Commercial Registry number"
+                    },
+                    "description": {
+                        "ar": "يظهر في شارة «السجل التجاري» أسفل الصفحة. اتركه فارغاً لاستخدام الرقم المسجّل في الإعدادات الأساسية",
+                        "en": "Shown in the Commercial Registry badge at the bottom of the page. Leave empty to use the number from Basic settings"
+                    },
+                    "required": false,
+                    "maxLength": 40
+                },
+                {
+                    "id": "footer_business_center",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "رقم المركز السعودي للأعمال",
+                        "en": "Saudi Business Center number"
+                    },
+                    "description": {
+                        "ar": "يظهر في شارة «المركز السعودي للأعمال». اتركه فارغاً لاستخدام الرقم المسجّل في الإعدادات الأساسية",
+                        "en": "Shown in the Saudi Business Center badge. Leave empty to use the number from Basic settings"
+                    },
+                    "required": false,
+                    "maxLength": 40
+                },
+                {
+                    "id": "footer_freelance_licence",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "رقم وثيقة العمل الحر",
+                        "en": "Freelance licence number"
+                    },
+                    "description": {
+                        "ar": "يظهر في شارة «وثيقة العمل الحر». اتركه فارغاً لاستخدام الرقم المسجّل في الإعدادات الأساسية",
+                        "en": "Shown in the Freelance licence badge. Leave empty to use the number from Basic settings"
+                    },
+                    "required": false,
+                    "maxLength": 40
+                },
+                {
+                    "id": "footer_vat_certificate",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "رقم شهادة ضريبة القيمة المضافة",
+                        "en": "VAT Certificate number"
+                    },
+                    "description": {
+                        "ar": "يظهر في شارة «شهادة ضريبة القيمة المضافة». اتركه فارغاً لاستخدام الرقم المسجّل في الإعدادات الأساسية",
+                        "en": "Shown in the VAT Certificate badge. Leave empty to use the number from Basic settings"
+                    },
+                    "required": false,
+                    "maxLength": 40
+                },
+                {
+                    "id": "footer_app_ios",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "رابط التطبيق — App Store",
+                        "en": "App Store link"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "footer_app_android",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "رابط التطبيق — Google Play",
+                        "en": "Google Play link"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "footer_apps_text",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "وصف تحميل التطبيق",
+                        "en": "App download subtitle"
+                    },
+                    "description": {
+                        "ar": "سطر قصير أسفل عنوان تحميل التطبيق",
+                        "en": "A short line under the app download heading"
+                    },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 120
+                },
+                {
+                    "id": "footer_more_links_title",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "عنوان عمود الروابط المفيدة",
+                        "en": "Useful Links heading"
+                    },
+                    "description": {
+                        "ar": "عنوان العمود الثاني من الروابط — مثل «معلومات» أو «السياسات»",
+                        "en": "The heading over the second links column — e.g. Information, or Policies"
+                    },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 40,
+                    "value": {
+                        "ar": "روابط مفيدة",
+                        "en": "Useful Links"
+                    }
+                },
+                {
+                    "id": "footer_more_links",
+                    "type": "collection",
+                    "format": "collection",
+                    "label": {
+                        "ar": "روابط مفيدة",
+                        "en": "Useful Links"
+                    },
+                    "description": {
+                        "ar": "عمود روابط ثانٍ بجانب الروابط السريعة — السياسات، الصفحات، أو أي رابط آخر",
+                        "en": "A second links column beside Quick links — policies, pages, or any other link"
+                    },
+                    "item_label": {
+                        "ar": "رابط",
+                        "en": "Link"
+                    },
+                    "maxLength": 8,
+                    "fields": [
+                        {
+                            "id": "footer_more_links.label",
+                            "type": "string",
+                            "format": "text",
+                            "label": {
+                                "ar": "الاسم",
+                                "en": "Label"
+                            },
+                            "multilanguage": true,
+                            "required": true,
+                            "maxLength": 40
+                        },
+                        {
+                            "id": "footer_more_links.url",
+                            "type": "string",
+                            "format": "page-link",
+                            "label": {
+                                "ar": "الرابط",
+                                "en": "Link"
+                            },
+                            "description": {
+                                "ar": "اكتب رابطاً، أو اختر صفحة منشورة من القائمة",
+                                "en": "Type a link, or pick a published page from the list"
+                            },
+                            "required": true,
+                            "maxLength": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "footer_legal_links",
+                    "type": "collection",
+                    "format": "collection",
+                    "label": {
+                        "ar": "روابط السياسات",
+                        "en": "Policy links"
+                    },
+                    "description": {
+                        "ar": "تظهر في الصف الأخير من التذييل بجانب حقوق النشر — سياسة الخصوصية، الشروط والأحكام، الاسترجاع",
+                        "en": "Shown in the footer's last row beside the copyright — privacy policy, terms, returns"
+                    },
+                    "item_label": {
+                        "ar": "رابط",
+                        "en": "Link"
+                    },
+                    "maxLength": 5,
+                    "fields": [
+                        {
+                            "id": "footer_legal_links.label",
+                            "type": "string",
+                            "format": "text",
+                            "label": {
+                                "ar": "الاسم",
+                                "en": "Label"
+                            },
+                            "multilanguage": true,
+                            "required": true,
+                            "maxLength": 40
+                        },
+                        {
+                            "id": "footer_legal_links.url",
+                            "type": "string",
+                            "format": "text",
+                            "label": {
+                                "ar": "الرابط",
+                                "en": "Link"
+                            },
+                            "description": {
+                                "ar": "مثال: /return-policy",
+                                "en": "Example: /return-policy"
+                            },
+                            "required": true,
+                            "maxLength": 255
+                        }
+                    ]
+                },
+                {
+                    "id": "footer_links",
+                    "type": "collection",
+                    "format": "collection",
+                    "label": {
+                        "ar": "روابط سريعة",
+                        "en": "Quick links"
+                    },
+                    "description": {
+                        "ar": "الروابط في عمود «روابط سريعة». تبدأ بصفحات المتجر الأساسية — عدّلها أو احذفها أو أضف غيرها",
+                        "en": "The links in the Quick links column. Starts with the store's core pages — edit, remove or add to them"
+                    },
+                    "item_label": {
+                        "ar": "رابط",
+                        "en": "Link"
+                    },
+                    "maxLength": 8,
+                    "fields": [
+                        {
+                            "id": "footer_links.label",
+                            "type": "string",
+                            "format": "text",
+                            "label": {
+                                "ar": "الاسم",
+                                "en": "Label"
+                            },
+                            "multilanguage": true,
+                            "required": true,
+                            "maxLength": 40
+                        },
+                        {
+                            "id": "footer_links.url",
+                            "type": "string",
+                            "format": "page-link",
+                            "label": {
+                                "ar": "الرابط",
+                                "en": "Link"
+                            },
+                            "description": {
+                                "ar": "اكتب رابطاً، أو اختر صفحة منشورة من القائمة",
+                                "en": "Type a link, or pick a published page from the list"
+                            },
+                            "required": true,
+                            "maxLength": 200
+                        }
+                    ],
+                    "value": [
+                        {
+                            "footer_links.label": {
+                                "ar": "الرئيسية",
+                                "en": "Home"
+                            },
+                            "footer_links.url": "/"
+                        },
+                        {
+                            "footer_links.label": {
+                                "ar": "المنتجات",
+                                "en": "Products"
+                            },
+                            "footer_links.url": "/products"
+                        },
+                        {
+                            "footer_links.label": {
+                                "ar": "سلة التسوق",
+                                "en": "Cart"
+                            },
+                            "footer_links.url": "/cart"
+                        },
+                        {
+                            "footer_links.label": {
+                                "ar": "حسابي",
+                                "en": "My account"
+                            },
+                            "footer_links.url": "/customer/profile"
+                        }
+                    ]
+                },
+                {
+                    "id": "footer_links_menu",
+                    "type": "string",
+                    "format": "panel-link",
+                    "panel": "menus",
+                    "label": {
+                        "ar": "استخدام قائمة تنقّل بدلاً من ذلك",
+                        "en": "Use a navigation menu instead"
+                    },
+                    "description": {
+                        "ar": "إذا أنشأت قائمة «روابط التذييل» في شاشة القوائم فستحل محل الروابط أعلاه",
+                        "en": "A Footer links menu built in the Menus panel replaces the links above"
+                    }
+                },
+                {
+                    "id": "footer_contact_note",
+                    "type": "static",
+                    "label": {
+                        "ar": "بيانات التواصل",
+                        "en": "Contact details"
+                    },
+                    "description": {
+                        "ar": "الهاتف والبريد وواتساب في التذييل تأتي من إعدادات المتجر الأساسية في لوحة التحكم، لا من هنا",
+                        "en": "The phone, email and WhatsApp shown in the footer come from the dashboard's Basic settings, not from here"
+                    }
+                }
+            ]
+        },
+        {
+            "group": "colors",
+            "name": {
+                "ar": "الألوان",
+                "en": "Colors"
+            },
+            "icon": "palette-line",
+            "fields": [
+                {
+                    "id": "header_bg_color",
+                    "type": "string",
+                    "format": "color",
+                    "css_var": "--color-header-bg",
+                    "label": {
+                        "ar": "لون خلفية الهيدر",
+                        "en": "Header background colour"
+                    },
+                    "description": {
+                        "ar": "اتركه فارغًا لاستخدام لون القالب الافتراضي",
+                        "en": "Leave empty to keep the theme's own colour"
+                    },
+                    "required": false
+                },
+                {
+                    "id": "menu_text_color",
+                    "type": "string",
+                    "format": "color",
+                    "css_var": "--color-menu-text",
+                    "label": {
+                        "ar": "لون نص القائمة",
+                        "en": "Menu text colour"
+                    },
+                    "description": {
+                        "ar": "روابط القائمة الرئيسية وشريط التصنيفات. اتركه فارغًا لاستخدام لون القالب الافتراضي",
+                        "en": "Main menu and categories bar links. Leave empty to keep the theme's own colour"
+                    },
+                    "required": false
+                },
+                {
+                    "id": "body_bg_color",
+                    "type": "string",
+                    "format": "color",
+                    "css_var": "--color-bg",
+                    "label": {
+                        "ar": "لون خلفية الصفحة",
+                        "en": "Page background colour"
+                    },
+                    "description": {
+                        "ar": "اتركه فارغًا لاستخدام لون القالب الافتراضي",
+                        "en": "Leave empty to keep the theme's own colour"
+                    },
+                    "required": false
+                },
+                {
+                    "id": "footer_bg_color",
+                    "type": "string",
+                    "format": "color",
+                    "css_var": "--color-footer-bg",
+                    "label": {
+                        "ar": "لون خلفية الفوتر",
+                        "en": "Footer background colour"
+                    },
+                    "description": {
+                        "ar": "اتركه فارغًا لاستخدام لون القالب الافتراضي",
+                        "en": "Leave empty to keep the theme's own colour"
+                    },
+                    "required": false
+                }
+            ]
+        },
+        {
+            "group": "social",
+            "name": {
+                "ar": "حسابات التواصل الاجتماعي",
+                "en": "Social media accounts"
+            },
+            "icon": "share-line",
+            "fields": [
+                {
+                    "id": "social_instagram",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "انستقرام",
+                        "en": "Instagram"
+                    },
+                    "description": {
+                        "ar": "رابط الحساب كاملاً",
+                        "en": "Full profile URL"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "social_x",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "إكس (تويتر)",
+                        "en": "X (Twitter)"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "social_tiktok",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "تيك توك",
+                        "en": "TikTok"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "social_snapchat",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "سناب شات",
+                        "en": "Snapchat"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "social_youtube",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "يوتيوب",
+                        "en": "YouTube"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "social_whatsapp",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "واتساب",
+                        "en": "WhatsApp"
+                    },
+                    "description": {
+                        "ar": "مثال: https://wa.me/9665xxxxxxxx",
+                        "en": "Example: https://wa.me/9665xxxxxxxx"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "social_facebook",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "فيسبوك",
+                        "en": "Facebook"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "social_telegram",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "تيليجرام",
+                        "en": "Telegram"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                },
+                {
+                    "id": "social_linkedin",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "لينكد إن",
+                        "en": "LinkedIn"
+                    },
+                    "required": false,
+                    "maxLength": 255
+                }
+            ]
+        },
+        {
+            "group": "product",
+            "name": {
+                "ar": "خيارات صفحة المنتج",
+                "en": "Product page options"
+            },
+            "icon": "shopping-bag-line",
+            "fields": [
+                {
+                    "id": "product_show_breadcrumbs",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "إظهار مسار التنقل في صفحة المنتج",
+                        "en": "Show breadcrumbs on the product page"
+                    },
+                    "value": true
+                },
+                {
+                    "id": "product_image_fit",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": {
+                        "ar": "طريقة عرض صور المنتج",
+                        "en": "Product image display mode"
+                    },
+                    "value": "contain",
+                    "options": [
+                        {
+                            "label": {
+                                "ar": "تغطية كامل المساحة (Cover)",
+                                "en": "Cover the full area (Cover)"
+                            },
+                            "value": "cover"
+                        },
+                        {
+                            "label": {
+                                "ar": "إظهار الصورة كاملة في المنتصف (Contain)",
+                                "en": "Show the full image centered (Contain)"
+                            },
+                            "value": "contain"
+                        }
+                    ]
+                },
+                {
+                    "id": "shipping_note",
+                    "type": "string",
+                    "format": "textarea",
+                    "label": {
+                        "ar": "ملاحظة الشحن والإرجاع",
+                        "en": "Shipping & returns note"
+                    },
+                    "description": {
+                        "ar": "يظهر داخل قسم \"الشحن والإرجاع\" في صفحة المنتج",
+                        "en": "Shown inside the \"Shipping & returns\" section on the product page"
+                    },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 500
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "id": "default",
+            "name": {
+                "ar": "الأساسي",
+                "en": "Default"
+            },
+            "settings": {}
+        },
+        {
+            "id": "dark",
+            "name": {
+                "ar": "داكن",
+                "en": "Dark"
+            },
+            "settings": {
+                "topnav_is_dark": true,
+                "footer_is_dark": true
+            }
+        }
+    ]
+}

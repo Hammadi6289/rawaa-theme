@@ -1,0 +1,94 @@
+{#
+    Offer countdown — merchant-placeable component (home + builder pages).
+    One SDK component does the whole band: headline, copy, background, the
+    ticking clock and the call to action — <falak-countdown> given a `theme`.
+
+    | Variable              | Type    | Description                                  |
+    | component.title       | string  | localized server-side                        |
+    | component.description | ?string | localized server-side                        |
+    | component.ends_at     | string  | "YYYY-MM-DD" or "YYYY-MM-DD HH:mm", store time |
+    | component.end_text    | ?string | shown once the moment passes                 |
+    | component.image       | ?string | background image URL                         |
+    | component.style       | string  | dark | light | primary                       |
+    | component.show_button | bool    | whether the CTA is offered at all            |
+    | component.button_text | ?string | CTA label, localized server-side             |
+    | component.button_url  | ?string | CTA target                                   |
+    | position              | int     |                                              |
+
+    Customizer bindings — full rules in README, "Customizer annotations".
+    Every field is an attribute of the component, so each binds with
+    `attr:<name>`; the component re-renders itself as the merchant types.
+
+    `show_button` is the exception, and the reason is worth knowing. A field's
+    `conditions` only decide whether the CUSTOMIZER OFFERS it — hiding the two
+    button fields from the panel. Nothing about that reaches the storefront, so
+    without the `{% if %}` below the button kept rendering after the switch was
+    turned off. Visibility in the editor and visibility on the page are two
+    separate decisions, and a theme has to make the second one itself.
+
+    It carries no `data-falak-bind` because toggling it adds and removes
+    attributes rather than changing one, which the attribute binder cannot
+    express — so the preview reloads on save instead of updating as you type.
+
+    Styleable roles have NO element here: <falak-countdown> renders its own
+    markup, so `heading`, `copy` and `cta` reach it through the
+    --falak-el-* custom properties, read back in app.css under
+    "Customizer style hooks".
+#}
+{#
+    Absent means shown: a countdown placed before this switch existed has no
+    `show_button` in its saved settings, and it should keep the button it
+    already had rather than lose it silently on the next deploy.
+#}
+{% set show_button = component.show_button is defined ? component.show_button : true %}
+
+{#
+    Expiry. The clock stops itself when the moment passes, but a row of zeros
+    under "offer ends in" is a dead section no shopper should meet, so a passed
+    `ends_at` drops the whole section from the LIVE page. The customizer still
+    renders it, greyed and flagged: the merchant has to see what the shopper
+    no longer does, and the note is a pencil to the date that fixes it.
+
+    The comparison runs in the store's clock (the app timezone), which is the
+    zone <falak-countdown> reads a zone-less value in, so both agree on the
+    moment. Anything the clock could not read (free text) is left to it: the
+    component prints its own "enter a valid date" line, which is also
+    something the merchant should see.
+
+    The page that is open when the moment arrives is app.js's job: it hides
+    the section on the component's `ended` event, but only where
+    data-countdown-hide-on-end says so, which is never in the preview.
+#}
+{% set preview = theme.mode == 'preview' %}
+{% set ends_at = component.ends_at|default('')|trim %}
+{% set expired = false %}
+{% if ends_at matches '/^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])([ T]([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?)?$/' %}
+    {% set expired = ends_at|date('Y-m-d') < 'now'|date('Y-m-d') %}
+{% endif %}
+{% if not expired or preview %}
+<section class="block block--countdown{{ expired ? ' is-expired' }}" id="countdown-{{ position }}"
+         {% if not preview %}data-countdown-hide-on-end{% endif %} {{ falak_section() }}>
+    <div class="container">
+        {% if expired %}
+            <p class="block__expired-note"
+               data-falak-field="ends_at" data-falak-label="{{ trans('editor.field.date') }}" data-falak-bind="none">{{ trans('editor.countdown_expired', {date: ends_at}) }}</p>
+        {% endif %}
+        <falak-countdown date="{{ component.ends_at }}" end-of-day boxed labeled size="lg"
+                         theme="{{ component.style|default('dark') }}"
+                         title="{{ component.title }}"
+                         description="{{ component.description }}"
+                         image="{{ component.image }}"
+                         end-text="{{ component.end_text }}"
+                         {% if show_button %}button-text="{{ component.button_text }}"
+                         button-href="{{ component.button_url }}"
+                         data-falak-bind-attr-button-text="button_text"
+                         data-falak-bind-attr-button-href="button_url"{% endif %}
+                         data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}" data-falak-bind="attr:title"
+                         data-falak-bind-attr-description="description"
+                         data-falak-bind-attr-date="ends_at"
+                         data-falak-bind-attr-end-text="end_text"
+                         data-falak-bind-attr-image="image"
+                         data-falak-bind-attr-theme="style"></falak-countdown>
+    </div>
+</section>
+{% endif %}

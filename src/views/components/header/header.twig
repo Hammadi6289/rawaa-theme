@@ -1,0 +1,147 @@
+{#
+    Site header — statically included from master.twig via {% component 'header.header' %}.
+
+    Layout: the top bar carries the brand, the page menu (main-menu)
+    and actions; the second bar carries ONLY the categories menu — a separate
+    store menu with the handle `categories-menu`, managed like any other menu.
+    No categories menu -> no second bar.
+
+    Customizer: the platform wraps every {% component %} in draft renders, so
+    this block is selectable in the preview on its own and opens the "Header &
+    footer" panel. Its values come from theme.settings (theme.json groups),
+    which the customizer edits by group — data-falak-* addresses a component
+    blueprint's fields, so there is nothing to tag here.
+#}
+<header class="site-header{{ theme.settings.get('header_is_sticky', true) ? ' site-header--sticky' : '' }}">
+    {# Maintenance notice — plain and static, and not dismissible by default:
+       unlike the announcement bar below, this is meant to stay put. Above
+       the announcement bar since it takes priority when both are on. #}
+    <falak-maintenance-alert
+        {{ theme.settings.get('maintenance_enabled') ? 'enabled' : '' }}
+        title="{{ theme.settings.get('maintenance_title') }}"
+        message="{{ theme.settings.get('maintenance_message') }}"
+        {{ theme.settings.get('maintenance_dismissible', false) ? 'dismissible' : '' }}></falak-maintenance-alert>
+
+    {# Announcement bar — the platform component. What it shows, in order:
+         1. the merchant's active dashboard declarations (ads) for this page,
+            joined into one scrolling strip — the legacy storefront's top bar;
+         2. else the customizer text below (announcement group), when enabled;
+         3. else a "Welcome to {store}" line, when enabled.
+       Dismissal is remembered per text, so a new message reappears for all. #}
+    <falak-announcement
+        {{ theme.settings.get('announcement_enabled') ? 'enabled' : '' }}
+        text="{{ theme.settings.get('announcement_text') }}"
+        link="{{ theme.settings.get('announcement_link') }}"
+        {{ theme.settings.get('announcement_dismissible', true) ? 'dismissible' : '' }}
+        declarations></falak-announcement>
+
+    {# Offers banner + list modal — the legacy OffersBanner/SpecialOffersModal
+       pair. Fully gated by the dashboard Marketing Settings (enable special
+       offers + display in popup); renders nothing otherwise. #}
+    <falak-offer-modal></falak-offer-modal>
+
+    <div class="site-header__topbar">
+        <div class="container site-header__topbar-inner">
+            <button class="menu-toggle" type="button" data-menu-toggle
+                    aria-label="{{ trans('common.menu') }}" aria-expanded="false" aria-controls="main-menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <a href="{{ store.url }}" class="site-header__logo" aria-label="{{ store.name }}">
+                {% if store.logo %}
+                    <img src="{{ store.logo }}" alt="{{ store.name }}" width="42" height="42">
+                {% else %}
+                    <span>{{ store.name }}</span>
+                {% endif %}
+            </a>
+
+            {% component 'header.menu' %}
+
+            <div class="site-header__actions">
+                {# Live product search — a magnifier that opens a dropdown of
+                   matching products (image + price) as the shopper types;
+                   Enter or "view all results" lands on the full /search page. #}
+                <falak-search class="search-link" limit="6"></falak-search>
+
+                {# Language and currency in one sheet. Replaces the two-language
+                   toggle: a store with more than one currency needs both. #}
+                <falak-localization-modal></falak-localization-modal>
+                <falak-language></falak-language>
+                <falak-currency></falak-currency>
+
+                {# Signed out, this is the sign-in entry point; signed in, the
+                   account dropdown. It redraws itself on auth events. #}
+                <falak-user-menu avatar-only show-header show-trigger></falak-user-menu>
+
+                {# Saved products — heart with a count; opens the wishlist
+                   drawer. Guest or customer, same list the card hearts toggle. #}
+                <falak-wishlist-drawer show-trigger href="/customer/wishlist" class="wishlist-link"></falak-wishlist-drawer>
+
+                {# Cart entry — the platform component. Count and total are
+                   computed in the browser from the SDK's cart, so they are
+                   right for a guest and a signed-in customer alike and follow
+                   every change (add, quantity, coupon, sign-in) on their own. #}
+                <falak-cart-summary class="cart-link" show-cart-label href="/cart"></falak-cart-summary>
+            </div>
+        </div>
+
+        {# Phones only (app.css): the search field as its own row under the
+           icons, where the mockup has it. A plain GET to the same /search?q=
+           the live <falak-search> above submits to — that trigger leaves the
+           row on phones, this takes its place. #}
+        <form class="container site-header__search" action="/search" method="get" role="search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>
+            </svg>
+            <input type="search" name="q" placeholder="{{ trans('search.placeholder') }}"
+                   aria-label="{{ trans('search.placeholder') }}" autocomplete="off">
+        </form>
+    </div>
+
+    {% if menus.categories_menu|default([])|length > 0 %}
+        <div class="site-header__navbar">
+            <div class="container">
+                <nav class="cat-bar" aria-label="{{ trans('common.categories') }}">
+                    <ul>
+                        {# Leads the strip: the whole listing, which every category
+                           chip narrows. app.js fills the chip whose link matches the
+                           page, so on /products this one reads as selected. #}
+                        <li class="cat-bar__all"><a href="/products" data-cat-all>{{ trans('common.all') }}</a></li>
+                        {# A category's sub-categories ride along as `children`
+                           (the platform derives them from the Categories screen;
+                           this menu has no hand-built sub-items). Such a chip
+                           opens a dropdown of them: on hover, or on a first tap
+                           where there is no hover, while the chip itself still
+                           links to the parent listing — app.js, "categories
+                           strip: subcategories". The phone strip has no room
+                           for a dropdown, so there a tap opens them in a
+                           bottom sheet (.cat-sheet); the drawer carries the
+                           same tree (menu.twig).
+                           The id feeds aria-controls; it is unique per chip. #}
+                        {% for item in menus.categories_menu %}
+                            {% set kids = item.children|default([]) %}
+                            <li class="cat-bar__item{{ kids|length > 0 ? ' has-children' : '' }}">
+                                <a href="{{ item.url }}"{{ item.is_new_tab ? ' target="_blank" rel="noopener"' : '' }}{% if kids|length > 0 %} aria-haspopup="true" aria-expanded="false" aria-controls="cat-bar-sub-{{ loop.index }}"{% endif %}>
+                                    {{ item.title }}
+                                    {% if kids|length > 0 %}
+                                        <svg class="cat-bar__caret" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                                    {% endif %}
+                                </a>
+                                {% if kids|length > 0 %}
+                                    <ul class="cat-bar__submenu" id="cat-bar-sub-{{ loop.index }}">
+                                        {# Every level below: a sub-category's own
+                                           sub-categories nest in .cat-bar__nested. #}
+                                        {% include 'components.header.cat-tree' with { items: kids, li_class: 'has-children', ul_class: 'cat-bar__nested' } %}
+                                    </ul>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="menu-backdrop" data-menu-backdrop hidden></div>
+</header>

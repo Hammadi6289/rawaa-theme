@@ -1,0 +1,403 @@
+{#
+    Product detail page.
+    | Variable | Type  | Description                                                        |
+    | product  | array | id, name, description, long_description, price (formatted),       |
+    |          |       | price_amount, currency, image, images[], url                       |
+#}
+{% extends "layouts.master" %}
+
+{% block title %}{{ product.name }} — {{ store.name }}{% endblock %}
+
+{% block content %}
+    <div class="container product-single">
+        {% if theme.settings.get('product_show_breadcrumbs', true) %}
+            <falak-breadcrumb></falak-breadcrumb>
+        {% endif %}
+
+        <div class="product-single__layout">
+            {#
+                A PRINTING product (a photo balloon, a printed mug) is designed
+                before it is bought, and its variants are things that look
+                different. So its gallery lists each variant's picture after
+                the product's own photos, runs the thumbs down the side, puts
+                arrows and a "customised" tag on the picture, and the buy box
+                below swaps add / buy-now for one "Customize now" button.
+                `is_printing` without templates means the merchant has not
+                set one up yet — the product is then sold plainly.
+            #}
+            {% set is_printing = product.is_printing|default(false) %}
+            {% set is_designable = is_printing and product.print_templates|default([])|length > 0 %}
+            {% set variant_images = product.variant_images|default([]) %}
+            {% set own_images = product.images|default([]) %}
+            {% set gallery_count = own_images|length + variant_images|length %}
+            {% set first_image = own_images|length > 0 ? own_images|first : (variant_images|length > 0 ? (variant_images|first).url : '') %}
+
+            <div class="product-single__gallery{{ is_printing ? ' product-single__gallery--rail' : '' }}" data-gallery>
+                {% if first_image %}
+                    <div class="gallery__main">
+                        <img src="{{ first_image }}" alt="{{ product.name }}"
+                             data-gallery-main
+                             class="product-image--{{ theme.settings.get('product_image_fit', 'contain') }}">
+
+                        {% if is_designable %}
+                            <span class="gallery__custom">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                                </svg>
+                                {{ trans('product.customized_badge') }}
+                            </span>
+                        {% endif %}
+
+                        {% if is_printing and gallery_count > 1 %}
+                            <button type="button" class="gallery__arrow gallery__arrow--prev" data-gallery-step="-1"
+                                    aria-label="{{ trans('product.gallery_prev') }}">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                            </button>
+                            <button type="button" class="gallery__arrow gallery__arrow--next" data-gallery-step="1"
+                                    aria-label="{{ trans('product.gallery_next') }}">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </button>
+                        {% endif %}
+                    </div>
+
+                    {% if gallery_count > 1 %}
+                        <div class="gallery__thumbs">
+                            {% for image in own_images %}
+                                <button type="button"
+                                        class="gallery__thumb{{ loop.first ? ' is-active' : '' }}"
+                                        data-gallery-thumb="{{ image }}"
+                                        aria-label="{{ product.name }} {{ loop.index }}">
+                                    <img src="{{ image }}" alt="{{ product.name }}" loading="lazy">
+                                </button>
+                            {% endfor %}
+                            {# One thumb per variant picture. data-variant-* are
+                               the picker's own strings: app.js shows the picture
+                               when that value is picked, and picks the value
+                               when its thumb is clicked. #}
+                            {% for picture in variant_images %}
+                                <button type="button"
+                                        class="gallery__thumb{{ own_images|length == 0 and loop.first ? ' is-active' : '' }}"
+                                        data-gallery-thumb="{{ picture.url }}"
+                                        data-variant-key="{{ picture.key }}" data-variant-value="{{ picture.value }}"
+                                        aria-label="{{ picture.label }}" title="{{ picture.label }}">
+                                    <img src="{{ picture.url }}" alt="{{ picture.label }}" loading="lazy">
+                                </button>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <div class="gallery__main">
+                        <div class="product-card__placeholder" aria-hidden="true">🛍</div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="product-single__info">
+                {# Every category the product is filed under, primary first, as a
+                   row of links above the title. `categories` is empty only for a
+                   caller that did not load the pivot; fall back to the primary then.
+                   The slashes between them are CSS, so RTL needs no special case. #}
+                {% set cats = product.categories ?: (product.category ? [product.category] : []) %}
+                {% if cats %}
+                    <nav class="product-single__categories" aria-label="{{ trans('common.categories') }}">
+                        {% for cat in cats %}<a href="{{ cat.url }}">{{ cat.name }}</a>{% endfor %}
+                    </nav>
+                {% endif %}
+                <h1>{{ product.name }}</h1>
+
+                {% if product.sku %}
+                    <p class="product-single__sku">{{ trans('product.sku') }}: <span dir="ltr">{{ product.sku }}</span></p>
+                {% endif %}
+
+                {#
+                    Platform component. `fetch` is opt-in per element — here it
+                    is on because the product page is one product and one extra
+                    request; the listing grid below leaves it off.
+
+                    Only rendered once the product HAS a review: empty stars and
+                    a "0" under the name read as a bad score rather than as no
+                    score yet, and the guard also saves the fetch on a product
+                    nobody has reviewed. The reviews section further down still
+                    shows, so a shopper can be the first to write one.
+                #}
+                {% if product.reviews_count > 0 %}
+                    <falak-rating-stars product-id="{{ product.id }}" fetch show-value></falak-rating-stars>
+                {% endif %}
+
+                {# data-product-price: app.js rewrites it when a variant is chosen. #}
+                <p class="product-single__price" data-product-price>
+                    {{ product.price }}{% if product.compare_at %} <del>{{ product.compare_at }}</del>{% endif %}
+                </p>
+
+                {% if product.description %}
+                    {# Clamped preview + "see more". app.css owns the line count
+                       (--description-lines); app.js switches the clamp on only when
+                       the copy actually overflows it, so a short description never
+                       fades and never grows a button, and with JS off nothing is
+                       hidden. The long description sits in the details panel below. #}
+                    <div class="product-single__description" data-description>
+                        <div class="product-single__description-body" data-description-body>{{ product.description }}</div>
+                        <button type="button" class="product-single__description-toggle" data-description-toggle
+                                aria-expanded="false" hidden
+                                data-label-more="{{ trans('product.see_more') }}"
+                                data-label-less="{{ trans('product.see_less') }}">
+                            <span data-description-label>{{ trans('product.see_more') }}</span>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                    </div>
+                {% endif %}
+
+                {# Size guide — renders nothing unless the merchant set one. #}
+                <falak-product-size-guide product-id="{{ product.id }}"
+                                          content="{{ product.size_guide|default('')|escape('html_attr') }}"
+                                          image="{{ product.size_guide_image|default('') }}"
+                                          class="product-single__size-guide"></falak-product-size-guide>
+
+                {% if product.variations|length > 0 %}
+                    {# Variant chooser — the platform component. One group per
+                       attribute; the add button below consults it before adding.
+                       `options` carries the merchant's display config for those
+                       groups — order, labels, colour swatches. Empty when they
+                       configured none, and the element then draws plain pills. #}
+                    <falak-product-options product-id="{{ product.id }}"
+                                           variations="{{ product.variations|json_encode|escape('html_attr') }}"
+                                           options="{{ product.options|default([])|json_encode|escape('html_attr') }}"
+                                           class="product-single__options"></falak-product-options>
+                {% endif %}
+
+                {# Weight and dimensions, under the variants. Each one is optional on its
+                   own, so each carries its own label rather than an ambiguous "L × W × H". #}
+                {% if product.weight or product.length or product.width or product.height %}
+                    <ul class="product-specs">
+                        {% if product.weight %}
+                            <li class="product-specs__item">
+                                <span class="product-specs__label">{{ trans('product.weight') }}</span>
+                                <span class="product-specs__value">{{ product.weight }} {{ trans('product.weight_unit') }}</span>
+                            </li>
+                        {% endif %}
+                        {% for key in ['length', 'width', 'height'] %}
+                            {% if product[key] %}
+                                <li class="product-specs__item">
+                                    <span class="product-specs__label">{{ trans('product.' ~ key) }}</span>
+                                    <span class="product-specs__value">{{ product[key] }} {{ trans('product.dimension_unit') }}</span>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <div class="buy-box">
+                    {#
+                        Replaces the hand-rolled stepper. It renders a hidden
+                        input named `quantity` so a plain form post still works,
+                        and exposes .value plus a `change` event for app.js.
+                    #}
+                    <falak-quantity-input
+                        name="quantity"
+                        product-id="{{ product.id }}"
+                        value="1"
+                        min="1"{% if product.available is defined and product.available is not null %} max="{{ product.available }}"{% endif %}></falak-quantity-input>
+
+                    {#
+                        "Add a name to this product" — a paid add-on the merchant
+                        switches on per product. The add / buy-now buttons pick the
+                        name up from this element; the server prices it.
+                    #}
+                    {% if product.personalization %}
+                    <falak-product-personalization class="product-personalization"
+                        product-id="{{ product.id }}"
+                        fee="{{ product.personalization.fee }}"
+                        max-length="{{ product.personalization.max_length }}"></falak-product-personalization>
+                    {% endif %}
+
+                    {% if is_designable %}
+                    {# One button: it opens the designer dialog at the foot
+                       of this template, which holds the real add / buy-now
+                       pair — so a design can never be skipped. #}
+                    <button type="button" class="btn btn--primary buy-box__design" data-designer-open>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                        </svg>
+                        <span>{{ trans('product.design_now') }}</span>
+                    </button>
+                    {% else %}
+                    {# SDK add button: reads the stepper above via
+                       quantity-selector, adds for guest or customer, and
+                       reports back itself. Sold out disables it. #}
+                    <falak-add-product-button product-id="{{ product.id }}"
+                                              product-status="{{ (product.in_stock is defined and not product.in_stock) ? 'out' : 'sale' }}"
+                                              quantity-selector="falak-quantity-input"
+                                              button-class="btn btn--primary"
+                                              source="product"></falak-add-product-button>
+
+                    {# Buy now — a single-item checkout that skips the cart
+                       entirely, in its own modal (mini-checkout). Shares
+                       add-to-cart's option/quantity/stock handling — it
+                       extends the same component — but never calls the cart
+                       API at all. #}
+                    <falak-quick-buy product-id="{{ product.id }}"
+                                     product-status="{{ (product.in_stock is defined and not product.in_stock) ? 'out' : 'sale' }}"
+                                     quantity-selector="falak-quantity-input"
+                                     button-class="btn btn--outline"
+                                     product-name="{{ product.name }}"
+                                     product-image="{{ product.image }}"
+                                     product-price="{{ product.price }}"
+                                     mini-checkout
+                                     source="product"></falak-quick-buy>
+                    {% endif %}
+
+                    {# Save for later — the platform heart, works signed out too. #}
+                    <falak-wishlist-button product-id="{{ product.id }}" button-class="btn btn--outline btn--wishlist f-card__wishlist"></falak-wishlist-button>
+                </div>
+
+                {# Sold out (product or chosen variant): "notify me when it's back". #}
+                <falak-product-availability product-id="{{ product.id }}"
+                                            product-status="{{ (product.in_stock is defined and not product.in_stock) ? 'out' : 'sale' }}"
+                                            button-class="btn btn--outline btn--notify"
+                                            class="product-single__availability"></falak-product-availability>
+
+                {# "Ask about this product on WhatsApp" — the merchant's per-product
+                   switch and number. The platform hands the wa.me link over
+                   ready-made (product named in the opening message), or null when
+                   the switch is off, so the page tests one key and prints the other. #}
+                {% if product.whatsapp_url %}
+                    <a class="btn btn--outline product-single__whatsapp"
+                       href="{{ product.whatsapp_url }}" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2m0 1.8a8.1 8.1 0 1 1-4.1 15.1l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 0 1 12 3.8m-3.1 4c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2 .8 2.4.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.2.1-1.3l-.6-.3-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.8 6.8 0 0 1-2-1.2 7.5 7.5 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4z"/></svg>
+                        <span>{{ trans('product.whatsapp.ask') }}</span>
+                    </a>
+                {% endif %}
+
+
+                {# Offers targeting THIS product — the legacy ProductSpecialOffers
+                   port. Gated by the dashboard Marketing Settings (enable special
+                   offers + show below product); renders nothing otherwise, and
+                   only for offers whose product list names this product. #}
+                <falak-offers below-product product-id="{{ product.id }}" limit="3"
+                              class="product-single__offers"></falak-offers>
+
+                {# Collapsible detail panels — state is data-collapsed, styling is CSS.
+                   The shipping panel prints the store-level "Shipping & returns
+                   note" (theme settings, Product page options); an empty note
+                   would open to a blank panel, so it stands down with it, and
+                   the wrapper goes too when neither panel has anything to say. #}
+                {% set shipping_note = theme.settings.get('shipping_note')|default('')|trim %}
+                {% if product.long_description|default('') or shipping_note %}
+                    <div class="product-single__panels">
+                        {# The merchant's long description. No fallback to the short
+                           one: that already shows under the title, and repeating
+                           it here would print the same copy twice. #}
+                        {% if product.long_description|default('') %}
+                            <falak-accordion collapsible bordered name="details">
+                                <falak-accordion-head>
+                                    <span slot="title">{{ trans('product.details') }}</span>
+                                </falak-accordion-head>
+                                <falak-accordion-body>{{ product.long_description|raw }}</falak-accordion-body>
+                            </falak-accordion>
+                        {% endif %}
+
+                        {% if shipping_note %}
+                            <falak-accordion collapsible bordered name="shipping">
+                                <falak-accordion-head>
+                                    <span slot="title">{{ trans('product.shipping_returns') }}</span>
+                                </falak-accordion-head>
+                                <falak-accordion-body>{{ shipping_note }}</falak-accordion-body>
+                            </falak-accordion>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                {# Share — a quiet, labelled secondary action closing the info
+                   column, after the purchase flow rather than inside it.
+                   The SDK's share set ends on Telegram; the theme hides that
+                   one and closes the row with a copy-link button instead. #}
+                <div class="product-single__share">
+                    <falak-social mode="share" share-text="{{ product.name }}"></falak-social>
+                    <button type="button" class="product-single__copy-link" data-copy-link
+                            data-copied-text="{{ trans('product.link_copied') }}" data-failed-text="{{ trans('product.link_copy_failed') }}"
+                            aria-label="{{ trans('product.copy_link') }}" title="{{ trans('product.copy_link') }}">
+                        <svg class="product-single__copy-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3A5 5 0 0 0 13.5 3.5l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3A5 5 0 0 0 10.5 20.5l1.7-1.7"/></svg>
+                        <svg class="product-single__copied-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        {# Approved reviews, plus a form for customers with a delivered order
+           containing this product. Stands down entirely when the merchant has
+           reviews switched off. No heading of its own: the section reads as
+           the summary + list, and app.css hides the component's "Reviews"
+           subheading and its sign-in / purchase-required gates, so a visitor
+           who can't review sees only the reviews that exist. #}
+        <section class="product-single__reviews">
+            {# The reviews at a glance: average, count, one bar per star.
+               hide-empty: with no reviews there is nothing to summarise, and
+               its "no reviews yet" box sat right above the list's identical
+               one — the sign-in gate below already carries the call to act. #}
+            <falak-reviews-summary product-id="{{ product.id }}" class="product-single__reviews-summary" hide-empty></falak-reviews-summary>
+            <falak-comments product-id="{{ product.id }}" per-page="5"></falak-comments>
+        </section>
+
+        {# Product Q&A — questions with their replies, plus an ask form for
+           signed-in customers. The component renders its own header, so the
+           section adds no heading of its own. #}
+        <section class="product-single__questions">
+            <falak-questions product-id="{{ product.id }}"></falak-questions>
+        </section>
+
+        {# Fetches and renders its own <falak-product-card> children.
+           limit is one MORE than the grid shows: the endpoint doesn't know
+           which product this page is on, so app.js drops it from the fetched
+           list (data-exclude-product) and trims back to four
+           (data-max-cards) — the rail stays full either way, and a product
+           never suggests itself. #}
+        <section class="product-single__related">
+            <h2>{{ trans('product.related') }}</h2>
+            <falak-products-list limit="5" columns="4" card-button source="product.single"
+                data-exclude-product="{{ product.id }}" data-max-cards="4"></falak-products-list>
+        </section>
+    </div>
+
+    {#
+        The designer dialog of a printing product. <falak-product-designer>
+        draws the shopper's photo and text on the product picture and on the
+        flat print area; the two buttons under it are the ordinary add and
+        buy-now controls, pointed at it through `designer-selector`, so the
+        design is checked, uploaded and attached to the line before the cart
+        hears about it. The stepper and the variant picker of the buy box
+        above drive quantity and variant; the dialog only adds the design.
+    #}
+    {% if is_designable %}
+        {# layout="studio": a large picture of the product to drag and resize
+           things on, with the item's tabs and controls in a panel beside it
+           (under it on a phone) and the two buy buttons at the panel's foot.
+           The designer is `display: contents` in this layout, so the grid
+           below is what places its stage, its panel and the actions. #}
+        <falak-modal data-product-designer-modal
+                     modal-title="{{ trans('product.design_modal_title') }}"
+                     width="xl" no-padding>
+            <div class="designer-dialog designer-dialog--studio">
+                <falak-product-designer data-product-designer
+                                        layout="studio"
+                                        product-id="{{ product.id }}"
+                                        templates="{{ product.print_templates|json_encode|escape('html_attr') }}"></falak-product-designer>
+
+                <div class="designer-dialog__actions">
+                    <falak-add-product-button class="designer-dialog__add"
+                        product-id="{{ product.id }}"
+                        product-status="{{ (product.in_stock is defined and not product.in_stock) ? 'out' : 'sale' }}"
+                        quantity-selector="falak-quantity-input"
+                        designer-selector="[data-product-designer]"
+                        button-class="btn btn--primary designer-dialog__add-btn"
+                        source="product">
+                        {{ trans('product.add_to_cart') }}
+                    </falak-add-product-button>
+                </div>
+            </div>
+        </falak-modal>
+    {% endif %}
+{% endblock %}

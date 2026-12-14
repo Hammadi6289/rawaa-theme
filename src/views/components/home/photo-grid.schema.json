@@ -1,0 +1,127 @@
+{
+    "key": "falak-photo-grid",
+    "path": "home.photo-grid",
+    "title": {
+        "ar": "شبكة صور",
+        "en": "Photo Grid"
+    },
+    "icon": "grid-line",
+    "preview": "images/sections/photo-grid.png",
+    "is_default": false,
+    "areas": [
+        "home",
+        "pages"
+    ],
+    "styleable": [
+        {
+            "id": "title",
+            "label": {
+                "ar": "عنوان القسم",
+                "en": "Section title"
+            }
+        },
+        {
+            "id": "items",
+            "label": {
+                "ar": "البلاطة",
+                "en": "Tile"
+            },
+            "properties": [
+                "border_radius",
+                "border_width",
+                "border_color",
+                "max_width",
+                "align_self"
+            ]
+        },
+        {
+            "id": "caption",
+            "label": {
+                "ar": "التعليق",
+                "en": "Caption"
+            }
+        }
+    ],
+    "fields": [
+        {
+            "id": "title",
+            "type": "string",
+            "format": "text",
+            "label": {
+                "ar": "عنوان القسم",
+                "en": "Section title"
+            },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 100
+        },
+        {
+            "id": "items",
+            "type": "collection",
+            "format": "collection",
+            "label": {
+                "ar": "الصور",
+                "en": "Photos"
+            },
+            "item_label": {
+                "ar": "صورة",
+                "en": "Photo"
+            },
+            "required": true,
+            "minLength": 2,
+            "maxLength": 8,
+            "value": [],
+            "fields": [
+                {
+                    "id": "items.image",
+                    "type": "string",
+                    "format": "image",
+                    "label": {
+                        "ar": "الصورة",
+                        "en": "Image"
+                    },
+                    "description": {
+                        "ar": "المقاس المناسب 600×600 بكسل",
+                        "en": "Recommended size 600x600 px"
+                    },
+                    "required": true
+                },
+                {
+                    "id": "items.title",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "العنوان",
+                        "en": "Caption"
+                    },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 60,
+                    "conditions": [
+                        {
+                            "id": "items.image",
+                            "operation": "not_empty"
+                        }
+                    ]
+                },
+                {
+                    "id": "items.url",
+                    "type": "string",
+                    "format": "text",
+                    "label": {
+                        "ar": "الرابط",
+                        "en": "Link"
+                    },
+                    "required": false,
+                    "maxLength": 255,
+                    "conditions": [
+                        {
+                            "id": "items.image",
+                            "operation": "not_empty"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

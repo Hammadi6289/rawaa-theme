@@ -1,0 +1,25 @@
+{#
+    One level of a category's sub-categories, as <li> rows for the caller's
+    <ul>. Includes itself for a row that has sub-categories of its own, so the
+    tree is as deep as the merchant nested it on the Categories screen (the
+    platform hands every level over as `children`).
+
+    Shared by the categories strip (header.twig) and the drawer (menu.twig),
+    which differ only in class names:
+        items      the rows of this level
+        li_class   class for a row that has sub-categories
+        ul_class   class for the nested list
+#}
+{% for child in items %}
+    {% set kids = child.children|default([]) %}
+    <li{% if kids|length > 0 %} class="{{ li_class }}"{% endif %}>
+        <a href="{{ child.url }}"{{ child.is_new_tab ? ' target="_blank" rel="noopener"' : '' }}>
+            {{ child.title }}
+        </a>
+        {% if kids|length > 0 %}
+            <ul class="{{ ul_class }}">
+                {% include 'components.header.cat-tree' with { items: kids, li_class: li_class, ul_class: ul_class } %}
+            </ul>
+        {% endif %}
+    </li>
+{% endfor %}

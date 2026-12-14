@@ -1,0 +1,43 @@
+{#
+    Customer orders list.
+    | Variable | Type  | Description                                                |
+    | orders   | array | each: id, number, status, created_at, total, url — pending |
+#}
+{% extends "layouts.customer" %}
+
+{% set account_page = 'orders' %}
+
+{% block title %}{{ trans('account.orders') }} — {{ store.name }}{% endblock %}
+
+{% block account_content %}
+    <h1>{{ trans('account.orders') }}</h1>
+
+    {# The SDK component takes over live: filtering by status, searching by
+       order number, and paging past the 50 the server-rendered list caps at.
+       The markup below is what shows until it upgrades. #}
+    <falak-orders orders="{{ orders|default([])|json_encode|escape('html_attr') }}">
+        {% if orders|default([])|length > 0 %}
+            <ul class="order-list">
+                {% for order in orders %}
+                    <li class="order-row">
+                        <a href="{{ order.url }}" class="order-row__main">
+                            <span class="order-row__number">#{{ order.number }}</span>
+                            <span class="order-row__date">{{ order.created_at|date('Y/m/d') }}</span>
+                        </a>
+                        <span class="order-status order-status--{{ order.status }}">{{ trans('account.status.' ~ order.status) }}</span>
+                        <span class="order-row__total">
+                            {{ falak_currency(order.total) }}
+                            {% if order.customer_wallet_amount|default(0) > 0 %}
+                                <small class="order-row__wallet" dir="ltr">({{ trans('account.store_credit_used') }}: {{ order.currency|default('SAR')|upper }} {{ order.customer_wallet_amount|number_format(2, '.', '') }})</small>
+                            {% endif %}
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <falak-placeholder icon="📦" text="{{ trans('account.no_orders') }}"
+                               action-text="{{ trans('cart.start_shopping') }}" action-href="/products"
+                               action-class="btn btn--primary"></falak-placeholder>
+        {% endif %}
+    </falak-orders>
+{% endblock %}

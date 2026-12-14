@@ -1,0 +1,191 @@
+{#
+    Cart page.
+
+    Rendered server-side (right on first paint, works without JS); the SDK
+    drives every mutation from app.js — quantity, remove, coupon — and the
+    page re-renders afterwards. The customer is known to the server through
+    the auth cookie set at sign-in, so this is the same cart the SDK writes.
+
+    | Variable   | Type  | Description                                              |
+    | cart_items | array | each: product, variation, quantity, unit_amount,         |
+    |            |       | line_total_amount, old_amount                            |
+    | cart_total | array | subtotal, discount, discount_code, total (numeric)       |
+#}
+{% extends "layouts.master" %}
+
+{% block title %}{{ trans('cart.title') }} — {{ store.name }}{% endblock %}
+
+{% block content %}
+    <div class="container cart-page" data-cart-page>
+        {# The store's special offers as the cart sees them: applied ones
+           ticked, the rest with how much is still missing. Draws nothing when
+           offers are off or none is in reach. #}
+        <falak-cart-offers class="cart-page__offers"></falak-cart-offers>
+
+        <header class="page-head">
+            <h1>{{ trans('cart.title') }}</h1>
+            {% if cart_items|length > 0 %}
+                <p class="page-head__meta">{{ trans('cart.items_count', {count: cart_items|length}) }}</p>
+            {% endif %}
+        </header>
+
+        {% if cart_items|length > 0 %}
+            <div class="cart-layout">
+                <ul class="cart-items">
+                    {% for item in cart_items %}
+                        <li class="cart-item"
+                            data-cart-line
+                            data-product-id="{{ item.product.id }}"
+                            {% if item.variation_id %}data-variation-id="{{ item.variation_id }}"{% endif %}>
+                            <a class="cart-item__media" href="{{ item.product.url }}">
+                                {# `image` already falls back to the clip's poster server-side,
+                                   so the second branch covers only the last case: a
+                                   video-commerce product whose merchant uploaded a clip and
+                                   never a poster for it. preload="metadata" plus the #t=0.1
+                                   fragment paints the first frame for a few kilobytes rather
+                                   than pulling the file — a cart of these must not cost
+                                   megabytes to draw its thumbs. #}
+                                {% if item.product.image %}
+                                    <img src="{{ item.product.image }}" alt="{{ item.product.name }}" loading="lazy">
+                                {% elseif item.product.video %}
+                                    <video class="cart-item__clip" preload="metadata" muted playsinline
+                                           tabindex="-1" src="{{ item.product.video }}#t=0.1"></video>
+                                {% else %}
+                                    {# An empty tile rather than an empty anchor: without it the line
+                                       loses its first column and the name slides under the gutter. #}
+                                    <span class="cart-item__placeholder" aria-hidden="true"></span>
+                                {% endif %}
+                            </a>
+
+                            <div class="cart-item__info">
+                                <a class="cart-item__name" href="{{ item.product.url }}">{{ item.product.name }}</a>
+                                {# `variation.options` names the choice the way the
+                                   product page did — the merchant's labels, in
+                                   their order. The raw attribute map is the
+                                   fallback for a cart built before it existed.
+
+                                   One CHIP per option group rather than one run of
+                                   "label: value · label: value" text. Three groups
+                                   ran together into a sentence the eye had to parse;
+                                   boxed, each choice is a thing the shopper can pick
+                                   out at a glance, and the row wraps instead of
+                                   pushing the price column sideways.
+
+                                   The value is both SHOWN and NAMED: the swatch alone
+                                   asked the shopper to remember which green the
+                                   merchant had called "Olive", and said nothing at all
+                                   for a value whose display is missing. #}
+                                {% if item.variation and item.variation.options is defined and item.variation.options %}
+                                    <ul class="cart-item__options">
+                                        {% for option in item.variation.options %}
+                                            <li class="cart-item__option">
+                                                {# Decorative — aria-hidden, because the value is
+                                                   spelled out in the two spans beside it and a
+                                                   screen reader would otherwise say it twice. #}
+                                                {% if option.display and option.type == 'color' %}
+                                                    <i class="cart-item__swatch" aria-hidden="true"
+                                                       style="background: {{ option.display }}"></i>
+                                                {% elseif option.display and option.type == 'image' %}
+                                                    <img class="cart-item__swatch cart-item__swatch--image"
+                                                         src="{{ option.display }}" loading="lazy" alt="">
+                                                {% endif %}
+                                                <span class="cart-item__option-label">{{ option.label }}:</span>
+                                                <span class="cart-item__option-value">{{ option.value_label }}</span>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                {% elseif item.variation and item.variation.attributes is defined and item.variation.attributes %}
+                                    <ul class="cart-item__options">
+                                        {% for key, value in item.variation.attributes %}
+                                            <li class="cart-item__option">
+                                                <span class="cart-item__option-label">{{ key }}:</span>
+                                                <span class="cart-item__option-value">{{ value }}</span>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                                {# A printing product's design: the typed lines, named the
+                                   way the designer labelled them. The picture of the line
+                                   is already the shopper's composited preview. #}
+                                {% if item.design is defined and item.design and item.design.fields|length > 0 %}
+                                    <ul class="f-line-design__fields cart-item__design">
+                                        {% for field in item.design.fields %}
+                                            <li><b>{{ field.label }}:</b> {{ field.value }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                                {# "340.00 ر.س / unit" — the line total sits in its own
+                                   column to the side, so this one has to say that it is
+                                   the price of ONE. #}
+                                <span class="cart-item__unit">
+                                    {{ falak_currency(item.unit_amount) }}
+                                    <span class="cart-item__unit-suffix">{{ trans('cart.per_unit') }}</span>
+                                    {% if item.old_amount %}<del>{{ falak_currency(item.old_amount) }}</del>{% endif %}
+                                </span>
+                            </div>
+
+                            <div class="cart-item__qty" role="group" aria-label="{{ trans('cart.quantity') }}">
+                                <button type="button" class="cart-item__step" data-cart-qty="down" aria-label="{{ trans('cart.decrease') }}">&minus;</button>
+                                <span class="cart-item__qty-value" data-cart-qty-value>{{ item.quantity }}</span>
+                                <button type="button" class="cart-item__step" data-cart-qty="up" aria-label="{{ trans('cart.increase') }}">+</button>
+                            </div>
+
+                            <span class="cart-item__line-total">{{ falak_currency(item.line_total_amount) }}</span>
+
+                            <button type="button" class="cart-item__remove" data-cart-remove aria-label="{{ trans('cart.remove') }}">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                            </button>
+                        </li>
+                    {% endfor %}
+                </ul>
+
+                <aside class="cart-summary" aria-label="{{ trans('cart.summary') }}">
+                    <h2>{{ trans('cart.summary') }}</h2>
+
+                    {# Coupon — the platform component: input with apply/remove,
+                       inline error, applied chip, and coupon cards when the
+                       theme passes any. app.js reloads on its coupon events so
+                       the server redraws the totals. #}
+                    <falak-cart-coupons class="cart-coupon"></falak-cart-coupons>
+
+                    <div class="cart-summary__row">
+                        <span>{{ trans('cart.subtotal') }}</span>
+                        <span>{{ falak_currency(cart_total.subtotal) }}</span>
+                    </div>
+                    {% if cart_total.product_discount > 0 %}
+                        <div class="cart-summary__row cart-summary__row--discount">
+                            <span>{{ trans('cart.product_discount') }}</span>
+                            <span>&minus; {{ falak_currency(cart_total.product_discount) }}</span>
+                        </div>
+                    {% endif %}
+                    {% if cart_total.discount > 0 %}
+                        <div class="cart-summary__row cart-summary__row--discount">
+                            <span>{{ trans('cart.discount') }}</span>
+                            <span>&minus; {{ falak_currency(cart_total.discount) }}</span>
+                        </div>
+                    {% endif %}
+                    {% if cart_total.special_offer_discount > 0 %}
+                        <div class="cart-summary__row cart-summary__row--discount">
+                            <span>{{ trans('cart.special_offer') }}</span>
+                            <span>&minus; {{ falak_currency(cart_total.special_offer_discount) }}</span>
+                        </div>
+                    {% endif %}
+                    {% if cart_total.free_shipping %}
+                        <p class="cart-summary__note">{{ trans('cart.free_shipping') }}</p>
+                    {% endif %}
+                    <div class="cart-summary__row cart-summary__row--total">
+                        <span>{{ trans('cart.total') }}</span>
+                        <span>{{ falak_currency(cart_total.total) }}</span>
+                    </div>
+
+                    <a class="btn btn--primary btn--block" href="/checkout">{{ trans('cart.checkout') }}</a>
+                    <a class="cart-summary__continue" href="/products">{{ trans('cart.continue_shopping') }}</a>
+                </aside>
+            </div>
+        {% else %}
+            <falak-placeholder data-cart-empty icon="🛒" text="{{ trans('cart.empty') }}"
+                               action-text="{{ trans('cart.start_shopping') }}" action-href="/products"
+                               action-class="btn btn--primary"></falak-placeholder>
+        {% endif %}
+    </div>
+{% endblock %}

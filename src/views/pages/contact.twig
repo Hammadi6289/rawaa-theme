@@ -1,0 +1,33 @@
+{#
+    The store contact page, at /contact-us (a fixed route, so every store has
+    one). The theme's own contact section, with the platform's contact form.
+#}
+{% extends "layouts.master" %}
+
+{% block title %}{{ theme.is_rtl ? "تواصل معنا" : "Contact us" }} — {{ store.name }}{% endblock %}
+
+{% block content %}
+    {% include "components.home.contact" with {
+        component: {
+            title: theme.is_rtl ? "تواصل معنا" : "Contact us",
+            subtitle: theme.is_rtl ? "سنرد عليك في أقرب وقت" : "We will get back to you shortly",
+            show_subject: true
+        },
+        position: 0
+    } %}
+
+    {#
+        Where the shop is. Both elements are the platform's and fill
+        themselves: <falak-store-map> from the store's Google Maps app (the
+        map the merchant embedded, and a link that opens it), <falak-branches>
+        from the store's branches. A store with neither renders nothing here
+        — app.css keeps this section out of the layout until one of them has
+        something to show — so there is no condition to write.
+    #}
+    <section class="block block--store-map">
+        <div class="container">
+            <falak-store-map placement="contact"></falak-store-map>
+            <falak-branches></falak-branches>
+        </div>
+    </section>
+{% endblock %}
