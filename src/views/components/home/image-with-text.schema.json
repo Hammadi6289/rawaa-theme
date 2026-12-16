@@ -2,159 +2,161 @@
     "key": "falak-image-with-text",
     "path": "home.image-with-text",
     "title": {
-        "ar": "صورة مع نص",
-        "en": "Image with Text"
+        "ar": "لماذا تختارنا (صورة مع مميزات)",
+        "en": "Why Choose Us (Image & Highlights)"
     },
-    "icon": "layout-left-line",
+    "icon": "layout-column-line",
     "preview": "images/sections/image-with-text.png",
-    "is_default": false,
+    "is_default": true,
+    "default_sort": 80,
     "areas": [
         "home",
         "pages"
     ],
     "styleable": [
-        {
-            "id": "body",
-            "label": {
-                "ar": "صندوق النص",
-                "en": "Text box"
-            },
-            "properties": [
-                "max_width",
-                "align_self",
-                "text_align",
-                "padding_block",
-                "padding_inline",
-                "background_color",
-                "border_radius",
-                "border_width",
-                "border_color"
-            ]
-        },
-        {
-            "id": "title",
-            "label": {
-                "ar": "العنوان",
-                "en": "Title"
-            }
-        },
-        {
-            "id": "text",
-            "label": {
-                "ar": "النص",
-                "en": "Text"
-            }
-        },
-        {
-            "id": "button_text",
-            "label": {
-                "ar": "الزر",
-                "en": "Button"
-            },
-            "properties": [
-                "font_size",
-                "font_weight",
-                "color",
-                "background_color",
-                "border_radius",
-                "border_width",
-                "border_color",
-                "padding_block",
-                "padding_inline",
-                "align_self"
-            ]
-        },
-        {
-            "id": "image",
-            "label": {
-                "ar": "الصورة",
-                "en": "Image"
-            },
-            "properties": [
-                "max_width",
-                "align_self",
-                "border_radius",
-                "border_width",
-                "border_color"
-            ]
-        }
+        { "id": "body", "label": { "ar": "لوحة النص", "en": "Text panel" } },
+        { "id": "title", "label": { "ar": "العنوان", "en": "Title" } }
     ],
     "fields": [
         {
             "id": "image",
             "type": "string",
             "format": "image",
-            "label": {
-                "ar": "الصورة",
-                "en": "Image"
-            },
-            "description": {
-                "ar": "المقاس المناسب 800×600 بكسل",
-                "en": "Recommended size 800x600 px"
-            },
-            "required": true
+            "label": { "ar": "الصورة", "en": "Editorial photo" },
+            "required": false
+        },
+        {
+            "id": "eyebrow",
+            "type": "string",
+            "format": "text",
+            "label": { "ar": "عنوان تمهيدي صغير", "en": "Eyebrow label" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 60,
+            "value": { "ar": "لماذا تختارنا؟", "en": "Why Choose Us?" }
         },
         {
             "id": "title",
             "type": "string",
             "format": "text",
-            "label": {
-                "ar": "العنوان",
-                "en": "Title"
-            },
+            "label": { "ar": "العنوان الرئيسي", "en": "Headline" },
             "multilanguage": true,
             "required": false,
-            "maxLength": 100
+            "maxLength": 120,
+            "value": { "ar": "نوفر تشكيلة منتقاة من أحدث صيحات الأزياء النسائية", "en": "Curated Collections of the Latest Modest Fashion Trends" }
         },
         {
-            "id": "text",
+            "id": "feature1_title",
             "type": "string",
-            "format": "textarea",
-            "label": {
-                "ar": "النص",
-                "en": "Text"
-            },
+            "format": "text",
+            "label": { "ar": "الميزة الأولى — العنوان", "en": "Highlight 1 — Title" },
             "multilanguage": true,
             "required": false,
-            "maxLength": 500
+            "maxLength": 60,
+            "value": { "ar": "تصاميم عصرية", "en": "Modern Designs" }
+        },
+        {
+            "id": "feature1_text",
+            "type": "string",
+            "format": "textarea",
+            "label": { "ar": "الميزة الأولى — الوصف", "en": "Highlight 1 — Description" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 180,
+            "value": { "ar": "نوفر أحدث صيحات الموضة بتشكيلات تناسب مختلف الأذواق والمناسبات.", "en": "We bring the latest silhouettes tailored for every taste and occasion." }
+        },
+        {
+            "id": "feature2_title",
+            "type": "string",
+            "format": "text",
+            "label": { "ar": "الميزة الثانية — العنوان", "en": "Highlight 2 — Title" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 60,
+            "value": { "ar": "جودة تستحق الثقة", "en": "Quality You Can Trust" }
+        },
+        {
+            "id": "feature2_text",
+            "type": "string",
+            "format": "textarea",
+            "label": { "ar": "الميزة الثانية — الوصف", "en": "Highlight 2 — Description" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 180,
+            "value": { "ar": "نختار لك خامات عالية الجودة تمنحك الراحة والأناقة في كل إطلالة.", "en": "We handpick premium fabrics that deliver lasting comfort and refined grace." }
         },
         {
             "id": "button_text",
             "type": "string",
             "format": "text",
-            "label": {
-                "ar": "نص الزر",
-                "en": "Button label"
-            },
+            "label": { "ar": "نص الزر (اختياري)", "en": "Button label (optional)" },
             "multilanguage": true,
             "required": false,
             "maxLength": 40
         },
         {
+            "id": "button_link_type",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": { "ar": "وجهة الزر", "en": "Button destination" },
+            "value": "products",
+            "options": [
+                { "label": { "ar": "كل المنتجات", "en": "All products" }, "value": "products" },
+                { "label": { "ar": "تصنيف محدد", "en": "Specific category" }, "value": "category" },
+                { "label": { "ar": "منتج محدد", "en": "Specific product" }, "value": "product" },
+                { "label": { "ar": "الصفحة الرئيسية", "en": "Homepage" }, "value": "home" },
+                { "label": { "ar": "رابط مخصص", "en": "Custom link" }, "value": "custom" }
+            ],
+            "required": false
+        },
+        {
+            "id": "button_category",
+            "type": "string",
+            "format": "category",
+            "label": { "ar": "اختر التصنيف", "en": "Select category" },
+            "required": false,
+            "conditions": [
+                { "id": "button_link_type", "value": "category" }
+            ]
+        },
+        {
+            "id": "button_product",
+            "type": "string",
+            "format": "product",
+            "label": { "ar": "اختر المنتج", "en": "Select product" },
+            "required": false,
+            "conditions": [
+                { "id": "button_link_type", "value": "product" }
+            ]
+        },
+        {
             "id": "button_url",
             "type": "string",
             "format": "text",
-            "label": {
-                "ar": "رابط الزر",
-                "en": "Button link"
-            },
+            "label": { "ar": "الرابط المخصص", "en": "Custom URL" },
             "required": false,
             "maxLength": 255,
             "conditions": [
-                {
-                    "id": "button_text",
-                    "operation": "not_empty"
-                }
+                { "id": "button_link_type", "value": "custom" }
+            ]
+        },
+        {
+            "id": "height",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": { "ar": "ارتفاع القسم", "en": "Section height" },
+            "value": "420",
+            "options": [
+                { "label": { "ar": "مدمج (340 بكسل)", "en": "Compact (340px)" }, "value": "340" },
+                { "label": { "ar": "متوسط (420 بكسل — الافتراضي)", "en": "Standard (420px — Default)" }, "value": "420" },
+                { "label": { "ar": "طويل (520 بكسل)", "en": "Tall (520px)" }, "value": "520" }
             ]
         },
         {
             "id": "flipped",
             "type": "boolean",
             "format": "switch",
-            "label": {
-                "ar": "عكس اتجاه الصورة",
-                "en": "Flip image side"
-            },
+            "label": { "ar": "عكس موضع الصورة والنص", "en": "Flip image and text sides" },
             "value": false
         }
     ]

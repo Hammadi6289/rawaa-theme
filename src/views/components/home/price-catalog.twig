@@ -1,0 +1,98 @@
+{#
+    Rawaa Editorial Price Catalog — merchant-placeable home & page component.
+    Matches screenshot #2:
+      - Full-width warm sand beige (#E3D5BF) band
+      - Centered heading + gold subtitle
+      - 2-column luxury boutique price list: square thumbnail, product title,
+        dotted leader line, price, and 1-line poetic description underneath.
+    Supports picking live store products (hydrated by home.js) or custom items.
+#}
+{% set is_ar = theme.is_rtl %}
+{% set title = component.title|default(is_ar ? 'فرصة مثالية لتجديد إطلالتك' : 'A Perfect Opportunity to Refresh Your Wardrobe') %}
+{% set subtitle = component.subtitle|default(is_ar ? 'نوصل طلبك بأسرع وقت مع تغليف أنيق يحافظ على جودة المنتجات' : 'Fast delivery with signature luxury packaging that preserves every detail') %}
+{% set items = component.items|default([]) %}
+{% set currency = store.currency|default(is_ar ? 'ر.س' : 'SAR') %}
+{% set fallback_imgs = [
+    'images/gold-abaya.jpg'|asset,
+    'images/hero-model.jpg'|asset,
+    'images/why-us-fashion.jpg'|asset,
+    'images/lookbook-main.jpg'|asset
+] %}
+
+{% if items|length == 0 %}
+    {% set items = is_ar ? [
+        { 'title': 'عباية لجين', 'description': 'كل قطعة صُممت لتبرز جمال حضورك.', 'price': '649.99', 'image': fallback_imgs[0] },
+        { 'title': 'عباية ريتال', 'description': 'إطلالات راقية... لأن الأناقة أسلوب حياة.', 'price': '649.99', 'image': fallback_imgs[1] },
+        { 'title': 'عباية سُدن', 'description': 'اختيارات مميزة لامرأة تعشق الأناقة.', 'price': '649.99', 'image': fallback_imgs[2] },
+        { 'title': 'عباية جُمان', 'description': 'تسوقي الآن واستمتعي بتجربة استثنائية.', 'price': '649.99', 'image': fallback_imgs[3] },
+        { 'title': 'عباية ترف', 'description': 'أناقة تُلهم إطلالتك في كل مناسبة.', 'price': '649.00', 'image': fallback_imgs[1] },
+        { 'title': 'عباية أريج', 'description': 'الموضة التي تبحثين عنها في مكان واحد.', 'price': '649.00', 'image': fallback_imgs[0] },
+        { 'title': 'عباية لُمى', 'description': 'حيث تلتقي الفخامة مع البساطة.', 'price': '650.99', 'image': fallback_imgs[3] },
+        { 'title': 'عباية ليان', 'description': 'فخامة في التفاصيل... وأناقة في كل إطلالة.', 'price': '649.99', 'image': fallback_imgs[2] }
+    ] : [
+        { 'title': 'Lujain Embroidered Abaya', 'description': 'Every piece is tailored to elevate your presence.', 'price': '649.99', 'image': fallback_imgs[0] },
+        { 'title': 'Rital Champagne Abaya', 'description': 'Refined silhouettes — because elegance is a lifestyle.', 'price': '649.99', 'image': fallback_imgs[1] },
+        { 'title': 'Sadan Linen Abaya', 'description': 'Curated picks for women who adore timeless grace.', 'price': '649.99', 'image': fallback_imgs[2] },
+        { 'title': 'Juman Botanical Abaya', 'description': 'Shop now and enjoy an extraordinary boutique experience.', 'price': '649.99', 'image': fallback_imgs[3] },
+        { 'title': 'Taraf Silk-Blend Abaya', 'description': 'Effortless sophistication for every occasion.', 'price': '649.00', 'image': fallback_imgs[1] },
+        { 'title': 'Areej Midnight Abaya', 'description': 'The modern modest fashion you seek, all in one place.', 'price': '649.00', 'image': fallback_imgs[0] },
+        { 'title': 'Luma Classic Abaya', 'description': 'Where understated luxury meets pure simplicity.', 'price': '650.99', 'image': fallback_imgs[3] },
+        { 'title': 'Layan Signature Abaya', 'description': 'Luxury in every stitch, grace in every step.', 'price': '649.99', 'image': fallback_imgs[2] }
+    ] %}
+{% endif %}
+
+<section class="block block--price-catalog rawaa-catalog-block" id="price-catalog-{{ position }}" {{ falak_section() }}>
+    <div class="container">
+        {% if title or subtitle %}
+            <div class="rawaa-section-head" data-reveal="fade">
+                {% if title %}
+                    <h2 class="rawaa-section-head__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}" data-falak-part="title">{{ title }}</h2>
+                {% endif %}
+                {% if subtitle %}
+                    <p class="rawaa-section-head__subtitle" data-falak-field="subtitle" data-falak-label="{{ trans('editor.field.description') }}" data-falak-part="subtitle">{{ subtitle }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <div class="rawaa-catalog__grid" data-falak-field="items" data-falak-label="{{ trans('editor.field.items') }}" data-falak-bind="none">
+            {% for item in items %}
+                {% set pid = item.product|default(attribute(item, 'items.product')|default('')) %}
+                {% set img = item.image|default(attribute(item, 'items.image')|default('')) %}
+                {% if not img or (img starts with '/theme-assets/') %}{% set img = fallback_imgs[loop.index0 % 4] %}{% endif %}
+                {% set item_title = item.title|default(attribute(item, 'items.title')|default('')) %}
+                {% set item_desc = item.description|default(attribute(item, 'items.description')|default('')) %}
+                {% set item_price = item.price|default(attribute(item, 'items.price')|default('')) %}
+                {% set ltype = item.link_type|default(attribute(item, 'items.link_type')|default(pid ? 'product' : 'products')) %}
+                {% if ltype is iterable %}{% set ltype = ltype|first %}{% endif %}
+                {% set href = pid ? ('/product/' ~ pid) : (item.url|default('/products')) %}
+                {% if ltype == 'category' and (item.link_category|default(attribute(item, 'items.link_category')|default(null))) %}
+                    {% set href = '/products?category_id[]=' ~ (item.link_category|default(attribute(item, 'items.link_category'))) %}
+                {% elseif ltype == 'products' and not pid %}
+                    {% set href = '/products' %}
+                {% endif %}
+
+                <a class="rawaa-catalog__row" href="{{ href }}"
+                   {% if pid %}data-lookbook-product="{{ pid }}"{% endif %}
+                   data-reveal="slide-up" style="--reveal-delay: {{ 40 + (loop.index0 % 8) * 45 }}ms;">
+                    <div class="rawaa-catalog__thumb">
+                        <img src="{{ img }}" alt="{{ item_title }}" loading="lazy" data-lookbook-img>
+                    </div>
+
+                    <div class="rawaa-catalog__body">
+                        <div class="rawaa-catalog__top">
+                            <h3 class="rawaa-catalog__name" data-lookbook-title>{{ item_title }}</h3>
+                            <span class="rawaa-catalog__leader" aria-hidden="true"></span>
+                            <span class="rawaa-catalog__price" data-lookbook-price>
+                                {% if item_price %}{{ item_price }} {{ currency }}{% endif %}
+                            </span>
+                        </div>
+                        {% if item_desc %}
+                            <p class="rawaa-catalog__desc">{{ item_desc }}</p>
+                        {% endif %}
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+

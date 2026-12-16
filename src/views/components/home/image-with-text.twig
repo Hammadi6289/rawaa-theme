@@ -1,40 +1,91 @@
 {#
-    Image with text — merchant-placeable content block (home + builder pages).
-    | Variable              | Type    | Description                          |
-    | component.image       | string  | image URL                            |
-    | component.title       | ?string | localized server-side                |
-    | component.text        | ?string | localized server-side                |
-    | component.button_text | ?string | CTA label                            |
-    | component.button_url  | ?string | CTA target                           |
-    | component.flipped     | ?bool   | image on the end side instead        |
-    | position              | int     |                                      |
-
-    Customizer bindings — full rules in README, "Customizer annotations".
-    | Element | Tag                                                              |
-    | img     | data-falak-field="image"  (an <img> binds to src by default)      |
-    | h2      | data-falak-field="title"                                         |
-    | p       | data-falak-field="text"                                          |
-    | a.btn   | data-falak-field="button_text" data-falak-bind-href="button_url" |
-
-    The tag goes on the <img>, not on .image-text__media: a wrapper's default
-    binding is text, so the image URL would be written into it as a caption.
-
-    Styleable parts: `body` on .image-text__body. The title, text, button and
-    image are styled through their existing data-falak-field tags.
+    Rawaa Why Choose Us — Full-bleed 50/50 split image + warm gold panel.
+    Matches screenshot #9:
+      - Start side: warm gold/sand (#B49E78) panel with eyebrow ("لماذا تختارنا؟"),
+        bold white headline, and stacked feature rows with circular translucent
+        4-point sparkle icons.
+      - End side: full-bleed editorial photograph.
+      - Supports `flipped` toggle to swap sides cleanly in RTL & LTR.
 #}
-<section class="block block--image-text" id="image-text-{{ position }}" {{ falak_section() }}>
-    <div class="container">
-        <div class="image-text{{ component.flipped ? ' image-text--flipped' : '' }}">
-            <div class="image-text__media">
-                <img data-falak-field="image" data-falak-label="{{ trans('editor.field.image') }}" src="{{ component.image }}" alt="{{ component.title|default('') }}" loading="lazy">
-            </div>
-            <div class="image-text__body" data-falak-part="body">
-                {% if component.title %}<h2 data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}">{{ component.title }}</h2>{% endif %}
-                {% if component.text %}<p data-falak-field="text" data-falak-label="{{ trans('editor.field.text') }}">{{ component.text }}</p>{% endif %}
-                {% if component.button_text and component.button_url %}
-                    <a class="btn btn--outline" data-falak-field="button_text" data-falak-label="{{ trans('editor.field.button') }}" data-falak-bind-href="button_url" href="{{ component.button_url }}">{{ component.button_text }}</a>
+{% set is_ar = theme.is_rtl %}
+{% set img = component.image|default('')|trim %}
+{% if not img or (img starts with '/theme-assets/') %}{% set img = 'images/why-us-fashion.jpg'|asset %}{% endif %}
+{% set b_ltype = component.button_link_type|default('products') %}
+{% if b_ltype is iterable %}{% set b_ltype = b_ltype|first %}{% endif %}
+{% set btn_href = component.button_url|default('/products') %}
+{% if b_ltype == 'category' and component.button_category|default(null) %}
+    {% set btn_href = '/products?category_id[]=' ~ component.button_category %}
+{% elseif b_ltype == 'product' and component.button_product|default(null) %}
+    {% set btn_href = '/product/' ~ component.button_product %}
+{% elseif b_ltype == 'products' %}
+    {% set btn_href = '/products' %}
+{% elseif b_ltype == 'home' %}
+    {% set btn_href = '/' %}
+{% endif %}
+{% set eyebrow = component.eyebrow|default(is_ar ? 'لماذا تختارنا؟' : 'Why Choose Us?') %}
+{% set title = component.title|default(is_ar ? 'نوفر تشكيلة منتقاة من أحدث صيحات الأزياء النسائية' : 'Curated Collections of the Latest Modest Fashion Trends') %}
+{% set f1_title = component.feature1_title|default(is_ar ? 'تصاميم عصرية' : 'Modern Designs') %}
+{% set f1_text = component.feature1_text|default(is_ar ? 'نوفر أحدث صيحات الموضة بتشكيلات تناسب مختلف الأذواق والمناسبات.' : 'We bring the latest silhouettes tailored for every taste and occasion.') %}
+{% set f2_title = component.feature2_title|default(is_ar ? 'جودة تستحق الثقة' : 'Quality You Can Trust') %}
+{% set f2_text = component.feature2_text|default(is_ar ? 'نختار لك خامات عالية الجودة تمنحك الراحة والأناقة في كل إطلالة.' : 'We handpick premium fabrics that deliver lasting comfort and refined grace.') %}
+
+{% set why_h = component.height|default('420') %}
+{% if why_h is iterable %}{% set why_h = why_h|first %}{% endif %}
+
+<section class="block block--image-text rawaa-whyus-block" id="image-text-{{ position }}" style="--rawaa-whyus-h: {{ why_h }}px;" {{ falak_section() }}>
+    <div class="rawaa-whyus{{ component.flipped ? ' rawaa-whyus--flipped' : '' }}">
+        <div class="rawaa-whyus__panel" data-falak-part="body" data-reveal="slide-up">
+            <div class="rawaa-whyus__panel-inner">
+                {% if eyebrow %}
+                    <span class="rawaa-whyus__eyebrow" data-falak-field="eyebrow" data-falak-label="{{ trans('editor.field.badge') }}">{{ eyebrow }}</span>
+                {% endif %}
+
+                {% if title %}
+                    <h2 class="rawaa-whyus__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}">{{ title }}</h2>
+                {% endif %}
+
+                {% if component.text|default(null) %}
+                    <p class="rawaa-whyus__lead" data-falak-field="text" data-falak-label="{{ trans('editor.field.text') }}">{{ component.text }}</p>
+                {% endif %}
+
+                <div class="rawaa-whyus__features">
+                    {% if f1_title %}
+                        <div class="rawaa-whyus__item" data-reveal="slide-up" style="--reveal-delay: 80ms;">
+                            <span class="rawaa-whyus__ico" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z"/></svg>
+                            </span>
+                            <div>
+                                <h3 data-falak-field="feature1_title" data-falak-label="{{ trans('editor.field.title') }}">{{ f1_title }}</h3>
+                                {% if f1_text %}<p data-falak-field="feature1_text" data-falak-label="{{ trans('editor.field.text') }}">{{ f1_text }}</p>{% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {% if f2_title %}
+                        <div class="rawaa-whyus__item" data-reveal="slide-up" style="--reveal-delay: 160ms;">
+                            <span class="rawaa-whyus__ico" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z"/></svg>
+                            </span>
+                            <div>
+                                <h3 data-falak-field="feature2_title" data-falak-label="{{ trans('editor.field.title') }}">{{ f2_title }}</h3>
+                                {% if f2_text %}<p data-falak-field="feature2_text" data-falak-label="{{ trans('editor.field.text') }}">{{ f2_text }}</p>{% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+
+                {% if component.button_text and btn_href %}
+                    <div class="rawaa-whyus__cta">
+                        <a class="rawaa-btn rawaa-btn--espresso"
+                           data-falak-field="button_text" data-falak-label="{{ trans('editor.field.button') }}"
+                           href="{{ btn_href }}">{{ component.button_text }}</a>
+                    </div>
                 {% endif %}
             </div>
+        </div>
+
+        <div class="rawaa-whyus__media" data-reveal="fade">
+            <img data-falak-field="image" data-falak-label="{{ trans('editor.field.image') }}" src="{{ img }}" alt="{{ title }}" loading="lazy">
         </div>
     </div>
 </section>

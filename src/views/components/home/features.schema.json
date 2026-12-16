@@ -5,127 +5,90 @@
         "ar": "مميزات المتجر",
         "en": "Store Features"
     },
-    "icon": "star-line",
+    "icon": "award-line",
     "preview": "images/sections/features.png",
     "is_default": true,
-    "default_sort": 40,
-    "areas": ["home", "pages"],
+    "default_sort": 90,
+    "areas": [
+        "home",
+        "pages"
+    ],
     "styleable": [
-        {
-            "id": "title",
-            "label": {
-                "ar": "عنوان القسم",
-                "en": "Section title"
-            }
-        },
-        {
-            "id": "items",
-            "label": {
-                "ar": "البطاقة",
-                "en": "Card"
-            },
-            "properties": [
-                "max_width",
-                "align_self",
-                "text_align",
-                "padding_block",
-                "padding_inline",
-                "background_color",
-                "border_radius",
-                "border_width",
-                "border_color"
-            ]
-        },
-        {
-            "id": "card_icon",
-            "label": {
-                "ar": "أيقونة البطاقة",
-                "en": "Card icon"
-            },
-            "properties": [
-                "max_width",
-                "align_self",
-                "border_radius",
-                "border_width",
-                "border_color"
-            ]
-        },
-        {
-            "id": "card_title",
-            "label": {
-                "ar": "عنوان البطاقة",
-                "en": "Card title"
-            }
-        },
-        {
-            "id": "card_text",
-            "label": {
-                "ar": "نص البطاقة",
-                "en": "Card text"
-            }
-        }
+        { "id": "title", "label": { "ar": "العنوان", "en": "Title" } },
+        { "id": "card_icon", "label": { "ar": "دائرة الأيقونة", "en": "Icon circle" } },
+        { "id": "card_title", "label": { "ar": "عنوان الميزة", "en": "Feature title" } },
+        { "id": "card_text", "label": { "ar": "وصف الميزة", "en": "Feature description" } }
     ],
     "fields": [
         {
             "id": "title",
             "type": "string",
             "format": "text",
-            "label": {
-                "ar": "عنوان القسم",
-                "en": "Section title"
-            },
+            "label": { "ar": "عنوان القسم", "en": "Section title" },
             "multilanguage": true,
             "required": false,
-            "maxLength": 100
+            "maxLength": 100,
+            "value": { "ar": "أزياء تجمع بين الجودة والذوق الرفيع", "en": "Fashion Blending Quality & Refined Taste" }
+        },
+        {
+            "id": "subtitle",
+            "type": "string",
+            "format": "text",
+            "label": { "ar": "النص الفرعي", "en": "Subtitle" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 180,
+            "value": { "ar": "نوفر لك تجربة متكاملة تجمع بين الجودة والثقة وسهولة الطلب من البداية حتى التوصيل", "en": "A seamless boutique experience combining quality, trust, and effortless delivery" }
+        },
+        {
+            "id": "show_icons",
+            "type": "boolean",
+            "format": "switch",
+            "label": { "ar": "إظهار الأيقونات", "en": "Show icons" },
+            "value": true
+        },
+        {
+            "id": "circle_size",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": { "ar": "حجم دوائر الأيقونات", "en": "Icon circle size" },
+            "description": { "ar": "تحكم بحجم الدوائر بسهولة حسب ذوقك", "en": "Adjust the size of the feature icon circles" },
+            "value": "152",
+            "options": [
+                { "label": { "ar": "صغير (128 بكسل)", "en": "Small (128px)" }, "value": "128" },
+                { "label": { "ar": "قياسي (152 بكسل — الافتراضي)", "en": "Standard (152px — Default)" }, "value": "152" },
+                { "label": { "ar": "كبير (176 بكسل)", "en": "Large (176px)" }, "value": "176" },
+                { "label": { "ar": "كبير جداً (196 بكسل)", "en": "Extra Large (196px)" }, "value": "196" }
+            ],
+            "conditions": [
+                { "id": "show_icons", "value": true }
+            ]
         },
         {
             "id": "items",
             "type": "collection",
             "format": "collection",
-            "label": {
-                "ar": "المميزات",
-                "en": "Features"
-            },
-            "item_label": {
-                "ar": "ميزة",
-                "en": "Feature"
-            },
-            "required": true,
-            "minLength": 1,
+            "label": { "ar": "المميزات", "en": "Features" },
+            "item_label": { "ar": "ميزة", "en": "Feature" },
+            "required": false,
+            "minLength": 2,
             "maxLength": 6,
             "value": [
                 {
-                    "items.icon": null,
-                    "items.title": {
-                        "ar": "شحن سريع",
-                        "en": "Fast shipping"
-                    },
-                    "items.text": {
-                        "ar": "توصيل لجميع مدن المملكة",
-                        "en": "Delivery to every city"
-                    }
+                    "items.title": { "ar": "تغليف أنيق", "en": "Signature Packaging" },
+                    "items.text": { "ar": "تجربة شراء مميزة تليق بك", "en": "An elevated unboxing experience crafted for you" }
                 },
                 {
-                    "items.icon": null,
-                    "items.title": {
-                        "ar": "دفع آمن",
-                        "en": "Secure payment"
-                    },
-                    "items.text": {
-                        "ar": "جميع وسائل الدفع مدعومة",
-                        "en": "All payment methods supported"
-                    }
+                    "items.title": { "ar": "تسوقي بثقة", "en": "Shop with Confidence" },
+                    "items.text": { "ar": "دفع آمن وسياسة استبدال واسترجاع مضمونة", "en": "Secure checkout and hassle-free exchanges & returns" }
                 },
                 {
-                    "items.icon": null,
-                    "items.title": {
-                        "ar": "دعم متواصل",
-                        "en": "Always-on support"
-                    },
-                    "items.text": {
-                        "ar": "فريقنا جاهز لمساعدتك",
-                        "en": "Our team is ready to help"
-                    }
+                    "items.title": { "ar": "توصيل سريع وآمن", "en": "Fast & Safe Delivery" },
+                    "items.text": { "ar": "نوصل طلبك في الوقت المحدد وبأفضل عناية", "en": "Delivered on time with utmost care to your doorstep" }
+                },
+                {
+                    "items.title": { "ar": "جودة تستحقينها", "en": "Quality You Deserve" },
+                    "items.text": { "ar": "تصميمات مختارة بعناية بخامات عالية الجودة", "en": "Thoughtfully curated silhouettes in premium fabrics" }
                 }
             ],
             "fields": [
@@ -133,20 +96,14 @@
                     "id": "items.icon",
                     "type": "string",
                     "format": "image",
-                    "label": {
-                        "ar": "أيقونة",
-                        "en": "Icon"
-                    },
+                    "label": { "ar": "أيقونة مخصصة (اختياري)", "en": "Custom icon (optional)" },
                     "required": false
                 },
                 {
                     "id": "items.title",
                     "type": "string",
                     "format": "text",
-                    "label": {
-                        "ar": "العنوان",
-                        "en": "Title"
-                    },
+                    "label": { "ar": "العنوان", "en": "Title" },
                     "multilanguage": true,
                     "required": true,
                     "maxLength": 60
@@ -155,29 +112,12 @@
                     "id": "items.text",
                     "type": "string",
                     "format": "textarea",
-                    "label": {
-                        "ar": "النص",
-                        "en": "Text"
-                    },
+                    "label": { "ar": "الوصف", "en": "Description" },
                     "multilanguage": true,
                     "required": false,
                     "maxLength": 160
                 }
             ]
-        },
-        {
-            "id": "show_icons",
-            "type": "boolean",
-            "format": "switch",
-            "label": {
-                "ar": "إظهار الأيقونات",
-                "en": "Show icons"
-            },
-            "description": {
-                "ar": "البطاقات التي لا تملك أيقونة تعرض علامة بديلة.",
-                "en": "Cards with no icon of their own fall back to a placeholder mark."
-            },
-            "value": true
         }
     ]
 }

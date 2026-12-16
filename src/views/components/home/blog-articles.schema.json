@@ -1,0 +1,96 @@
+{
+    "key": "falak-blog-articles",
+    "path": "home.blog-articles",
+    "title": {
+        "ar": "مقالات المدونة",
+        "en": "Blog Articles"
+    },
+    "icon": "article-line",
+    "preview": "images/sections/blog-articles.png",
+    "is_default": true,
+    "default_sort": 120,
+    "areas": [
+        "home",
+        "pages"
+    ],
+    "styleable": [
+        { "id": "title", "label": { "ar": "العنوان", "en": "Title" } },
+        { "id": "article_title", "label": { "ar": "عنوان المقال", "en": "Article title" } }
+    ],
+    "fields": [
+        {
+            "id": "title",
+            "type": "string",
+            "format": "text",
+            "label": { "ar": "عنوان القسم", "en": "Section title" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 100,
+            "value": { "ar": "دليلك للأناقة في كل المناسبات", "en": "Your Style Guide for Every Occasion" }
+        },
+        {
+            "id": "limit",
+            "type": "number",
+            "format": "number",
+            "label": { "ar": "عدد المقالات", "en": "Articles count" },
+            "value": 3,
+            "min": 1,
+            "max": 6
+        },
+        {
+            "id": "read_more",
+            "type": "string",
+            "format": "text",
+            "label": { "ar": "نص قراءة المزيد", "en": "Read more label" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 40,
+            "value": { "ar": "قراءة المزيد", "en": "Read More" }
+        },
+        {
+            "id": "items",
+            "type": "collection",
+            "format": "collection",
+            "label": { "ar": "المقالات (في حال عدم وجود تدوينات منشورة)", "en": "Fallback articles" },
+            "item_label": { "ar": "مقال", "en": "Article" },
+            "required": false,
+            "minLength": 1,
+            "maxLength": 6,
+            "value": [
+                {
+                    "items.image": "",
+                    "items.date": { "ar": "27 أغسطس 2026", "en": "Aug 27, 2026" },
+                    "items.title": { "ar": "كيف تختارين إطلالتك المثالية؟", "en": "How to Choose Your Ideal Look?" },
+                    "items.excerpt": { "ar": "اختاري القطع التي تناسبك ونسّقي إطلالتك بثقة لتظهري بأجمل صورة في كل مناسبة.", "en": "Select pieces that flatter your style and layer with confidence for every gathering." },
+                    "items.tag": { "ar": "الإطلالة", "en": "Styling" },
+                    "items.link": "/blogs"
+                },
+                {
+                    "items.image": "",
+                    "items.date": { "ar": "27 أغسطس 2026", "en": "Aug 27, 2026" },
+                    "items.title": { "ar": "أحدث صيحات الموضة النسائية", "en": "Latest Modest Fashion Trends" },
+                    "items.excerpt": { "ar": "جددي إطلالتك مع تصاميم عصرية تجمع بين الأناقة والراحة واللمسات الفاخرة.", "en": "Refresh your wardrobe with modern silhouettes combining poise and comfort." },
+                    "items.tag": { "ar": "عالم الموضة", "en": "Fashion World" },
+                    "items.link": "/blogs"
+                },
+                {
+                    "items.image": "",
+                    "items.date": { "ar": "27 أغسطس 2026", "en": "Aug 27, 2026" },
+                    "items.title": { "ar": "أناقتك تبدأ من اختيارك", "en": "Elegance Begins with Your Choice" },
+                    "items.excerpt": { "ar": "اكتشفي أحدث صيحات الموضة واختاري إطلالتك بأسلوب يعكس ذوقك وشخصيتك.", "en": "Discover seasonal highlights and curate outfits that express your signature taste." },
+                    "items.tag": { "ar": "الأناقة", "en": "Elegance" },
+                    "items.link": "/blogs"
+                }
+            ],
+            "fields": [
+                { "id": "items.image", "type": "string", "format": "image", "label": { "ar": "صورة المقال", "en": "Image" }, "required": false },
+                { "id": "items.date", "type": "string", "format": "text", "label": { "ar": "التاريخ", "en": "Date" }, "multilanguage": true, "required": false, "maxLength": 40 },
+                { "id": "items.title", "type": "string", "format": "text", "label": { "ar": "العنوان", "en": "Title" }, "multilanguage": true, "required": true, "maxLength": 120 },
+                { "id": "items.excerpt", "type": "string", "format": "textarea", "label": { "ar": "مقتطف", "en": "Excerpt" }, "multilanguage": true, "required": false, "maxLength": 220 },
+                { "id": "items.tag", "type": "string", "format": "text", "label": { "ar": "الوسم", "en": "Tag" }, "multilanguage": true, "required": false, "maxLength": 40 },
+                { "id": "items.link", "type": "string", "format": "text", "label": { "ar": "الرابط", "en": "Link" }, "required": false, "maxLength": 255 }
+            ]
+        }
+    ]
+}
+

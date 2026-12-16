@@ -1,0 +1,99 @@
+{
+    "key": "falak-store-stats",
+    "path": "home.store-stats",
+    "title": {
+        "ar": "إحصائيات المتجر (بنر فاخر)",
+        "en": "Store Stats Banner"
+    },
+    "icon": "bar-chart-2-line",
+    "preview": "images/sections/store-stats.png",
+    "is_default": true,
+    "default_sort": 130,
+    "areas": [
+        "home",
+        "pages"
+    ],
+    "fields": [
+        {
+            "id": "background_image",
+            "type": "string",
+            "format": "image",
+            "label": { "ar": "صورة الخلفية", "en": "Background image" },
+            "required": false
+        },
+        {
+            "id": "count_up",
+            "type": "boolean",
+            "format": "switch",
+            "label": { "ar": "حركة تصاعدية للأرقام", "en": "Animate count-up numbers" },
+            "value": true
+        },
+        {
+            "id": "items",
+            "type": "collection",
+            "format": "collection",
+            "label": { "ar": "الإحصائيات", "en": "Stats" },
+            "item_label": { "ar": "إحصائية", "en": "Stat" },
+            "required": false,
+            "minLength": 2,
+            "maxLength": 4,
+            "value": [
+                {
+                    "items.icon": "star",
+                    "items.value": "98%",
+                    "items.label": { "ar": "نسبة رضا العملاء", "en": "Customer Satisfaction" }
+                },
+                {
+                    "items.icon": "heart",
+                    "items.value": "+500",
+                    "items.label": { "ar": "عميل راضٍ ومتكرر", "en": "Loyal Returning Shoppers" }
+                },
+                {
+                    "items.icon": "headset",
+                    "items.value": "24/7",
+                    "items.label": { "ar": "خدمة عملاء على مدار الساعة", "en": "Dedicated Customer Support" }
+                }
+            ],
+            "fields": [
+                {
+                    "id": "items.icon",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": { "ar": "الأيقونة", "en": "Icon" },
+                    "value": "star",
+                    "options": [
+                        { "label": { "ar": "نجمة", "en": "Star" }, "value": "star" },
+                        { "label": { "ar": "قلب", "en": "Heart" }, "value": "heart" },
+                        { "label": { "ar": "دعم فني 24/7", "en": "Customer Support" }, "value": "headset" },
+                        { "label": { "ar": "عملاء", "en": "Customers / Users" }, "value": "users" },
+                        { "label": { "ar": "حقيبة تسوق", "en": "Shopping Bag" }, "value": "bag" },
+                        { "label": { "ar": "سلة مشتريات", "en": "Shopping Cart" }, "value": "cart" },
+                        { "label": { "ar": "صندوق طلبات", "en": "Orders / Box" }, "value": "box" },
+                        { "label": { "ar": "توصيل سريع", "en": "Fast Delivery" }, "value": "truck" },
+                        { "label": { "ar": "هدية / تغليف", "en": "Gift / Packaging" }, "value": "gift" },
+                        { "label": { "ar": "ضمان وأمان", "en": "Trust / Shield" }, "value": "shield" },
+                        { "label": { "ar": "فخامة / ألماس", "en": "Luxury / Diamond" }, "value": "diamond" },
+                        { "label": { "ar": "جودة وتميز", "en": "Quality / Award" }, "value": "award" }
+                    ]
+                },
+                {
+                    "id": "items.value",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "الرقم", "en": "Value" },
+                    "required": true,
+                    "maxLength": 20
+                },
+                {
+                    "id": "items.label",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "الوصف", "en": "Label" },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 60
+                }
+            ]
+        }
+    ]
+}

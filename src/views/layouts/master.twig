@@ -53,7 +53,8 @@
 
     {% block styles %}{% endblock %}
     {# ?v= busts browser caches from before the dev no-cache header; bump on asset changes #}
-    <link rel="stylesheet" href="{{ 'styles/app.css'|asset }}?v=57">
+    <link rel="stylesheet" href="{{ 'styles/app.css'|asset }}?v=58">
+    <link rel="stylesheet" href="{{ 'styles/rawaa.css'|asset }}?v=6">
 
     <style>
         :root {
@@ -142,7 +143,8 @@
     {# platform injections: custom CSS, tracking, content protection #}
     {% hook 'head:end' %}
 </head>
-<body class="theme-falak {% hook 'body:classes' %}{{ theme.settings.get('topnav_is_dark') ? ' topnav-is-dark' : '' }}{{ theme.settings.get('footer_is_dark') ? ' footer-is-dark' : '' }}">
+{% set is_home_page = page.slug|default('') in ['home', 'index', ''] %}
+<body class="theme-falak theme-rawaa{% if is_home_page %} page-is-home{% endif %}{% if theme.settings.get('header_hanging_logo', true) and is_home_page %} has-hanging-logo{% endif %}{{ theme.settings.get('footer_is_dark') ? ' footer-is-dark' : '' }} {% hook 'body:classes' %}">
     {% hook 'body:start' %}
 
     {#
@@ -185,6 +187,15 @@
        the add-to-cart card above. app.js stops routing its own bridge here
        when it sees this element, so a message never shows twice. #}
     <falak-notifications position="top-end"></falak-notifications>
+
+    {# Floating back-to-top chevron — positioned directly above the platform's own WhatsApp widget #}
+    <div class="rawaa-floating-actions" aria-label="{{ trans('common.quick_actions') }}">
+        <button class="rawaa-fab rawaa-fab--top" type="button" data-back-to-top aria-label="{{ trans('common.back_to_top') }}">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m18 15-6-6-6 6"/>
+            </svg>
+        </button>
+    </div>
 
     {# platform injection: FalakSDK script + init #}
     {% hook 'body:end' %}
@@ -229,7 +240,7 @@
         })();
     </script>
 
-    <script defer src="{{ 'js/app.js'|asset }}?v=24"></script>
+    <script defer src="{{ 'js/app.js'|asset }}?v=27"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

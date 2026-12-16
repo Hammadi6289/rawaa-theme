@@ -1,42 +1,81 @@
 {#
-    Photo grid — merchant-placeable image tiles with optional links.
-    | Variable                 | Type    | Description                 |
-    | component.title          | ?string | section title               |
-    | component.items[].image  | string  | image URL                   |
-    | component.items[].title  | ?string | caption, localized          |
-    | component.items[].url    | ?string | tile link                   |
-    | position                 | int     |                             |
-
-    Customizer bindings — full rules in README, "Customizer annotations".
-    | Element                     | Tag                                             |
-    | h2.block__title             | data-falak-field="title"                        |
-    | .photo-tile (both branches) | data-falak-field="items" data-falak-bind="none" |
-
-    Both sides of the {% if item.url %} carry the tag, or half the tiles would
-    be unselectable depending on whether the merchant set a link.
-
-    Styleable parts: `caption` on the tile caption, in both the linked and the
-    plain branch. The tile is styled through its data-falak-field="items" tag.
+    Rawaa 2x2 Editorial Promo Photo Grid — merchant-placeable home & page component.
+    Supports Jalawi-style link_type picker + guaranteed local asset fallback images.
 #}
-<section class="block block--photo-grid" id="photo-grid-{{ position }}" {{ falak_section() }}>
+{% set is_ar = theme.is_rtl %}
+{% set items = component.items|default([]) %}
+{% set fallback_images = [
+    'images/lookbook-main.jpg'|asset,
+    'images/gold-abaya.jpg'|asset,
+    'images/why-us-fashion.jpg'|asset,
+    'images/editorial-banner.jpg'|asset
+] %}
+
+{% if items|length == 0 %}
+    {% set items = [
+        { 'image': '', 'title': is_ar ? 'اختاري ما يشبه شخصيتك' : 'Choose What Reflects You', 'button_text': is_ar ? 'تسوق الآن' : 'Shop Now', 'link_type': 'products', 'badge': '' },
+        { 'image': '', 'title': is_ar ? 'أناقة عصرية بلمسة أنثوية راقية' : 'Modern Elegance with Feminine Grace', 'button_text': is_ar ? 'تسوق الآن' : 'Shop Now', 'link_type': 'products', 'badge': '' },
+        { 'image': '', 'title': is_ar ? 'أزياء تجمع بين الجودة والذوق الرفيع' : 'Fashion Blending Quality & Refined Taste', 'button_text': is_ar ? 'تسوق الآن' : 'Shop Now', 'link_type': 'products', 'badge': '' },
+        { 'image': '', 'title': is_ar ? 'إطلالات تعكس ذوقك في كل مناسبة' : 'Looks That Mirror Your Style Everywhere', 'button_text': is_ar ? 'تسوق الآن' : 'Shop Now', 'link_type': 'products', 'badge': is_ar ? 'خصم 30%' : '30% OFF' }
+    ] %}
+{% endif %}
+
+<section class="block block--photo-grid rawaa-promo-grid-block" id="photo-grid-{{ position }}" {{ falak_section() }}>
     <div class="container">
-        {% if component.title %}
-            <h2 class="block__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}">{{ component.title }}</h2>
+        {% if component.title or component.subtitle %}
+            <div class="rawaa-section-head" data-reveal="fade">
+                {% if component.title %}
+                    <h2 class="rawaa-section-head__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}">{{ component.title }}</h2>
+                {% endif %}
+                {% if component.subtitle %}
+                    <p class="rawaa-section-head__subtitle" data-falak-field="subtitle" data-falak-label="{{ trans('editor.field.description') }}">{{ component.subtitle }}</p>
+                {% endif %}
+            </div>
         {% endif %}
 
-        <div class="photo-grid">
-            {% for item in component.items %}
-                {% if item.url|default(null) %}
-                    <a class="photo-tile" data-falak-field="items" data-falak-label="{{ trans('editor.field.items') }}" data-falak-bind="none" href="{{ item.url }}">
-                        <img src="{{ item.image }}" alt="{{ item.title|default('') }}" loading="lazy">
-                        {% if item.title %}<span class="photo-tile__caption" data-falak-part="caption">{{ item.title }}</span>{% endif %}
-                    </a>
-                {% else %}
-                    <div class="photo-tile" data-falak-field="items" data-falak-label="{{ trans('editor.field.items') }}" data-falak-bind="none">
-                        <img src="{{ item.image }}" alt="{{ item.title|default('') }}" loading="lazy">
-                        {% if item.title %}<span class="photo-tile__caption" data-falak-part="caption">{{ item.title }}</span>{% endif %}
-                    </div>
+        <div class="rawaa-promo-grid">
+            {% for item in items %}
+                {% set img = item.image|default('')|trim %}
+                {% if not img or (img starts with '/theme-assets/') %}
+                    {% set img = fallback_images[loop.index0 % 4] %}
                 {% endif %}
+                {% set btn_text = item.button_text|default(is_ar ? 'تسوق الآن' : 'Shop Now') %}
+                {% set badge = item.badge|default('')|trim %}
+
+                {% set ltype = item.link_type|default('products') %}
+                {% if ltype is iterable %}{% set ltype = ltype|first %}{% endif %}
+                {% set href = item.url|default('/products') %}
+                {% if ltype == 'category' and item.link_category|default(null) %}
+                    {% set href = '/products?category_id[]=' ~ item.link_category %}
+                {% elseif ltype == 'product' and item.link_product|default(null) %}
+                    {% set href = '/product/' ~ item.link_product %}
+                {% elseif ltype == 'products' %}
+                    {% set href = '/products' %}
+                {% elseif ltype == 'home' %}
+                    {% set href = '/' %}
+                {% elseif ltype == 'none' %}
+                    {% set href = null %}
+                {% endif %}
+                {% set tag = href ? 'a' : 'div' %}
+
+                <{{ tag }} class="rawaa-promo-card"
+                    {% if href %}href="{{ href }}"{% endif %}
+                    data-reveal="slide-up" style="--reveal-delay: {{ 60 + (loop.index0 % 4) * 70 }}ms;"
+                    data-falak-field="items" data-falak-label="{{ trans('editor.field.items') }}" data-falak-bind="none">
+                    <img class="rawaa-promo-card__img" src="{{ img }}" alt="{{ item.title|default('') }}" loading="lazy">
+                    <div class="rawaa-promo-card__scrim" aria-hidden="true"></div>
+                    <div class="rawaa-promo-card__body">
+                        {% if badge %}
+                            <span class="rawaa-promo-card__badge">{{ badge }}</span>
+                        {% endif %}
+                        {% if item.title %}
+                            <h3 class="rawaa-promo-card__title" data-falak-part="caption">{{ item.title }}</h3>
+                        {% endif %}
+                        {% if btn_text %}
+                            <span class="rawaa-btn rawaa-btn--gold rawaa-btn--sm">{{ btn_text }}</span>
+                        {% endif %}
+                    </div>
+                </{{ tag }}>
             {% endfor %}
         </div>
     </div>

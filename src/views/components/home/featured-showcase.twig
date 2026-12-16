@@ -1,0 +1,91 @@
+{#
+    Rawaa Featured Products + Editorial Split Banner — merchant-placeable home component.
+    Matches screenshot #6:
+      - Centered heading ("منتجات مميزة" / "Featured Products") + gold subtitle
+      - 2-column split:
+        * Start side: tall editorial banner image with dark gradient overlay,
+          headline, subtitle, and dark espresso pill CTA ("تسوق الآن")
+        * End side: 2 stacked horizontal product cards (<falak-products-list>
+          fetching live store products, styled horizontally with Rawaa's
+          rounded gold-tinted card, "Featured" badge, wishlist heart, price +
+          discount pill, and dual espresso CTA pills!).
+#}
+{% set is_ar = theme.is_rtl %}
+{% set title = component.title|default(is_ar ? 'منتجات مميزة' : 'Featured Products') %}
+{% set subtitle = component.subtitle|default(is_ar ? 'نحرص على اختيار كل قطعة بعناية لتمنحك إطلالة أنيقة' : 'We handpick every piece with care to give you an effortless, refined look') %}
+{% set banner_image = component.banner_image|default('')|trim %}
+{% if not banner_image or (banner_image starts with '/theme-assets/') %}{% set banner_image = 'images/why-us-fashion.jpg'|asset %}{% endif %}
+{% set banner_title = component.banner_title|default(is_ar ? 'فرصة مثالية لتجديد إطلالتك' : 'Refresh Your Signature Look') %}
+{% set banner_text = component.banner_text|default(is_ar ? 'اكتشفي أحدث التصاميم الفاخرة مع توصيل سريع حتى باب بيتك' : 'Discover our latest curated silhouettes with fast delivery right to your door') %}
+{% set banner_cta = component.banner_cta|default(is_ar ? 'تسوق الآن' : 'Shop Now') %}
+{% set b_type = component.banner_link_type|default('products') %}
+{% if b_type is iterable %}{% set b_type = b_type|first %}{% endif %}
+{% set banner_url = component.banner_url|default('/products') %}
+{% if b_type == 'category' and component.banner_category|default(null) %}
+    {% set banner_url = '/products?category_id[]=' ~ component.banner_category %}
+{% elseif b_type == 'product' and component.banner_product|default(null) %}
+    {% set banner_url = '/product/' ~ component.banner_product %}
+{% elseif b_type == 'products' %}
+    {% set banner_url = '/products' %}
+{% elseif b_type == 'home' %}
+    {% set banner_url = '/' %}
+{% elseif b_type == 'none' %}
+    {% set banner_url = null %}
+{% endif %}
+{% set source = component.source|default('featured') %}
+{% if source is iterable %}{% set source = source|first %}{% endif %}
+{% set limit = component.limit|default('6') %}
+{% if limit is iterable %}{% set limit = limit|first %}{% endif %}
+
+<section class="block block--featured-showcase rawaa-featured-block" id="featured-showcase-{{ position }}" {{ falak_section() }}>
+    <div class="container">
+        {% if title or subtitle %}
+            <div class="rawaa-section-head" data-reveal="fade">
+                {% if title %}
+                    <h2 class="rawaa-section-head__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}" data-falak-part="title">{{ title }}</h2>
+                {% endif %}
+                {% if subtitle %}
+                    <p class="rawaa-section-head__subtitle" data-falak-field="subtitle" data-falak-label="{{ trans('editor.field.description') }}" data-falak-part="subtitle">{{ subtitle }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <div class="rawaa-featured__grid">
+            {# Sticky Tall Editorial Banner (stays pinned while scrolling products) #}
+            <div class="rawaa-featured__banner-wrap">
+                <div class="rawaa-featured__banner rawaa-shine" data-reveal="zoom-in" style="--reveal-delay: 80ms;">
+                    <img class="rawaa-featured__banner-img"
+                         data-falak-field="banner_image" data-falak-label="{{ trans('editor.field.image') }}"
+                         src="{{ banner_image }}" alt="{{ banner_title }}" loading="lazy">
+                    <div class="rawaa-featured__banner-scrim" aria-hidden="true"></div>
+                    <div class="rawaa-featured__banner-body">
+                        {% if banner_title %}
+                            <h3 class="rawaa-featured__banner-title" data-falak-field="banner_title" data-falak-label="{{ trans('editor.field.title') }}">{{ banner_title }}</h3>
+                        {% endif %}
+                        {% if banner_text %}
+                            <p class="rawaa-featured__banner-text" data-falak-field="banner_text" data-falak-label="{{ trans('editor.field.description') }}">{{ banner_text }}</p>
+                        {% endif %}
+                        {% if banner_cta and banner_url %}
+                            <a class="rawaa-btn rawaa-btn--espresso rawaa-btn--sm"
+                               data-falak-field="banner_cta" data-falak-label="{{ trans('editor.field.button') }}"
+                               href="{{ banner_url }}">{{ banner_cta }}</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            {# Live Store Horizontal Product Cards (default 6, configurable up to 12) #}
+            <div class="rawaa-featured__products" data-reveal="slide-up" style="--reveal-delay: 140ms;">
+                <falak-products-list
+                    class="rawaa-horizontal-cards"
+                    source="{{ source }}"
+                    {% if component.category|default(null) %}category-id="{{ component.category }}"{% endif %}
+                    limit="{{ limit }}"
+                    columns="1"
+                    card-button
+                    card-wishlist></falak-products-list>
+            </div>
+        </div>
+    </div>
+</section>
+

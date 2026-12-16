@@ -1,0 +1,88 @@
+{#
+    Rawaa FAQ Section — merchant-placeable home & page component.
+    Matches screenshot #5:
+      - Start side: Heading ("الأسئلة الشائعة" / "Frequently Asked Questions") +
+        subtitle + numbered (01..06) gold-circle <falak-accordion> rows with
+        circular chevron toggle button.
+      - End side: 2 overlapping staggered editorial portrait photographs.
+#}
+{% set is_ar = theme.is_rtl %}
+{% set title = component.title|default(is_ar ? 'الأسئلة الشائعة' : 'Frequently Asked Questions') %}
+{% set subtitle = component.subtitle|default(is_ar ? 'كل ما تحتاجين معرفته عن المقاسات والخامات والطلب والتوصيل في مكان واحد' : 'Everything you need to know about sizing, fabrics, ordering, and delivery in one place') %}
+{% set img1 = component.image_top|default('')|trim %}
+{% if not img1 or (img1 starts with '/theme-assets/') %}{% set img1 = 'images/gold-abaya.jpg'|asset %}{% endif %}
+{% set img2 = component.image_bottom|default('')|trim %}
+{% if not img2 or (img2 starts with '/theme-assets/') %}{% set img2 = 'images/why-us-fashion.jpg'|asset %}{% endif %}
+{% set first_open = component.first_open is defined ? component.first_open : false %}
+{% set items = component.items|default([]) %}
+
+{% if items|length == 0 %}
+    {% set items = is_ar ? [
+        { 'question': 'ما هي المقاسات المتوفرة للمنتجات؟', 'answer': 'تتوفر جميع التصاميم بمقاسات من 50 إلى 60 (أو S إلى XXL) مع جدول مقاسات دقيق في كل صفحة منتج.' },
+        { 'question': 'هل المنتجات مطابقة للصور؟', 'answer': 'نعم، جميع الصور مصورة من منتجاتنا الفعلية بإضاءة طبيعية لتعكس اللون والخامة بدقة عالية.' },
+        { 'question': 'ما هي الخامات المستخدمة في المنتجات؟', 'answer': 'نستخدم أجود أنواع الكريب الياباني واللينن الطبيعي والحرير الفاخر لضمان الراحة والثبات.' },
+        { 'question': 'كم يستغرق تجهيز وتوصيل الطلب؟', 'answer': 'يتم تجهيز الطلب خلال 24–48 ساعة، ويصلك خلال 2 إلى 5 أيام عمل داخل المملكة ودول الخليج.' },
+        { 'question': 'هل يمكن استبدال أو إرجاع المنتجات؟', 'answer': 'بكل تأكيد، يمكنك الاستبدال أو الاسترجاع خلال 7 أيام من استلام الطلب بشرط بقاء المنتج بحالته الأصلية.' },
+        { 'question': 'كيف يمكنني اختيار المقاس المناسب؟', 'answer': 'يمكنك الاعتماد على دليل المقاسات المرفق في صفحة المنتج أو التواصل معنا عبر واتساب لمساعدتك فوراً.' }
+    ] : [
+        { 'question': 'What sizes are available for your pieces?', 'answer': 'All designs are available in sizes 50 to 60 (S to XXL) with a detailed size chart on every product page.' },
+        { 'question': 'Do the products match the photos?', 'answer': 'Yes, all editorial photos are captured from our actual pieces in natural light for accurate color and texture.' },
+        { 'question': 'What fabrics do you use?', 'answer': 'We craft our collections from premium Japanese crepe, breathable natural linen, and silk blends.' },
+        { 'question': 'How long do preparation and delivery take?', 'answer': 'Orders are prepared within 24–48 hours and delivered within 2 to 5 business days across KSA and GCC.' },
+        { 'question': 'Can I exchange or return my order?', 'answer': 'Yes, we offer effortless exchanges and returns within 7 days of delivery for unworn items in original packaging.' },
+        { 'question': 'How do I choose the right size?', 'answer': 'Check the size guide on each product page or message us on WhatsApp and our stylists will help right away.' }
+    ] %}
+{% endif %}
+
+<section class="block block--faq rawaa-faq-block" id="faq-{{ position }}" {{ falak_section() }}>
+    <div class="container">
+        <div class="rawaa-faq__grid">
+            <div class="rawaa-faq__content">
+                {% if title or subtitle %}
+                    <div class="rawaa-faq__head" data-reveal="fade">
+                        {% if title %}
+                            <h2 class="rawaa-faq__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}" data-falak-part="title">{{ title }}</h2>
+                        {% endif %}
+                        {% if subtitle %}
+                            <p class="rawaa-faq__subtitle" data-falak-field="subtitle" data-falak-label="{{ trans('editor.field.description') }}">{{ subtitle }}</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                <div class="rawaa-faq__list">
+                    {% for item in items %}
+                        {% if item.question|default(null) %}
+                            {% set num = loop.index < 10 ? ('0' ~ loop.index) : loop.index %}
+                            <falak-accordion class="rawaa-faq__item" collapsible name="faq-{{ position }}-{{ loop.index }}"
+                                             collapsed="{{ first_open and loop.first ? 'false' : 'true' }}"
+                                             data-reveal="slide-up" style="--reveal-delay: {{ 50 + (loop.index0 % 6) * 60 }}ms;"
+                                             data-falak-field="items" data-falak-label="{{ trans('editor.field.items') }}" data-falak-bind="none">
+                                <falak-accordion-head class="rawaa-faq__trigger">
+                                    <span class="rawaa-faq__num" aria-hidden="true">{{ num }}</span>
+                                    <span class="rawaa-faq__question" data-falak-part="question">{{ item.question }}</span>
+                                    <span class="rawaa-faq__chevron" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                    </span>
+                                </falak-accordion-head>
+                                <falak-accordion-body class="rawaa-faq__body">
+                                    <div class="rawaa-faq__answer" data-falak-part="answer"><p>{{ item.answer|default('') }}</p></div>
+                                </falak-accordion-body>
+                            </falak-accordion>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            {# 2 overlapping staggered editorial photos #}
+            <div class="rawaa-faq__collage" data-reveal="zoom-in" style="--reveal-delay: 120ms;">
+                <div class="rawaa-faq__img rawaa-faq__img--top">
+                    <img data-falak-field="image_top" data-falak-label="{{ trans('editor.field.image') }}" src="{{ img1 }}" alt="" loading="lazy">
+                </div>
+                <div class="rawaa-faq__img rawaa-faq__img--bottom">
+                    <img data-falak-field="image_bottom" data-falak-label="{{ trans('editor.field.image') }}" src="{{ img2 }}" alt="" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

@@ -3,221 +3,147 @@
     "path": "home.testimonials",
     "title": {
         "ar": "آراء العملاء",
-        "en": "Testimonials"
+        "en": "Customer Testimonials"
     },
-    "icon": "chat-smile-line",
+    "icon": "chat-quote-line",
     "preview": "images/sections/testimonials.png",
     "is_default": true,
-    "default_sort": 50,
+    "default_sort": 100,
     "areas": [
         "home",
         "pages"
     ],
     "styleable": [
-        {
-            "id": "title",
-            "label": {
-                "ar": "عنوان القسم",
-                "en": "Section title"
-            }
-        },
-        {
-            "id": "items",
-            "label": {
-                "ar": "البطاقة",
-                "en": "Card"
-            },
-            "properties": [
-                "max_width",
-                "align_self",
-                "text_align",
-                "padding_block",
-                "padding_inline",
-                "background_color",
-                "border_radius",
-                "border_width",
-                "border_color"
-            ]
-        },
-        {
-            "id": "stars",
-            "label": {
-                "ar": "النجوم",
-                "en": "Stars"
-            },
-            "properties": [
-                "font_size",
-                "color",
-                "text_align"
-            ]
-        },
-        {
-            "id": "quote",
-            "label": {
-                "ar": "الاقتباس",
-                "en": "Quote"
-            }
-        },
-        {
-            "id": "author",
-            "label": {
-                "ar": "الكاتب",
-                "en": "Author"
-            }
-        }
+        { "id": "title", "label": { "ar": "العنوان", "en": "Title" } },
+        { "id": "quote", "label": { "ar": "نص التقييم", "en": "Quote" } },
+        { "id": "author", "label": { "ar": "اسم العميل", "en": "Author" } }
     ],
     "fields": [
         {
             "id": "title",
             "type": "string",
             "format": "text",
-            "label": {
-                "ar": "العنوان",
-                "en": "Title"
-            },
+            "label": { "ar": "عنوان القسم", "en": "Section title" },
             "multilanguage": true,
             "required": false,
             "maxLength": 100,
-            "value": {
-                "ar": "آراء عملائنا",
-                "en": "What our customers say"
-            }
+            "value": { "ar": "آراء عملائنا", "en": "Customer Reviews" }
         },
         {
-            "id": "show_stars",
-            "type": "boolean",
-            "format": "switch",
-            "label": {
-                "ar": "إظهار التقييم بالنجوم",
-                "en": "Show star ratings"
-            },
-            "description": {
-                "ar": "إخفاؤها يعرض الاقتباسات فقط.",
-                "en": "Turning this off shows the quotes on their own."
-            },
-            "value": true
+            "id": "subtitle",
+            "type": "string",
+            "format": "text",
+            "label": { "ar": "النص الفرعي", "en": "Subtitle" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 180,
+            "value": { "ar": "نوفر لك تجربة متكاملة تجمع بين الجودة والثقة وسهولة الطلب من البداية حتى التوصيل", "en": "Real voices from shoppers who experienced our craftsmanship and service" }
         },
         {
             "id": "source",
             "type": "items",
             "format": "dropdown-list",
-            "label": {
-                "ar": "المصدر",
-                "en": "Source"
-            },
-            "description": {
-                "ar": "التقييمات الحقيقية تُجلب من تقييمات العملاء المعتمدة",
-                "en": "Real reviews are pulled from your approved customer reviews"
-            },
+            "label": { "ar": "مصدر التقييمات", "en": "Reviews source" },
             "value": "manual",
             "options": [
-                {
-                    "label": {
-                        "ar": "تقييمات المتجر الحقيقية",
-                        "en": "Real store reviews"
-                    },
-                    "value": "reviews"
-                },
-                {
-                    "label": {
-                        "ar": "آراء مكتوبة يدوياً",
-                        "en": "Manually written"
-                    },
-                    "value": "manual"
-                }
+                { "label": { "ar": "تقييمات يدوية (مع افتراضيات)", "en": "Manual (with defaults)" }, "value": "manual" },
+                { "label": { "ar": "تقييمات المتجر التلقائية", "en": "Live store reviews" }, "value": "reviews" }
             ]
         },
         {
             "id": "limit",
             "type": "number",
-            "format": "integer",
-            "label": {
-                "ar": "عدد الآراء",
-                "en": "How many"
-            },
-            "required": false,
+            "format": "number",
+            "label": { "ar": "عدد التقييمات التلقائية", "en": "Live reviews limit" },
+            "value": 8,
             "min": 2,
-            "max": 12,
-            "value": 6,
-            "description": {
-                "ar": "عدد التقييمات الحقيقية المعروضة في الشبكة",
-                "en": "How many real reviews the grid shows"
-            }
+            "max": 20
+        },
+        {
+            "id": "show_stars",
+            "type": "boolean",
+            "format": "switch",
+            "label": { "ar": "إظهار النجوم", "en": "Show star ratings" },
+            "value": true
         },
         {
             "id": "items",
             "type": "collection",
             "format": "collection",
-            "label": {
-                "ar": "التقييمات",
-                "en": "Reviews"
-            },
-            "item_label": {
-                "ar": "تقييم",
-                "en": "Review"
-            },
+            "label": { "ar": "التقييمات", "en": "Testimonials" },
+            "item_label": { "ar": "تقييم", "en": "Review" },
             "required": false,
             "minLength": 1,
-            "maxLength": 30,
+            "maxLength": 12,
             "value": [
                 {
-                    "items.name": "ندى الحسيني",
+                    "items.name": { "ar": "نور القحطاني", "en": "Noura Al-Qahtani" },
+                    "items.role": { "ar": "عميل مميز", "en": "Verified Customer" },
                     "items.stars": 5,
-                    "items.text": {
-                        "ar": "تجربة تسوق رائعة وسرعة في التوصيل ❤️",
-                        "en": "Amazing shopping experience and fast delivery ❤️"
-                    }
+                    "items.text": { "ar": "منتجاتهم جداً جداً مميزة والخامات فاخرة وتستاهل كل ريال.", "en": "Truly exceptional pieces! The fabric quality and finishing exceeded my expectations." }
                 },
                 {
-                    "items.name": "خالد الأحمد",
+                    "items.name": { "ar": "قمر خالد", "en": "Qamar Khalid" },
+                    "items.role": { "ar": "عميل مميز", "en": "Verified Customer" },
                     "items.stars": 5,
-                    "items.text": {
-                        "ar": "منتجات عالية الجودة وتعامل راقٍ 👏",
-                        "en": "High quality products and great service 👏"
-                    }
+                    "items.text": { "ar": "العباية فخمة جداً والقماش يجنن، نفس الصورة بالضبط والتفصيل مرتب.", "en": "The abaya is stunning and looks exactly like the photos. Impeccable tailoring." }
+                },
+                {
+                    "items.name": { "ar": "نوف العنزي", "en": "Nouf Al-Anazi" },
+                    "items.role": { "ar": "عميل مميز", "en": "Verified Customer" },
+                    "items.stars": 5,
+                    "items.text": { "ar": "أول مرة أطلب من المتجر وبصراحة التجربة كانت ممتازة، الشحن سريع والتغليف راقي.", "en": "My first order and honestly an amazing experience — fast shipping and luxury packaging." }
+                },
+                {
+                    "items.name": { "ar": "هايل يوسف", "en": "Hayel Yousef" },
+                    "items.role": { "ar": "عميل مميز", "en": "Verified Customer" },
+                    "items.stars": 4,
+                    "items.text": { "ar": "المقاس طلع مضبوط، والعباية طلعت أجمل من توقعي. أكيد بطلب مرة ثانية.", "en": "The fit was spot on and even prettier in person. Will definitely order again!" }
                 }
             ],
             "fields": [
                 {
+                    "id": "items.avatar",
+                    "type": "string",
+                    "format": "image",
+                    "label": { "ar": "صورة العميل (اختياري)", "en": "Avatar (optional)" },
+                    "required": false
+                },
+                {
                     "id": "items.name",
                     "type": "string",
                     "format": "text",
-                    "label": {
-                        "ar": "اسم العميل",
-                        "en": "Customer name"
-                    },
+                    "label": { "ar": "اسم العميل", "en": "Customer name" },
+                    "multilanguage": true,
                     "required": true,
-                    "maxLength": 80
+                    "maxLength": 60
+                },
+                {
+                    "id": "items.role",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "الصفة", "en": "Role / Badge" },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 40
                 },
                 {
                     "id": "items.stars",
                     "type": "number",
-                    "format": "integer",
-                    "label": {
-                        "ar": "عدد النجوم",
-                        "en": "Stars"
-                    },
+                    "format": "number",
+                    "label": { "ar": "التقييم (1 إلى 5)", "en": "Rating (1–5)" },
                     "value": 5,
-                    "minimum": 1,
-                    "maximum": 5,
-                    "conditions": [
-                        {
-                            "id": "show_stars",
-                            "value": true
-                        }
-                    ]
+                    "min": 1,
+                    "max": 5
                 },
                 {
                     "id": "items.text",
                     "type": "string",
                     "format": "textarea",
-                    "label": {
-                        "ar": "نص التقييم",
-                        "en": "Review text"
-                    },
+                    "label": { "ar": "نص التقييم", "en": "Review text" },
                     "multilanguage": true,
                     "required": true,
-                    "maxLength": 255
+                    "maxLength": 240
                 }
             ]
         }

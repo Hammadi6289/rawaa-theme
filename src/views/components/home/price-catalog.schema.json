@@ -1,0 +1,170 @@
+{
+    "key": "falak-price-catalog",
+    "path": "home.price-catalog",
+    "title": {
+        "ar": "قائمة المنتجات الفاخرة (مع الأسعار)",
+        "en": "Luxury Price Catalog"
+    },
+    "icon": "list-unordered",
+    "preview": "images/sections/price-catalog.png",
+    "is_default": true,
+    "default_sort": 50,
+    "areas": [
+        "home",
+        "pages"
+    ],
+    "styleable": [
+        { "id": "title", "label": { "ar": "العنوان", "en": "Title" } },
+        { "id": "subtitle", "label": { "ar": "العنوان الفرعي", "en": "Subtitle" } }
+    ],
+    "fields": [
+        {
+            "id": "title",
+            "type": "string",
+            "format": "text",
+            "label": { "ar": "عنوان القسم", "en": "Section title" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 100,
+            "value": { "ar": "فرصة مثالية لتجديد إطلالتك", "en": "A Perfect Opportunity to Refresh Your Wardrobe" }
+        },
+        {
+            "id": "subtitle",
+            "type": "string",
+            "format": "text",
+            "label": { "ar": "النص الفرعي", "en": "Subtitle" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 160,
+            "value": { "ar": "نوصل طلبك بأسرع وقت مع تغليف أنيق يحافظ على جودة المنتجات", "en": "Fast delivery with signature luxury packaging that preserves every detail" }
+        },
+        {
+            "id": "items",
+            "type": "collection",
+            "format": "collection",
+            "label": { "ar": "عناصر القائمة", "en": "Catalog items" },
+            "item_label": { "ar": "عنصر", "en": "Item" },
+            "required": false,
+            "minLength": 2,
+            "maxLength": 12,
+            "value": [
+                {
+                    "items.image": "",
+                    "items.title": { "ar": "عباية لجين", "en": "Lujain Embroidered Abaya" },
+                    "items.description": { "ar": "كل قطعة صُممت لتبرز جمال حضورك.", "en": "Every piece is tailored to elevate your presence." },
+                    "items.price": "649.99",
+                    "items.url": "/products"
+                },
+                {
+                    "items.image": "",
+                    "items.title": { "ar": "عباية ريتال", "en": "Rital Champagne Abaya" },
+                    "items.description": { "ar": "إطلالات راقية... لأن الأناقة أسلوب حياة.", "en": "Refined silhouettes — because elegance is a lifestyle." },
+                    "items.price": "649.99",
+                    "items.url": "/products"
+                },
+                {
+                    "items.image": "",
+                    "items.title": { "ar": "عباية سُدن", "en": "Sadan Linen Abaya" },
+                    "items.description": { "ar": "اختيارات مميزة لامرأة تعشق الأناقة.", "en": "Curated picks for women who adore timeless grace." },
+                    "items.price": "649.99",
+                    "items.url": "/products"
+                },
+                {
+                    "items.image": "",
+                    "items.title": { "ar": "عباية جُمان", "en": "Juman Botanical Abaya" },
+                    "items.description": { "ar": "تسوقي الآن واستمتعي بتجربة استثنائية.", "en": "Shop now and enjoy an extraordinary boutique experience." },
+                    "items.price": "649.99",
+                    "items.url": "/products"
+                },
+                {
+                    "items.image": "",
+                    "items.title": { "ar": "عباية ترف", "en": "Taraf Silk-Blend Abaya" },
+                    "items.description": { "ar": "أناقة تُلهم إطلالتك في كل مناسبة.", "en": "Effortless sophistication for every occasion." },
+                    "items.price": "649.00",
+                    "items.url": "/products"
+                },
+                {
+                    "items.image": "",
+                    "items.title": { "ar": "عباية أريج", "en": "Areej Midnight Abaya" },
+                    "items.description": { "ar": "الموضة التي تبحثين عنها في مكان واحد.", "en": "The modern modest fashion you seek, all in one place." },
+                    "items.price": "649.00",
+                    "items.url": "/products"
+                }
+            ],
+            "fields": [
+                {
+                    "id": "items.product",
+                    "type": "string",
+                    "format": "product",
+                    "label": { "ar": "ربط بمنتج من المتجر (اختياري)", "en": "Link a store product (optional)" },
+                    "required": false
+                },
+                {
+                    "id": "items.image",
+                    "type": "string",
+                    "format": "image",
+                    "label": { "ar": "الصورة", "en": "Image" },
+                    "required": false
+                },
+                {
+                    "id": "items.title",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "اسم المنتج", "en": "Item title" },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 80
+                },
+                {
+                    "id": "items.description",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "وصف مختصر", "en": "Short tagline" },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 140
+                },
+                {
+                    "id": "items.price",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "السعر", "en": "Price" },
+                    "required": false,
+                    "maxLength": 30
+                },
+                {
+                    "id": "items.link_type",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": { "ar": "وجهة الرابط", "en": "Link destination" },
+                    "value": "products",
+                    "options": [
+                        { "label": { "ar": "كل المنتجات", "en": "All products" }, "value": "products" },
+                        { "label": { "ar": "تصنيف محدد", "en": "Specific category" }, "value": "category" },
+                        { "label": { "ar": "منتج محدد", "en": "Specific product" }, "value": "product" },
+                        { "label": { "ar": "رابط مخصص", "en": "Custom link" }, "value": "custom" }
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "items.link_category",
+                    "type": "string",
+                    "format": "category",
+                    "label": { "ar": "اختر التصنيف", "en": "Select category" },
+                    "required": false,
+                    "conditions": [{ "id": "items.link_type", "value": "category" }]
+                },
+                {
+                    "id": "items.url",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "الرابط المخصص", "en": "Custom URL" },
+                    "required": false,
+                    "maxLength": 255,
+                    "conditions": [{ "id": "items.link_type", "value": "custom" }]
+                }
+            ]
+        }
+    ]
+}
+

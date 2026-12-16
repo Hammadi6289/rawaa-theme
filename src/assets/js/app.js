@@ -4182,3 +4182,110 @@
         }
     );
 })();
+
+
+/* ==========================================================================
+   Rawaa Enhancements: Scroll-Reveal Animations & Back-to-Top Floating Action
+   ========================================================================== */
+(function () {
+    'use strict';
+
+    /* Scroll reveal */
+    var reveals = document.querySelectorAll('[data-reveal]');
+    if (reveals.length && 'IntersectionObserver' in window &&
+        !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        document.documentElement.classList.add('rawaa-reveal-ready');
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-revealed');
+                io.unobserve(entry.target);
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+        reveals.forEach(function (el) { io.observe(el); });
+        /* Safety fallback so nothing ever stays invisible */
+        window.setTimeout(function () {
+            reveals.forEach(function (el) { el.classList.add('is-revealed'); });
+        }, 2800);
+    }
+
+    /* Back-to-top chevron button + Sticky navbar scroll collapse with hysteresis (zero flicker!) */
+    var topBtn = document.querySelector('[data-back-to-top]');
+    var header = document.querySelector('.rawaa-header');
+    var headerScrolled = false;
+    function onScroll() {
+        var y = window.scrollY || window.pageYOffset || 0;
+        if (topBtn) {
+            topBtn.classList.toggle('is-visible', y > 180);
+        }
+        if (header) {
+            if (!headerScrolled && y > 140) {
+                headerScrolled = true;
+                header.classList.add('rawaa-header--scrolled');
+            } else if (headerScrolled && y < 20) {
+                headerScrolled = false;
+                header.classList.remove('rawaa-header--scrolled');
+            }
+        }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    if (topBtn) {
+        topBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+})();
+
+
+/* ==========================================================================
+   Rawaa Enhancements Part 2: Categories Overflow Dropdown & Cart SVG Icon
+   ========================================================================== */
+(function () {
+    'use strict';
+
+    /* 1. Categories bar "More" dropdown (ported from Jalawi) */
+    var catBar = document.querySelector('[data-cat-bar]');
+    if (catBar) {
+        var moreWrap = catBar.querySelector('[data-cat-more]');
+        var moreBtn = catBar.querySelector('[data-cat-more-btn]');
+        if (moreWrap && moreBtn) {
+            moreBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                var open = moreWrap.classList.toggle('is-open');
+                moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            document.addEventListener('click', function (e) {
+                if (moreWrap.classList.contains('is-open') && !moreWrap.contains(e.target)) {
+                    moreWrap.classList.remove('is-open');
+                    moreBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && moreWrap.classList.contains('is-open')) {
+                    moreWrap.classList.remove('is-open');
+                    moreBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+    }
+
+    /* 2. Replace ONLY the <svg> inside cart icon — preserve .f-cart-summary__count badge! */
+    var CART_SVG = '<svg data-rawaa-cart-svg="1" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
+
+    function applyCartIcon() {
+        var iconWrap = document.querySelector('.rawaa-navbar__actions .f-cart-summary__icon');
+        if (!iconWrap) return;
+        var svg = iconWrap.querySelector('svg');
+        if (!svg || svg.getAttribute('data-rawaa-cart-svg') === '1') return;
+        svg.outerHTML = CART_SVG;
+    }
+
+    applyCartIcon();
+    var cartHost = document.querySelector('.rawaa-navbar__actions falak-cart-summary');
+    if (cartHost && 'MutationObserver' in window) {
+        var obs = new MutationObserver(function () { applyCartIcon(); });
+        obs.observe(cartHost, { childList: true, subtree: true });
+    }
+})();

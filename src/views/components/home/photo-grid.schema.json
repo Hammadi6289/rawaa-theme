@@ -2,123 +2,160 @@
     "key": "falak-photo-grid",
     "path": "home.photo-grid",
     "title": {
-        "ar": "شبكة صور",
-        "en": "Photo Grid"
+        "ar": "شبكة البانرات الترويجية",
+        "en": "Promo Photo Grid"
     },
     "icon": "grid-line",
     "preview": "images/sections/photo-grid.png",
-    "is_default": false,
+    "is_default": true,
+    "default_sort": 30,
     "areas": [
         "home",
         "pages"
     ],
     "styleable": [
-        {
-            "id": "title",
-            "label": {
-                "ar": "عنوان القسم",
-                "en": "Section title"
-            }
-        },
-        {
-            "id": "items",
-            "label": {
-                "ar": "البلاطة",
-                "en": "Tile"
-            },
-            "properties": [
-                "border_radius",
-                "border_width",
-                "border_color",
-                "max_width",
-                "align_self"
-            ]
-        },
-        {
-            "id": "caption",
-            "label": {
-                "ar": "التعليق",
-                "en": "Caption"
-            }
-        }
+        { "id": "title", "label": { "ar": "عنوان القسم", "en": "Section title" } },
+        { "id": "items", "label": { "ar": "البطاقة", "en": "Tile" } },
+        { "id": "caption", "label": { "ar": "العنوان", "en": "Caption" } }
     ],
     "fields": [
         {
             "id": "title",
             "type": "string",
             "format": "text",
-            "label": {
-                "ar": "عنوان القسم",
-                "en": "Section title"
-            },
+            "label": { "ar": "عنوان القسم (اختياري)", "en": "Section title (optional)" },
             "multilanguage": true,
             "required": false,
             "maxLength": 100
         },
         {
+            "id": "subtitle",
+            "type": "string",
+            "format": "text",
+            "label": { "ar": "عنوان فرعي (اختياري)", "en": "Subtitle (optional)" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 160
+        },
+        {
             "id": "items",
             "type": "collection",
             "format": "collection",
-            "label": {
-                "ar": "الصور",
-                "en": "Photos"
-            },
-            "item_label": {
-                "ar": "صورة",
-                "en": "Photo"
-            },
-            "required": true,
+            "label": { "ar": "البطاقات", "en": "Promo Cards" },
+            "item_label": { "ar": "بطاقة", "en": "Card" },
+            "required": false,
             "minLength": 2,
             "maxLength": 8,
-            "value": [],
+            "value": [
+                {
+                    "items.image": "",
+                    "items.title": { "ar": "اختاري ما يشبه شخصيتك", "en": "Choose What Reflects You" },
+                    "items.button_text": { "ar": "تسوق الآن", "en": "Shop Now" },
+                    "items.link_type": "products",
+                    "items.badge": { "ar": "", "en": "" }
+                },
+                {
+                    "items.image": "",
+                    "items.title": { "ar": "أناقة عصرية بلمسة أنثوية راقية", "en": "Modern Elegance with Feminine Grace" },
+                    "items.button_text": { "ar": "تسوق الآن", "en": "Shop Now" },
+                    "items.link_type": "products",
+                    "items.badge": { "ar": "", "en": "" }
+                },
+                {
+                    "items.image": "",
+                    "items.title": { "ar": "أزياء تجمع بين الجودة والذوق الرفيع", "en": "Fashion Blending Quality & Refined Taste" },
+                    "items.button_text": { "ar": "تسوق الآن", "en": "Shop Now" },
+                    "items.link_type": "products",
+                    "items.badge": { "ar": "", "en": "" }
+                },
+                {
+                    "items.image": "",
+                    "items.title": { "ar": "إطلالات تعكس ذوقك في كل مناسبة", "en": "Looks That Mirror Your Style" },
+                    "items.button_text": { "ar": "تسوق الآن", "en": "Shop Now" },
+                    "items.link_type": "products",
+                    "items.badge": { "ar": "خصم 30%", "en": "30% OFF" }
+                }
+            ],
             "fields": [
                 {
                     "id": "items.image",
                     "type": "string",
                     "format": "image",
-                    "label": {
-                        "ar": "الصورة",
-                        "en": "Image"
-                    },
-                    "description": {
-                        "ar": "المقاس المناسب 600×600 بكسل",
-                        "en": "Recommended size 600x600 px"
-                    },
-                    "required": true
+                    "label": { "ar": "الصورة", "en": "Image" },
+                    "required": false
                 },
                 {
                     "id": "items.title",
                     "type": "string",
                     "format": "text",
-                    "label": {
-                        "ar": "العنوان",
-                        "en": "Caption"
-                    },
+                    "label": { "ar": "العنوان", "en": "Title" },
                     "multilanguage": true,
                     "required": false,
-                    "maxLength": 60,
+                    "maxLength": 80
+                },
+                {
+                    "id": "items.button_text",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "نص الزر", "en": "Button label" },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 40
+                },
+                {
+                    "id": "items.badge",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "شارة خصم (اختياري)", "en": "Discount badge (optional)" },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 30
+                },
+                {
+                    "id": "items.link_type",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": { "ar": "وجهة الرابط", "en": "Link destination" },
+                    "value": "products",
+                    "options": [
+                        { "label": { "ar": "كل المنتجات", "en": "All products" }, "value": "products" },
+                        { "label": { "ar": "تصنيف محدد", "en": "Specific category" }, "value": "category" },
+                        { "label": { "ar": "منتج محدد", "en": "Specific product" }, "value": "product" },
+                        { "label": { "ar": "الصفحة الرئيسية", "en": "Homepage" }, "value": "home" },
+                        { "label": { "ar": "رابط مخصص", "en": "Custom link" }, "value": "custom" },
+                        { "label": { "ar": "بدون رابط", "en": "No link" }, "value": "none" }
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "items.link_category",
+                    "type": "string",
+                    "format": "category",
+                    "label": { "ar": "اختر التصنيف", "en": "Select category" },
+                    "required": false,
                     "conditions": [
-                        {
-                            "id": "items.image",
-                            "operation": "not_empty"
-                        }
+                        { "id": "items.link_type", "value": "category" }
+                    ]
+                },
+                {
+                    "id": "items.link_product",
+                    "type": "string",
+                    "format": "product",
+                    "label": { "ar": "اختر المنتج", "en": "Select product" },
+                    "required": false,
+                    "conditions": [
+                        { "id": "items.link_type", "value": "product" }
                     ]
                 },
                 {
                     "id": "items.url",
                     "type": "string",
                     "format": "text",
-                    "label": {
-                        "ar": "الرابط",
-                        "en": "Link"
-                    },
+                    "label": { "ar": "الرابط المخصص", "en": "Custom URL" },
                     "required": false,
                     "maxLength": 255,
                     "conditions": [
-                        {
-                            "id": "items.image",
-                            "operation": "not_empty"
-                        }
+                        { "id": "items.link_type", "value": "custom" }
                     ]
                 }
             ]

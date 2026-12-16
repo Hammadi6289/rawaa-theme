@@ -23,7 +23,7 @@
             "multilanguage": true,
             "required": false,
             "maxLength": 100,
-            "value": { "ar": "جميع الأقسام", "en": "All categories" }
+            "value": { "ar": "تصفح المنتجات حسب الأقسام", "en": "Browse Products by Category" }
         },
         {
             "id": "subtitle",
@@ -33,7 +33,7 @@
             "multilanguage": true,
             "required": false,
             "maxLength": 140,
-            "value": { "ar": "لتناسب جميع الأذواق", "en": "Something for every taste" }
+            "value": { "ar": "تعرف عن قرب على فئات منتجاتنا الأكثر تميزاً", "en": "Explore our most distinctive curated collections" }
         },
         {
             "id": "limit",
@@ -87,7 +87,7 @@
                 "ar": "يظهر الوصف المكتوب في التصنيف نفسه",
                 "en": "Shows the description written on the category itself"
             },
-            "value": true
+            "value": false
         }
     ]
 }

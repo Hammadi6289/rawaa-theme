@@ -134,3 +134,114 @@
         restart();
     });
 })();
+
+
+/* ==========================================================================
+   Rawaa Home Enhancements: Count-Up Stats, Editorial Mini-Slider & Lookbook
+   ========================================================================== */
+(function () {
+    'use strict';
+
+    /* 1. Animated count-up for store-stats */
+    var counters = document.querySelectorAll('[data-count-up]');
+    if (counters.length && 'IntersectionObserver' in window) {
+        var cio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var el = entry.target;
+                cio.unobserve(el);
+                var raw = (el.getAttribute('data-count-up') || '').trim();
+                var m = raw.match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);
+                if (!m || raw.indexOf('/') !== -1) return;
+                var prefix = m[1], target = parseFloat(m[2]), suffix = m[3];
+                var decimals = (m[2].split('.')[1] || '').length;
+                var start = performance.now();
+                var duration = 900;
+                function step(now) {
+                    var t = Math.min(1, (now - start) / duration);
+                    var eased = 1 - Math.pow(1 - t, 3);
+                    var val = (target * eased).toFixed(decimals);
+                    el.textContent = prefix + val + suffix;
+                    if (t < 1) requestAnimationFrame(step);
+                    else el.textContent = raw;
+                }
+                requestAnimationFrame(step);
+            });
+        }, { threshold: 0.35 });
+        counters.forEach(function (c) { cio.observe(c); });
+    }
+
+    /* 2. Editorial banner mini-slider */
+    document.querySelectorAll('[data-rawaa-mini-slider]').forEach(function (wrap) {
+        var slides = wrap.querySelectorAll('.rawaa-editorial-banner__slide');
+        var dots = wrap.parentElement ? wrap.parentElement.querySelectorAll('[data-mini-dot]') : [];
+        if (slides.length < 2) return;
+        var idx = 0;
+        function go(n) {
+            idx = (n + slides.length) % slides.length;
+            slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
+            dots.forEach(function (d, i) { d.classList.toggle('is-active', i === idx); });
+        }
+        dots.forEach(function (d) {
+            d.addEventListener('click', function () { go(Number(d.getAttribute('data-mini-dot')) || 0); });
+        });
+        window.setInterval(function () { go(idx + 1); }, 5500);
+    });
+
+    /* 3. Lookbook quick-add & add-all-to-cart */
+    document.querySelectorAll('[data-rawaa-lookbook]').forEach(function (section) {
+        var addBtns = section.querySelectorAll('[data-lookbook-add]');
+        addBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var pid = (btn.getAttribute('data-lookbook-add') || '').trim();
+                var fallback = btn.getAttribute('data-fallback-href') || '/products';
+                if (pid && window.falak && window.falak.cart && typeof window.falak.cart.addItem === 'function') {
+                    window.falak.cart.addItem({ product_id: pid, quantity: 1 });
+                } else {
+                    window.location.href = fallback;
+                }
+            });
+        });
+
+        var addAllBtn = section.querySelector('[data-lookbook-add-all]');
+        if (addAllBtn) {
+            addAllBtn.addEventListener('click', function () {
+                var pids = [];
+                addBtns.forEach(function (b) {
+                    var id = (b.getAttribute('data-lookbook-add') || '').trim();
+                    if (id) pids.push(id);
+                });
+                if (pids.length && window.falak && window.falak.cart && typeof window.falak.cart.addItem === 'function') {
+                    pids.reduce(function (p, id) {
+                        return p.then(function () { return window.falak.cart.addItem({ product_id: id, quantity: 1 }); });
+                    }, Promise.resolve());
+                } else {
+                    window.location.href = '/products';
+                }
+            });
+        }
+    });
+})();
+
+
+/* 4. Store Branches interactive tab switcher */
+(function () {
+    'use strict';
+    document.querySelectorAll('[data-rawaa-branches]').forEach(function (sec) {
+        var tabs = sec.querySelectorAll('[data-branch-tab]');
+        var panels = sec.querySelectorAll('[data-branch-panel]');
+        tabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                var idx = tab.getAttribute('data-branch-tab');
+                tabs.forEach(function (t) {
+                    var active = t.getAttribute('data-branch-tab') === idx;
+                    t.classList.toggle('is-active', active);
+                    t.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                panels.forEach(function (p) {
+                    p.classList.toggle('is-active', p.getAttribute('data-branch-panel') === idx);
+                });
+            });
+        });
+    });
+})();

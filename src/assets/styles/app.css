@@ -11,47 +11,44 @@
 /* ---------------------------------------------------------------- tokens */
 
 :root {
-    /* fallbacks — overridden by the platform-injected block in master.twig */
-
-    --color-primary: #eb3b67;
-    --color-primary-dark: #176082;
-    --color-primary-light: #382fb9;
-    --color-text: #1f2430;
-    --font-main: 'Cairo', sans-serif;
+    /* Rawaa luxury modest-fashion palette — overridden when merchant sets custom brand color */
+    --color-primary: #4e3b28;
+    --color-primary-dark: #3b2b1b;
+    --color-primary-light: #7a6348;
+    --color-accent: #b59b65;
+    --color-accent-dark: #9a804d;
+    --color-accent-soft: #d9cebc;
+    --color-taupe: #a6998a;
+    --color-beige: #e3d5bf;
+    --color-cream: #fbf7ee;
+    --color-sale: #b91c1c;
+    --color-text: #2c2218;
+    --font-main: 'Tajawal', 'Cairo', sans-serif;
     /* derived neutrals */
-    --color-bg: #f0f0f0;
-    --color-surface: #f7f8fa;
-    --color-border: #e8eaef;
-    --color-text-soft: #6b7280;
-    --color-text-faint: #9aa1ad;    
-    --color-danger: #c0392b;
+    --color-bg: #ffffff;
+    --color-surface: #faf8f4;
+    --color-border: #e5ddd0;
+    --color-text-soft: #6e6256;
+    --color-text-faint: #9b9084;
+    --color-danger: #b91c1c;
     --color-on-primary: #ffffff;
+    --color-header-bg: #a6998a;
+    --color-menu-text: #ffffff;
+    --color-footer-bg: #604a32;
 
-    /*
-     * Ink for a surface that is a FIXED white whatever the colour scheme — the
-     * round controls the video viewer floats over a clip. Those discs stay
-     * white on purpose (white-on-photograph is legible over any frame), so
-     * their ink must NOT follow --color-text: under the dark blocks further
-     * down that flips pale and paints a near-white glyph on a white disc.
-     * Deliberately not redefined there.
-     */
-    --color-on-white: #1f2430;
-
-    /* One step up from body copy — the product name in the video viewer's
-       foot. Named so that block can be the same in every theme that carries
-       it. */
+    --color-on-white: #2c2218;
     --fs-lead: 1.125rem;
 
     /* rhythm */
     --radius-sm: 0.5rem;
-    --radius: 0.75rem;
-    --radius-lg: 1rem;
-    --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
-    --shadow: 0 4px 16px rgba(16, 24, 40, 0.08);
-    --container: 1200px;
-    --header-h: 4.75rem;
+    --radius: 0.875rem;
+    --radius-lg: 1.25rem;
+    --shadow-sm: 0 2px 8px rgba(44, 34, 24, 0.06);
+    --shadow: 0 8px 28px rgba(44, 34, 24, 0.09);
+    --container: 1240px;
+    --header-h: 4.5rem;
 
-    --transition: 160ms ease;
+    --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ------------------------------------------------------------------ base */

@@ -1,0 +1,88 @@
+{#
+    Rawaa Blog Articles — merchant-placeable home & page component.
+    Matches screenshot #12:
+      - Centered heading ("دليلك للأناقة في كل المناسبات" / "Your Style Guide")
+      - 3-column clean editorial cards: tall image, date + author icon/name,
+        bold title, 2-line excerpt, gold "قراءة المزيد" / "Read More" link,
+        and category tag with tag icon.
+      - Auto-hydrates from live store blog posts via home.js when available,
+        falling back gracefully to merchant-entered or default articles.
+#}
+{% set is_ar = theme.is_rtl %}
+{% set title = component.title|default(is_ar ? 'دليلك للأناقة في كل المناسبات' : 'Your Style Guide for Every Occasion') %}
+{% set read_more = component.read_more|default(trans('blog.read_more')) %}
+{% set items = component.items|default([]) %}
+{% set fallback_imgs = ['images/hero-model.jpg'|asset, 'images/lookbook-main.jpg'|asset, 'images/editorial-banner.jpg'|asset] %}
+
+{% if items|length == 0 %}
+    {% set items = is_ar ? [
+        { 'image': fallback_imgs[0], 'date': '27 أغسطس 2026', 'author': store.name, 'title': 'كيف تختارين إطلالتك المثالية؟', 'excerpt': 'اختاري القطع التي تناسبك ونسّقي إطلالتك بثقة لتظهري بأجمل صورة في كل مناسبة.', 'tag': 'الإطلالة', 'link': '/blogs' },
+        { 'image': fallback_imgs[1], 'date': '27 أغسطس 2026', 'author': store.name, 'title': 'أحدث صيحات الموضة النسائية', 'excerpt': 'جددي إطلالتك مع تصاميم عصرية تجمع بين الأناقة والراحة واللمسات المستوحاة من أحدث الصيحات.', 'tag': 'عالم الموضة', 'link': '/blogs' },
+        { 'image': fallback_imgs[2], 'date': '27 أغسطس 2026', 'author': store.name, 'title': 'أناقتك تبدأ من اختيارك', 'excerpt': 'اكتشفي أحدث صيحات الموضة واختاري إطلالتك بأسلوب يعكس ذوقك وشخصيتك.', 'tag': 'الأناقة', 'link': '/blogs' }
+    ] : [
+        { 'image': fallback_imgs[0], 'date': 'Aug 27, 2026', 'author': store.name, 'title': 'How to Choose Your Ideal Look?', 'excerpt': 'Select pieces that flatter your style and layer with confidence for every gathering.', 'tag': 'Styling', 'link': '/blogs' },
+        { 'image': fallback_imgs[1], 'date': 'Aug 27, 2026', 'author': store.name, 'title': 'Latest Modest Fashion Trends', 'excerpt': 'Refresh your wardrobe with modern silhouettes combining poise, comfort, and refined craftsmanship.', 'tag': 'Fashion World', 'link': '/blogs' },
+        { 'image': fallback_imgs[2], 'date': 'Aug 27, 2026', 'author': store.name, 'title': 'Elegance Begins with Your Choice', 'excerpt': 'Discover seasonal highlights and curate outfits that express your signature taste.', 'tag': 'Elegance', 'link': '/blogs' }
+    ] %}
+{% endif %}
+
+<section class="block block--blog rawaa-blog-block" id="blog-{{ position }}" {{ falak_section() }}>
+    <div class="container">
+        {% if title %}
+            <div class="rawaa-section-head" data-reveal="fade">
+                <h2 class="rawaa-section-head__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}" data-falak-part="title">{{ title }}</h2>
+            </div>
+        {% endif %}
+
+        <div class="rawaa-blog__grid" data-blog-home-feed data-read-more="{{ read_more }}" data-limit="{{ component.limit|default(3) }}">
+            {% for item in items %}
+                {% set img = item.image|default('')|trim %}
+                {% if not img or (img starts with '/theme-assets/') %}{% set img = fallback_imgs[loop.index0 % 3] %}{% endif %}
+                {% set link = item.link|default('/blogs') %}
+                {% set author = item.author|default(store.name) %}
+
+                <article class="rawaa-blog-card"
+                         data-reveal="slide-up" style="--reveal-delay: {{ 60 + loop.index0 * 90 }}ms;"
+                         data-falak-field="items" data-falak-label="{{ trans('editor.field.items') }}" data-falak-bind="none">
+                    <a class="rawaa-blog-card__media" href="{{ link }}" tabindex="-1">
+                        <img src="{{ img }}" alt="{{ item.title|default('') }}" loading="lazy">
+                    </a>
+
+                    <div class="rawaa-blog-card__body">
+                        <div class="rawaa-blog-card__meta">
+                            {% if item.date|default('') %}
+                                <span>{{ item.date }}</span>
+                            {% endif %}
+                            {% if author %}
+                                <span class="rawaa-blog-card__author">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>
+                                    <span>{{ author }}</span>
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <h3 class="rawaa-blog-card__title" data-falak-part="article_title">
+                            <a href="{{ link }}">{{ item.title|default('') }}</a>
+                        </h3>
+
+                        {% if item.excerpt|default('') %}
+                            <p class="rawaa-blog-card__excerpt">{{ item.excerpt }}</p>
+                        {% endif %}
+
+                        {% if read_more %}
+                            <a class="rawaa-blog-card__more" data-falak-part="read_more" href="{{ link }}">{{ read_more }}</a>
+                        {% endif %}
+
+                        {% if item.tag|default('') %}
+                            <div class="rawaa-blog-card__tag">
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/></svg>
+                                <span>{{ item.tag }}</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+

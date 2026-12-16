@@ -1,0 +1,110 @@
+{#
+    Rawaa Store Branches — matches reference B_branches & Jalawi falak-branches:
+      - Editorial photo header with title, subtitle, and interactive branch tabs
+      - Below: warm cream (#FEF7E7) branch details card + embedded Google Maps iframe.
+#}
+{% set is_ar = theme.is_rtl %}
+{% set title = component.title|default(is_ar ? 'فروعنا' : 'Our Branches') %}
+{% set subtitle = component.subtitle|default(is_ar ? 'تفضل بزيارتنا في أقرب فرع إليك' : 'Visit us at the boutique branch nearest to you') %}
+{% set header_bg = component.banner_image|default('')|trim %}
+{% if not header_bg or (header_bg starts with '/theme-assets/') %}
+    {% set header_bg = 'images/editorial-banner.jpg'|asset %}
+{% endif %}
+{% set items = component.items|default([]) %}
+
+{% if items|length == 0 %}
+    {% set items = is_ar ? [
+        {
+            'name': 'الرياض',
+            'heading': 'زورونا في',
+            'address': '24 شارع عبدالعزيز، حي البساتين، الرياض',
+            'hours': 'السبت – الخميس: 10:00 ص – 10:00 م',
+            'map_url': 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.674!2d46.6753!3d24.7136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f03890d489399%3A0xba974d1c98e79fd5!2sRiyadh!5e0!3m2!1sen!2ssa!4v1700000000000'
+        },
+        {
+            'name': 'جدة',
+            'heading': 'زورونا في',
+            'address': 'طريق الملك عبدالعزيز، حي الشاطئ، جدة',
+            'hours': 'السبت – الخميس: 10:00 ص – 11:00 م',
+            'map_url': 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3710.6!2d39.1925!3d21.4858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c3d01fb1137e59%3A0xe059579737b118db!2sJeddah!5e0!3m2!1sen!2ssa!4v1700000000000'
+        }
+    ] : [
+        {
+            'name': 'Riyadh',
+            'heading': 'Visit us at',
+            'address': '24 King Abdulaziz St, Al Basateen District, Riyadh',
+            'hours': 'Sat – Thu: 10:00 AM – 10:00 PM',
+            'map_url': 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.674!2d46.6753!3d24.7136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f03890d489399%3A0xba974d1c98e79fd5!2sRiyadh!5e0!3m2!1sen!2ssa!4v1700000000000'
+        },
+        {
+            'name': 'Jeddah',
+            'heading': 'Visit us at',
+            'address': 'King Abdulaziz Road, Al Shati District, Jeddah',
+            'hours': 'Sat – Thu: 10:00 AM – 11:00 PM',
+            'map_url': 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3710.6!2d39.1925!3d21.4858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c3d01fb1137e59%3A0xe059579737b118db!2sJeddah!5e0!3m2!1sen!2ssa!4v1700000000000'
+        }
+    ] %}
+{% endif %}
+
+<section class="block block--branches rawaa-branches-block" id="branches-{{ position }}" data-rawaa-branches {{ falak_section() }}>
+    <div class="container">
+        <div class="rawaa-branches__card" data-reveal="slide-up">
+            {# Editorial Banner Header with City Tabs #}
+            <div class="rawaa-branches__head" style="--branches-bg: url('{{ header_bg }}');">
+                <div class="rawaa-branches__scrim" aria-hidden="true"></div>
+                <div class="rawaa-branches__head-inner">
+                    {% if title %}
+                        <h2 class="rawaa-branches__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}">{{ title }}</h2>
+                    {% endif %}
+                    {% if subtitle %}
+                        <p class="rawaa-branches__subtitle" data-falak-field="subtitle" data-falak-label="{{ trans('editor.field.description') }}">{{ subtitle }}</p>
+                    {% endif %}
+
+                    <div class="rawaa-branches__tabs" role="tablist" data-falak-part="tabs">
+                        {% for branch in items %}
+                            <button type="button"
+                                    class="rawaa-branches__tab{{ loop.first ? ' is-active' : '' }}"
+                                    role="tab"
+                                    aria-selected="{{ loop.first ? 'true' : 'false' }}"
+                                    data-branch-tab="{{ loop.index0 }}">
+                                {{ branch.name }}
+                            </button>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            {# Branch Panels (Cream Info Box + Embedded Map) #}
+            {% for branch in items %}
+                {% set map_url = branch.map_url|default('')|trim %}
+                <div class="rawaa-branches__panel{{ loop.first ? ' is-active' : '' }}"
+                     role="tabpanel"
+                     data-branch-panel="{{ loop.index0 }}"
+                     data-falak-field="items" data-falak-label="{{ trans('editor.field.items') }}" data-falak-bind="none">
+                    <div class="rawaa-branches__info" data-falak-part="content">
+                        <h3>{{ branch.heading|default(is_ar ? 'زورونا في' : 'Visit us at') }}</h3>
+                        {% if branch.address|default('') %}
+                            <p class="rawaa-branches__address">{{ branch.address }}</p>
+                        {% endif %}
+                        {% if branch.hours|default('') %}
+                            <p class="rawaa-branches__hours">{{ branch.hours }}</p>
+                        {% endif %}
+                        {% if branch.phone|default('') %}
+                            <a class="rawaa-branches__phone" href="tel:{{ branch.phone }}" dir="ltr">{{ branch.phone }}</a>
+                        {% endif %}
+                    </div>
+
+                    <div class="rawaa-branches__map" data-falak-part="map">
+                        {% if map_url %}
+                            <iframe src="{{ map_url }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                                    allowfullscreen title="{{ branch.name }}"></iframe>
+                        {% else %}
+                            <div class="rawaa-branches__map-empty">{{ branch.address|default(branch.name) }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+

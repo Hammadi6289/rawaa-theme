@@ -1,0 +1,112 @@
+{#
+    Rawaa Shop the Look / Bundle — merchant-placeable home & page component.
+    Matches screenshot #4:
+      - Centered heading + gold subtitle
+      - 2-column split: rounded editorial look photo with numbered hotspot pin
+        on one side; soft-tinted bordered card listing bundle products (thumbnail,
+        title, gold price, circular quick-add cart button) + full-width golden
+        "Add all to cart" bar at the bottom.
+    Products linked via `item.product` hydrate live title, image, price & cart ID
+    via home.js; unlinked items fall back to cohesive EN/AR defaults.
+#}
+{% set is_ar = theme.is_rtl %}
+{% set title = component.title|default(is_ar ? 'اختاري القطعة التي تناسبك' : 'Choose the Pieces That Suit You') %}
+{% set subtitle = component.subtitle|default(is_ar ? 'أضيفي قطعتين إضافيتين لتحصلي على خصم 10%' : 'Add 2 more pieces to enjoy 10% off your bundle') %}
+{% set banner_image = component.banner_image|default('')|trim %}
+{% if not banner_image or (banner_image starts with '/theme-assets/') %}{% set banner_image = 'images/lookbook-main.jpg'|asset %}{% endif %}
+{% set hotspot_x = component.hotspot_x|default('56') %}
+{% set hotspot_y = component.hotspot_y|default('52') %}
+{% set items = component.items|default([]) %}
+
+{% set fallback_imgs = ['images/hero-model.jpg'|asset, 'images/gold-abaya.jpg'|asset, 'images/why-us-fashion.jpg'|asset] %}
+{% set default_items_ar = [
+    { 'title': 'فستان بطول الركبة كم قصير نسائي', 'price': '148.48', 'image': fallback_imgs[0] },
+    { 'title': 'فستان رملي ميدي أوف شولدر كم ثلاثة أرباع', 'price': '227.56', 'image': fallback_imgs[1] },
+    { 'title': 'فستان مقفول من الرقبة بدون كم بطول الركبة', 'price': '236.34', 'image': fallback_imgs[2] }
+] %}
+{% set default_items_en = [
+    { 'title': 'Short-Sleeve Knee-Length Linen Dress', 'price': '148.48', 'image': fallback_imgs[0] },
+    { 'title': 'Sand Midi Three-Quarter Sleeve Dress', 'price': '227.56', 'image': fallback_imgs[1] },
+    { 'title': 'Classic High-Neck Sleeveless Midi Dress', 'price': '236.34', 'image': fallback_imgs[2] }
+] %}
+{% if items|length == 0 %}
+    {% set items = is_ar ? default_items_ar : default_items_en %}
+{% endif %}
+
+<section class="block block--lookbook rawaa-lookbook-block" id="lookbook-{{ position }}" data-rawaa-lookbook {{ falak_section() }}>
+    <div class="container">
+        {% if title or subtitle %}
+            <div class="rawaa-section-head" data-reveal="fade">
+                {% if title %}
+                    <h2 class="rawaa-section-head__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}" data-falak-part="title">{{ title }}</h2>
+                {% endif %}
+                {% if subtitle %}
+                    <p class="rawaa-section-head__subtitle" data-falak-field="subtitle" data-falak-label="{{ trans('editor.field.description') }}" data-falak-part="subtitle">{{ subtitle }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <div class="rawaa-lookbook__grid">
+            {# Product list card #}
+            <div class="rawaa-lookbook__panel" data-reveal="slide-up" style="--reveal-delay: 80ms;">
+                <div class="rawaa-lookbook__panel-head">
+                    <h3>{{ title }}</h3>
+                    {% if subtitle %}<p>{{ subtitle }}</p>{% endif %}
+                </div>
+
+                <div class="rawaa-lookbook__list" data-falak-field="items" data-falak-label="{{ trans('editor.field.items') }}" data-falak-bind="none">
+                    {% for item in items %}
+                        {% set pid = item.product|default(attribute(item, 'items.product')|default('')) %}
+                        {% set item_img = item.image|default(attribute(item, 'items.image')|default('')) %}
+                        {% if not item_img or (item_img starts with '/theme-assets/') %}{% set item_img = fallback_imgs[loop.index0 % 3] %}{% endif %}
+                        {% set item_title = item.title|default(attribute(item, 'items.title')|default('')) %}
+                        {% set item_price = item.price|default(attribute(item, 'items.price')|default('199.00')) %}
+                        {% set ltype = item.link_type|default(attribute(item, 'items.link_type')|default(pid ? 'product' : 'products')) %}
+                        {% if ltype is iterable %}{% set ltype = ltype|first %}{% endif %}
+                        {% set item_href = pid ? ('/product/' ~ pid) : (item.url|default('/products')) %}
+                        {% if ltype == 'category' and (item.link_category|default(attribute(item, 'items.link_category')|default(null))) %}
+                            {% set item_href = '/products?category_id[]=' ~ (item.link_category|default(attribute(item, 'items.link_category'))) %}
+                        {% elseif ltype == 'products' and not pid %}
+                            {% set item_href = '/products' %}
+                        {% endif %}
+
+                        <div class="rawaa-lookbook__item" {% if pid %}data-lookbook-product="{{ pid }}"{% endif %}>
+                            <a class="rawaa-lookbook__thumb" href="{{ item_href }}">
+                                <img src="{{ item_img }}" alt="{{ item_title }}" loading="lazy" data-lookbook-img>
+                            </a>
+                            <div class="rawaa-lookbook__info">
+                                <a class="rawaa-lookbook__name" href="{{ item_href }}" data-lookbook-title>{{ item_title }}</a>
+                                <span class="rawaa-lookbook__price" data-lookbook-price>{{ item_price }} {{ store.currency|default(is_ar ? 'ر.س' : 'SAR') }}</span>
+                            </div>
+                            <button class="rawaa-lookbook__add" type="button"
+                                    data-lookbook-add="{{ pid }}"
+                                    data-fallback-href="{{ item_href }}"
+                                    aria-label="{{ trans('product.add_to_cart') }}">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                                </svg>
+                            </button>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <button class="rawaa-lookbook__add-all" type="button" data-lookbook-add-all>
+                    <span>{{ component.add_all_label|default(trans('rawaa.add_all_to_cart')) }}</span>
+                    <span class="rawaa-lookbook__total" data-lookbook-total></span>
+                </button>
+            </div>
+
+            {# Editorial look photo with numbered hotspot #}
+            <div class="rawaa-lookbook__media" data-reveal="zoom-in" style="--reveal-delay: 140ms;">
+                <img class="rawaa-lookbook__photo"
+                     data-falak-field="banner_image" data-falak-label="{{ trans('editor.field.image') }}"
+                     src="{{ banner_image }}" alt="{{ title }}" loading="lazy">
+                <span class="rawaa-lookbook__pin" style="--pin-x: {{ hotspot_x }}%; --pin-y: {{ hotspot_y }}%;" aria-hidden="true">
+                    {{ items|length }}
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+

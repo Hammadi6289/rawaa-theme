@@ -2,7 +2,7 @@
     "key": "falak-hero-slider",
     "path": "home.enhanced-slider",
     "title": {
-        "ar": "صور متحركة",
+        "ar": "الواجهة الرئيسية المتحركة",
         "en": "Hero Slider"
     },
     "icon": "image-carousel-line",
@@ -12,27 +12,56 @@
     "areas": [
         "home"
     ],
+    "styleable": [
+        { "id": "slide_content", "label": { "ar": "محتوى الشريحة", "en": "Slide content" } },
+        { "id": "slide_title", "label": { "ar": "العنوان الرئيسي", "en": "Slide title" } },
+        { "id": "slide_text", "label": { "ar": "الوصف", "en": "Slide description" } },
+        { "id": "slide_button", "label": { "ar": "زر التسوق", "en": "CTA button" } }
+    ],
     "fields": [
         {
             "id": "slides",
             "type": "collection",
             "format": "collection",
-            "label": {
-                "ar": "الصور",
-                "en": "Slides"
-            },
-            "item_label": {
-                "ar": "صورة",
-                "en": "Slide"
-            },
+            "label": { "ar": "الشرائح", "en": "Slides" },
+            "item_label": { "ar": "شريحة", "en": "Slide" },
             "required": true,
             "minLength": 1,
-            "maxLength": 10,
+            "maxLength": 8,
             "value": [
                 {
-                    "slides.image": "/theme-assets/falak-theme-2026/1.0.0/images/slider-placeholder-1600x559.png",
-                    "slides.title": { "ar": "", "en": "" },
-                    "slides.description": { "ar": "", "en": "" }
+                    "slides.image": "",
+                    "slides.badge": { "ar": "اختاري إطلالتك المفضلة اليوم", "en": "Choose your favorite look today" },
+                    "slides.title": { "ar": "كل إطلالة تستحق أن تكون إستثنائية", "en": "Every Look Deserves to Be Extraordinary" },
+                    "slides.description": {
+                        "ar": "وجهتكِ لكل ما يعكس الأناقة والذوق الرفيع. نقدم لكِ تشكيلة مميزة من الملابس النسائية العصرية التي تجمع بين الجودة العالية، والخامات الفاخرة، والتصاميم التي تناسب مختلف الأذواق والمناسبات.",
+                        "en": "Your destination for timeless elegance and refined taste. Discover our curated modest fashion crafted with premium fabrics and tailored silhouettes for every occasion."
+                    },
+                    "slides.button_text": { "ar": "تسوق الآن", "en": "Shop Now" },
+                    "slides.link_type": "products",
+                    "slides.stat1_value": "+2400",
+                    "slides.stat1_label": { "ar": "عميل راضٍ هذا العام", "en": "Happy customers this year" },
+                    "slides.stat2_value": "100%",
+                    "slides.stat2_label": { "ar": "خامات فاخرة معتمدة", "en": "Certified premium fabrics" },
+                    "slides.stat3_value": "4.9",
+                    "slides.stat3_label": { "ar": "تقييم العملاء", "en": "Customer rating" }
+                },
+                {
+                    "slides.image": "",
+                    "slides.badge": { "ar": "تشكيلة الموسم الجديد", "en": "New Season Collection" },
+                    "slides.title": { "ar": "فخامة التفاصيل في كل قطعة", "en": "Refined Craftsmanship in Every Piece" },
+                    "slides.description": {
+                        "ar": "تصاميم منتقاة بعناية تجمع بين الأصالة والعصرية لإطلالة راقية تمنحكِ الثقة والتميز في جميع مناسباتك.",
+                        "en": "Thoughtfully designed pieces blending heritage and modern grace to give you effortless poise on every occasion."
+                    },
+                    "slides.button_text": { "ar": "استكشفي التشكيلة", "en": "Explore Collection" },
+                    "slides.link_type": "products",
+                    "slides.stat1_value": "+1800",
+                    "slides.stat1_label": { "ar": "طلب مكتمل بنجاح", "en": "Orders completed" },
+                    "slides.stat2_value": "24/7",
+                    "slides.stat2_label": { "ar": "خدمة العملاء", "en": "Customer care" },
+                    "slides.stat3_value": "98%",
+                    "slides.stat3_label": { "ar": "رضا العملاء", "en": "Satisfaction rate" }
                 }
             ],
             "fields": [
@@ -40,172 +69,158 @@
                     "id": "slides.image",
                     "type": "string",
                     "format": "image",
-                    "label": {
-                        "ar": "صورة البنر",
-                        "en": "Banner image"
-                    },
-                    "description": {
-                        "ar": "المقاس المناسب 1400×580 بكسل. تظهر كلقطة أولية إن أُضيف فيديو",
-                        "en": "Recommended size 1400x580 px. Shown as the poster when a video is added"
-                    },
+                    "label": { "ar": "صورة الشريحة", "en": "Slide image" },
                     "required": true
                 },
                 {
                     "id": "slides.image_mobile",
                     "type": "string",
                     "format": "image",
-                    "label": {
-                        "ar": "صورة البنر للجوال",
-                        "en": "Banner image (mobile)"
-                    },
-                    "description": {
-                        "ar": "اختياري. صورة مربعة تُعرض على الجوال بدل الصورة الأساسية، المقاس المناسب 450×450 بكسل",
-                        "en": "Optional. A square image shown on phones instead of the main one, recommended 450x450 px"
-                    },
+                    "label": { "ar": "صورة الجوال (اختياري)", "en": "Mobile image (optional)" },
                     "required": false
                 },
                 {
                     "id": "slides.video",
                     "type": "string",
                     "format": "video",
-                    "label": {
-                        "ar": "فيديو الخلفية",
-                        "en": "Background video"
-                    },
-                    "description": {
-                        "ar": "اختياري. يُعرض بدلاً من الصورة ويعمل صامتاً بشكل متكرر، وتبقى الصورة كلقطة أولية له",
-                        "en": "Optional. Plays muted on a loop instead of the image, which stays as its poster"
-                    },
+                    "label": { "ar": "فيديو الخلفية (اختياري)", "en": "Background video (optional)" },
                     "required": false,
                     "maxLength": 255
                 },
                 {
-                    "id": "slides.video_mobile",
+                    "id": "slides.badge",
                     "type": "string",
-                    "format": "video",
-                    "label": {
-                        "ar": "فيديو الخلفية للجوال",
-                        "en": "Background video (mobile)"
-                    },
-                    "description": {
-                        "ar": "اختياري. نسخة عمودية أو أخف تُعرض على الجوال بدل الفيديو الأساسي",
-                        "en": "Optional. A portrait or lighter file shown on phones instead of the main video"
-                    },
+                    "format": "text",
+                    "label": { "ar": "شارة علوية", "en": "Top badge" },
+                    "multilanguage": true,
                     "required": false,
-                    "maxLength": 255
+                    "maxLength": 80
                 },
                 {
                     "id": "slides.title",
                     "type": "string",
                     "format": "text",
-                    "label": {
-                        "ar": "عنوان رئيسي",
-                        "en": "Main title"
-                    },
+                    "label": { "ar": "عنوان رئيسي", "en": "Main title" },
                     "multilanguage": true,
                     "required": false,
-                    "maxLength": 100
+                    "maxLength": 120
                 },
                 {
                     "id": "slides.description",
                     "type": "string",
                     "format": "textarea",
-                    "label": {
-                        "ar": "نص إضافي",
-                        "en": "Description"
-                    },
+                    "label": { "ar": "الوصف", "en": "Description" },
                     "multilanguage": true,
                     "required": false,
-                    "maxLength": 255
+                    "maxLength": 300
                 },
                 {
                     "id": "slides.button_text",
                     "type": "string",
                     "format": "text",
-                    "label": {
-                        "ar": "نص الزر",
-                        "en": "Button label"
-                    },
+                    "label": { "ar": "نص الزر", "en": "Button label" },
                     "multilanguage": true,
                     "required": false,
                     "maxLength": 40
                 },
                 {
+                    "id": "slides.link_type",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": { "ar": "وجهة الزر", "en": "Button destination" },
+                    "description": { "ar": "اختر وجهة الزر، أو «رابط مخصص» لكتابة رابطك بنفسك", "en": "Pick where the button goes, or Custom link to enter your own URL" },
+                    "value": "products",
+                    "options": [
+                        { "label": { "ar": "كل المنتجات", "en": "All products" }, "value": "products" },
+                        { "label": { "ar": "تصنيف محدد", "en": "Specific category" }, "value": "category" },
+                        { "label": { "ar": "منتج محدد", "en": "Specific product" }, "value": "product" },
+                        { "label": { "ar": "الصفحة الرئيسية", "en": "Homepage" }, "value": "home" },
+                        { "label": { "ar": "رابط مخصص", "en": "Custom link" }, "value": "custom" },
+                        { "label": { "ar": "بدون زر", "en": "No link" }, "value": "none" }
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "slides.link_category",
+                    "type": "string",
+                    "format": "category",
+                    "label": { "ar": "اختر التصنيف", "en": "Select category" },
+                    "required": false,
+                    "conditions": [
+                        { "id": "slides.link_type", "value": "category" }
+                    ]
+                },
+                {
+                    "id": "slides.link_product",
+                    "type": "string",
+                    "format": "product",
+                    "label": { "ar": "اختر المنتج", "en": "Select product" },
+                    "required": false,
+                    "conditions": [
+                        { "id": "slides.link_type", "value": "product" }
+                    ]
+                },
+                {
                     "id": "slides.button_url",
                     "type": "string",
                     "format": "text",
-                    "label": {
-                        "ar": "رابط الزر",
-                        "en": "Button link"
-                    },
+                    "label": { "ar": "الرابط المخصص", "en": "Custom URL" },
                     "required": false,
                     "maxLength": 255,
                     "conditions": [
-                        {
-                            "id": "slides.button_text",
-                            "operation": "not_empty"
-                        }
+                        { "id": "slides.link_type", "value": "custom" }
                     ]
-                }
-            ]
-        },
-        {
-            "id": "autoplay",
-            "type": "boolean",
-            "format": "switch",
-            "label": {
-                "ar": "تقديم الشرائح تلقائياً",
-                "en": "Advance slides automatically"
-            },
-            "description": {
-                "ar": "توقف الحركة عند تفاعل المتسوق مع الشريط، وتُعطّل تماماً لمن فعّل تقليل الحركة في نظامه.",
-                "en": "A shopper who interacts with the slider stops it. Motion is disabled entirely for anyone who has asked their system to reduce it."
-            },
-            "value": true
-        },
-        {
-            "id": "autoplay_speed",
-            "type": "string",
-            "format": "dropdown-list",
-            "label": {
-                "ar": "مدة عرض الشريحة",
-                "en": "Seconds per slide"
-            },
-            "value": "5000",
-            "options": [
-                {
-                    "value": "3000",
-                    "label": {
-                        "ar": "٣ ثوانٍ",
-                        "en": "3 seconds"
-                    }
                 },
                 {
-                    "value": "5000",
-                    "label": {
-                        "ar": "٥ ثوانٍ",
-                        "en": "5 seconds"
-                    }
+                    "id": "slides.stat1_value",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "إحصائية 1 — الرقم", "en": "Stat 1 — Value" },
+                    "required": false,
+                    "maxLength": 20
                 },
                 {
-                    "value": "8000",
-                    "label": {
-                        "ar": "٨ ثوانٍ",
-                        "en": "8 seconds"
-                    }
+                    "id": "slides.stat1_label",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "إحصائية 1 — الوصف", "en": "Stat 1 — Label" },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 50
                 },
                 {
-                    "value": "12000",
-                    "label": {
-                        "ar": "١٢ ثانية",
-                        "en": "12 seconds"
-                    }
-                }
-            ],
-            "conditions": [
+                    "id": "slides.stat2_value",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "إحصائية 2 — الرقم", "en": "Stat 2 — Value" },
+                    "required": false,
+                    "maxLength": 20
+                },
                 {
-                    "id": "autoplay",
-                    "value": true
+                    "id": "slides.stat2_label",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "إحصائية 2 — الوصف", "en": "Stat 2 — Label" },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 50
+                },
+                {
+                    "id": "slides.stat3_value",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "إحصائية 3 — الرقم", "en": "Stat 3 — Value" },
+                    "required": false,
+                    "maxLength": 20
+                },
+                {
+                    "id": "slides.stat3_label",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "إحصائية 3 — الوصف", "en": "Stat 3 — Label" },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 50
                 }
             ]
         },
@@ -213,73 +228,37 @@
             "id": "show_arrows",
             "type": "boolean",
             "format": "switch",
-            "label": {
-                "ar": "إظهار الأسهم",
-                "en": "Show arrows"
-            },
+            "label": { "ar": "إظهار أسهم التنقل", "en": "Show arrows" },
             "value": true
         },
         {
             "id": "show_dots",
             "type": "boolean",
             "format": "switch",
-            "label": {
-                "ar": "إظهار النقاط",
-                "en": "Show dots"
-            },
+            "label": { "ar": "إظهار مؤشرات الشرائح", "en": "Show slide dots" },
             "value": true
-        }
-    ],
-    "styleable": [
-        {
-            "id": "slide_content",
-            "label": {
-                "ar": "صندوق محتوى الشريحة",
-                "en": "Slide content box"
-            },
-            "properties": [
-                "max_width",
-                "align_self",
-                "text_align",
-                "padding_block",
-                "padding_inline",
-                "background_color",
-                "border_radius",
-                "border_width",
-                "border_color"
-            ]
         },
         {
-            "id": "slide_title",
-            "label": {
-                "ar": "عنوان الشريحة",
-                "en": "Slide title"
-            }
+            "id": "autoplay",
+            "type": "boolean",
+            "format": "switch",
+            "label": { "ar": "تشغيل تلقائي", "en": "Autoplay" },
+            "value": true
         },
         {
-            "id": "slide_text",
-            "label": {
-                "ar": "نص الشريحة",
-                "en": "Slide text"
-            }
-        },
-        {
-            "id": "slide_button",
-            "label": {
-                "ar": "زر الشريحة",
-                "en": "Slide button"
-            },
-            "properties": [
-                "font_size",
-                "font_weight",
-                "color",
-                "background_color",
-                "border_radius",
-                "border_width",
-                "border_color",
-                "padding_block",
-                "padding_inline",
-                "align_self"
+            "id": "autoplay_speed",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": { "ar": "سرعة التنقل التلقائي", "en": "Autoplay speed" },
+            "value": "5000",
+            "options": [
+                { "label": { "ar": "سريع (3 ثوانٍ)", "en": "Fast (3 seconds)" }, "value": "3000" },
+                { "label": { "ar": "متوسط (5 ثوانٍ)", "en": "Medium (5 seconds)" }, "value": "5000" },
+                { "label": { "ar": "هادئ (7 ثوانٍ)", "en": "Slow (7 seconds)" }, "value": "7000" },
+                { "label": { "ar": "بطيء (10 ثوانٍ)", "en": "Very slow (10 seconds)" }, "value": "10000" }
+            ],
+            "conditions": [
+                { "id": "autoplay", "value": true }
             ]
         }
     ]

@@ -1,0 +1,121 @@
+{
+    "key": "falak-faq",
+    "path": "home.faq",
+    "title": {
+        "ar": "الأسئلة الشائعة",
+        "en": "Frequently Asked Questions"
+    },
+    "icon": "question-line",
+    "preview": "images/sections/faq.png",
+    "is_default": true,
+    "default_sort": 110,
+    "areas": [
+        "home",
+        "pages"
+    ],
+    "styleable": [
+        { "id": "title", "label": { "ar": "العنوان", "en": "Title" } },
+        { "id": "question", "label": { "ar": "السؤال", "en": "Question" } },
+        { "id": "answer", "label": { "ar": "الإجابة", "en": "Answer" } }
+    ],
+    "fields": [
+        {
+            "id": "title",
+            "type": "string",
+            "format": "text",
+            "label": { "ar": "عنوان القسم", "en": "Section title" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 100,
+            "value": { "ar": "الأسئلة الشائعة", "en": "Frequently Asked Questions" }
+        },
+        {
+            "id": "subtitle",
+            "type": "string",
+            "format": "text",
+            "label": { "ar": "النص الفرعي", "en": "Subtitle" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 180,
+            "value": { "ar": "كل ما تحتاجين معرفته عن المقاسات والخامات والطلب والتوصيل في مكان واحد", "en": "Everything you need to know about sizing, fabrics, ordering, and delivery in one place" }
+        },
+        {
+            "id": "image_top",
+            "type": "string",
+            "format": "image",
+            "label": { "ar": "الصورة الأولى (العلوية)", "en": "Top collage image" },
+            "required": false
+        },
+        {
+            "id": "image_bottom",
+            "type": "string",
+            "format": "image",
+            "label": { "ar": "الصورة الثانية (السفلية)", "en": "Bottom collage image" },
+            "required": false
+        },
+        {
+            "id": "first_open",
+            "type": "boolean",
+            "format": "switch",
+            "label": { "ar": "فتح السؤال الأول تلقائياً", "en": "Open first question by default" },
+            "value": false
+        },
+        {
+            "id": "items",
+            "type": "collection",
+            "format": "collection",
+            "label": { "ar": "الأسئلة", "en": "Questions" },
+            "item_label": { "ar": "سؤال", "en": "Question" },
+            "required": false,
+            "minLength": 1,
+            "maxLength": 12,
+            "value": [
+                {
+                    "items.question": { "ar": "ما هي المقاسات المتوفرة للمنتجات؟", "en": "What sizes are available for your pieces?" },
+                    "items.answer": { "ar": "تتوفر جميع التصاميم بمقاسات من 50 إلى 60 مع جدول مقاسات دقيق في كل صفحة منتج.", "en": "All designs are available in sizes 50 to 60 (S to XXL) with a detailed size chart on every product page." }
+                },
+                {
+                    "items.question": { "ar": "هل المنتجات مطابقة للصور؟", "en": "Do the products match the photos?" },
+                    "items.answer": { "ar": "نعم، جميع الصور مصورة من منتجاتنا الفعلية بإضاءة طبيعية لتعكس اللون والخامة بدقة عالية.", "en": "Yes, all editorial photos are captured from our actual pieces in natural light for accurate color and texture." }
+                },
+                {
+                    "items.question": { "ar": "ما هي الخامات المستخدمة في المنتجات؟", "en": "What fabrics do you use?" },
+                    "items.answer": { "ar": "نستخدم أجود أنواع الكريب الياباني واللينن الطبيعي والحرير الفاخر لضمان الراحة والثبات.", "en": "We craft our collections from premium Japanese crepe, breathable natural linen, and silk blends." }
+                },
+                {
+                    "items.question": { "ar": "كم يستغرق تجهيز وتوصيل الطلب؟", "en": "How long do preparation and delivery take?" },
+                    "items.answer": { "ar": "يتم تجهيز الطلب خلال 24–48 ساعة، ويصلك خلال 2 إلى 5 أيام عمل.", "en": "Orders are prepared within 24–48 hours and delivered within 2 to 5 business days." }
+                },
+                {
+                    "items.question": { "ar": "هل يمكن استبدال أو إرجاع المنتجات؟", "en": "Can I exchange or return my order?" },
+                    "items.answer": { "ar": "بكل تأكيد، يمكنك الاستبدال أو الاسترجاع خلال 7 أيام من استلام الطلب.", "en": "Yes, we offer effortless exchanges and returns within 7 days of delivery." }
+                },
+                {
+                    "items.question": { "ar": "كيف يمكنني اختيار المقاس المناسب؟", "en": "How do I choose the right size?" },
+                    "items.answer": { "ar": "يمكنك الاعتماد على دليل المقاسات المرفق أو التواصل معنا عبر واتساب لمساعدتك فوراً.", "en": "Check the size guide on each product page or message us on WhatsApp for instant styling help." }
+                }
+            ],
+            "fields": [
+                {
+                    "id": "items.question",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "السؤال", "en": "Question" },
+                    "multilanguage": true,
+                    "required": true,
+                    "maxLength": 140
+                },
+                {
+                    "id": "items.answer",
+                    "type": "string",
+                    "format": "textarea",
+                    "label": { "ar": "الإجابة", "en": "Answer" },
+                    "multilanguage": true,
+                    "required": true,
+                    "maxLength": 400
+                }
+            ]
+        }
+    ]
+}
+

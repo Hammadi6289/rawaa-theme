@@ -1,38 +1,66 @@
 {#
-    Promo banner — merchant-placeable component (home + builder pages).
-    | Variable              | Type    | Description                       |
-    | component.image       | string  | background image URL              |
-    | component.title       | ?string | localized server-side             |
-    | component.description | ?string | localized server-side             |
-    | component.button_text | ?string | CTA label, localized server-side  |
-    | component.button_url  | ?string | CTA target                        |
-    | position              | int     |                                   |
-
-    Customizer bindings — full rules in README, "Customizer annotations".
-    | Element           | Tag                                                              |
-    | .banner           | data-falak-field="image" data-falak-bind="background"             |
-    | .banner__content  | data-falak-part="content"                                        |
-    | h2                | data-falak-field="title"                                         |
-    | p                 | data-falak-field="description"                                   |
-    | a.btn             | data-falak-field="button_text" data-falak-bind-href="button_url" |
-
-    A text binding replaces the element's content, so it belongs on the element
-    that holds that value and nothing else — never on a wrapper.
-
-    `.banner__content` carries `data-falak-part`, not `data-falak-field`: it is
-    styleable but holds no value, so it must not become a clickable field in the
-    editor. See README, "Styleable parts".
+    Rawaa Full-Width Editorial Banner — merchant-placeable home & page component.
+    Supports Jalawi-style button destination picker (all products, category,
+    product, homepage, or custom URL).
 #}
-<section class="block block--banner" id="banner-{{ position }}" {{ falak_section() }}>
+{% set is_ar = theme.is_rtl %}
+{% set img1 = component.image|default('')|trim %}
+{% if not img1 or (img1 starts with '/theme-assets/') %}{% set img1 = 'images/editorial-banner.jpg'|asset %}{% endif %}
+{% set title = component.title|default(is_ar ? 'جودة تستحق ثقتك' : 'Quality Worth Your Trust') %}
+{% set text = component.text|default(is_ar ? 'الموضة التي تبحثين عنها في مكان واحد، وتوصيل سريع وآمن' : 'The modest fashion you seek in one place, with fast and secure delivery') %}
+{% set cta = component.button_text|default(is_ar ? 'تسوق الآن' : 'Shop Now') %}
+{% set img2 = component.second_image|default('')|trim %}
+
+{% set link_type = component.link_type|default('products') %}
+{% if link_type is iterable %}{% set link_type = link_type|first %}{% endif %}
+{% set href = component.url|default('/products') %}
+{% if link_type == 'category' and component.link_category|default(null) %}
+    {% set href = '/products?category_id[]=' ~ component.link_category %}
+{% elseif link_type == 'product' and component.link_product|default(null) %}
+    {% set href = '/product/' ~ component.link_product %}
+{% elseif link_type == 'products' %}
+    {% set href = '/products' %}
+{% elseif link_type == 'home' %}
+    {% set href = '/' %}
+{% elseif link_type == 'none' %}
+    {% set href = null %}
+{% endif %}
+
+<section class="block block--banner rawaa-banner-block" id="banner-{{ position }}" {{ falak_section() }}>
     <div class="container">
-        <div class="banner" data-falak-field="image" data-falak-label="{{ trans('editor.field.image') }}" data-falak-bind="background" style="background-image: url({{ component.image }});">
-            <div class="banner__content" data-falak-part="content">
-                {% if component.title %}<h2 data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}">{{ component.title }}</h2>{% endif %}
-                {% if component.description %}<p data-falak-field="description" data-falak-label="{{ trans('editor.field.description') }}">{{ component.description }}</p>{% endif %}
-                {% if component.button_text and component.button_url %}
-                    <a class="btn btn--primary" data-falak-field="button_text" data-falak-label="{{ trans('editor.field.button') }}" data-falak-bind-href="button_url" href="{{ component.button_url }}">{{ component.button_text }}</a>
+        <div class="rawaa-editorial-banner" data-reveal="zoom-in" {% if img2 %}data-rawaa-mini-slider{% endif %}>
+            <div class="rawaa-editorial-banner__slide is-active">
+                <img class="rawaa-editorial-banner__img"
+                     data-falak-field="image" data-falak-label="{{ trans('editor.field.image') }}"
+                     src="{{ img1 }}" alt="{{ title }}" loading="lazy">
+            </div>
+            {% if img2 %}
+                <div class="rawaa-editorial-banner__slide">
+                    <img class="rawaa-editorial-banner__img" src="{{ img2 }}" alt="{{ title }}" loading="lazy">
+                </div>
+            {% endif %}
+
+            <div class="rawaa-editorial-banner__scrim" aria-hidden="true"></div>
+            <div class="rawaa-editorial-banner__content">
+                {% if title %}
+                    <h2 class="rawaa-editorial-banner__title" data-falak-field="title" data-falak-label="{{ trans('editor.field.title') }}">{{ title }}</h2>
+                {% endif %}
+                {% if text %}
+                    <p class="rawaa-editorial-banner__text" data-falak-field="text" data-falak-label="{{ trans('editor.field.description') }}">{{ text }}</p>
+                {% endif %}
+                {% if cta and href %}
+                    <a class="rawaa-btn rawaa-btn--espresso"
+                       data-falak-field="button_text" data-falak-label="{{ trans('editor.field.button') }}"
+                       href="{{ href }}">{{ cta }}</a>
                 {% endif %}
             </div>
         </div>
+
+        {% if img2 %}
+            <div class="rawaa-editorial-banner__dots" data-mini-dots role="tablist">
+                <button type="button" class="is-active" data-mini-dot="0" aria-label="1"></button>
+                <button type="button" data-mini-dot="1" aria-label="2"></button>
+            </div>
+        {% endif %}
     </div>
 </section>

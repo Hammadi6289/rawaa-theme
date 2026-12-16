@@ -157,7 +157,9 @@
                     {% elseif '/blog' in u %}{% set icon = 'news' %}
                     {% elseif '/contact' in u %}{% set icon = 'mail' %}
                     {% endif %}
-                    <li class="main-menu__item{{ item.children|length > 0 ? ' has-children' : '' }}">
+                    {% set t_lower = item.title|default('')|lower %}
+                    {% set is_sale = ('تخفيض' in item.title|default('')) or ('عروض' in item.title|default('')) or ('sale' in t_lower) or ('offer' in t_lower) or ('discount' in t_lower) %}
+                    <li class="main-menu__item{{ item.children|length > 0 ? ' has-children' : '' }}{{ is_sale ? ' is-sale' : '' }}">
                         <a href="{{ u }}"{{ item.is_new_tab ? ' target="_blank" rel="noopener"' : '' }}>
                             {% if item.image %}
                                 <img class="main-menu__icon" src="{{ item.image }}" alt="" width="20" height="20">

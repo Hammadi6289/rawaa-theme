@@ -1,0 +1,154 @@
+{
+    "key": "falak-lookbook",
+    "path": "home.lookbook",
+    "title": {
+        "ar": "تسوقي الإطلالة الكاملة (لوك بوك)",
+        "en": "Shop the Look (Lookbook)"
+    },
+    "icon": "t-shirt-line",
+    "preview": "images/sections/lookbook.png",
+    "is_default": true,
+    "default_sort": 40,
+    "areas": [
+        "home",
+        "pages"
+    ],
+    "styleable": [
+        { "id": "title", "label": { "ar": "العنوان", "en": "Title" } },
+        { "id": "subtitle", "label": { "ar": "العنوان الفرعي", "en": "Subtitle" } }
+    ],
+    "fields": [
+        {
+            "id": "title",
+            "type": "string",
+            "format": "text",
+            "label": { "ar": "عنوان القسم", "en": "Section title" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 100,
+            "value": { "ar": "اختاري القطعة التي تناسبك", "en": "Choose the Pieces That Suit You" }
+        },
+        {
+            "id": "subtitle",
+            "type": "string",
+            "format": "text",
+            "label": { "ar": "النص الفرعي", "en": "Subtitle" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 160,
+            "value": { "ar": "أضيفي قطعتين إضافيتين لتحصلي على خصم 10%", "en": "Add 2 more pieces to enjoy 10% off your bundle" }
+        },
+        {
+            "id": "banner_image",
+            "type": "string",
+            "format": "image",
+            "label": { "ar": "صورة الإطلالة الرئيسية", "en": "Lookbook photo" },
+            "required": false
+        },
+        {
+            "id": "add_all_label",
+            "type": "string",
+            "format": "text",
+            "label": { "ar": "نص زر إضافة الكل", "en": "Add all button text" },
+            "multilanguage": true,
+            "required": false,
+            "maxLength": 60,
+            "value": { "ar": "إضافة جميع المنتجات إلى السلة", "en": "Add All Products to Cart" }
+        },
+        {
+            "id": "items",
+            "type": "collection",
+            "format": "collection",
+            "label": { "ar": "المنتجات في الإطلالة", "en": "Lookbook items" },
+            "item_label": { "ar": "منتج", "en": "Item" },
+            "required": false,
+            "minLength": 1,
+            "maxLength": 6,
+            "value": [
+                {
+                    "items.image": "",
+                    "items.title": { "ar": "فستان بطول الركبة كم قصير نسائي", "en": "Short-Sleeve Knee-Length Linen Dress" },
+                    "items.price": "148.48",
+                    "items.link_type": "products"
+                },
+                {
+                    "items.image": "",
+                    "items.title": { "ar": "فستان رملي ميدي أوف شولدر كم ثلاثة أرباع", "en": "Sand Midi Three-Quarter Sleeve Dress" },
+                    "items.price": "227.56",
+                    "items.link_type": "products"
+                },
+                {
+                    "items.image": "",
+                    "items.title": { "ar": "فستان مقفول من الرقبة بدون كم بطول الركبة", "en": "Classic High-Neck Sleeveless Midi Dress" },
+                    "items.price": "236.34",
+                    "items.link_type": "products"
+                }
+            ],
+            "fields": [
+                {
+                    "id": "items.product",
+                    "type": "string",
+                    "format": "product",
+                    "label": { "ar": "اختر منتج من المتجر (اختياري)", "en": "Pick a store product (optional)" },
+                    "required": false
+                },
+                {
+                    "id": "items.image",
+                    "type": "string",
+                    "format": "image",
+                    "label": { "ar": "صورة مخصصة", "en": "Custom image" },
+                    "required": false
+                },
+                {
+                    "id": "items.title",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "اسم المنتج", "en": "Product title" },
+                    "multilanguage": true,
+                    "required": false,
+                    "maxLength": 100
+                },
+                {
+                    "id": "items.price",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "السعر المعروض", "en": "Display price" },
+                    "required": false,
+                    "maxLength": 30
+                },
+                {
+                    "id": "items.link_type",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": { "ar": "وجهة الرابط", "en": "Link destination" },
+                    "value": "products",
+                    "options": [
+                        { "label": { "ar": "كل المنتجات", "en": "All products" }, "value": "products" },
+                        { "label": { "ar": "تصنيف محدد", "en": "Specific category" }, "value": "category" },
+                        { "label": { "ar": "منتج محدد", "en": "Specific product" }, "value": "product" },
+                        { "label": { "ar": "رابط مخصص", "en": "Custom link" }, "value": "custom" }
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "items.link_category",
+                    "type": "string",
+                    "format": "category",
+                    "label": { "ar": "اختر التصنيف", "en": "Select category" },
+                    "required": false,
+                    "conditions": [{ "id": "items.link_type", "value": "category" }]
+                },
+                {
+                    "id": "items.url",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "الرابط المخصص", "en": "Custom URL" },
+                    "required": false,
+                    "maxLength": 255,
+                    "conditions": [{ "id": "items.link_type", "value": "custom" }]
+                }
+            ]
+        }
+    ]
+}
+

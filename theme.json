@@ -16,7 +16,17 @@
         "fonts",
         "color",
         "breadcrumb",
-        "section-styles"
+        "section-styles",
+        "component-fixed-banner",
+        "component-photos-slider",
+        "component-store-features",
+        "component-parallax-background",
+        "component-fixed-products",
+        "mega-menu",
+        "menu-images",
+        "component-products-slider",
+        "component-testimonials",
+        "component-youtube"
     ],
     "compatibility": {
         "platform_min": "1.0.0",
@@ -187,14 +197,78 @@
                     "value": true
                 },
                 {
-                    "id": "topnav_is_dark",
+                    "id": "topbar_enabled",
                     "type": "boolean",
                     "format": "switch",
                     "label": {
-                        "ar": "شريط علوي داكن",
-                        "en": "Dark top bar"
+                        "ar": "إظهار الشريط العلوي (بيانات التواصل واللغة)",
+                        "en": "Show top utility bar (contact & language)"
                     },
-                    "value": false
+                    "value": true
+                },
+                {
+                    "id": "topbar_show_contact",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "إظهار البريد والهاتف في الشريط العلوي",
+                        "en": "Show email & phone in top bar"
+                    },
+                    "description": {
+                        "ar": "يُقرأ تلقائياً من بيانات التواصل في لوحة تحكم المتجر",
+                        "en": "Pulled automatically from your store dashboard contact settings"
+                    },
+                    "value": true
+                },
+                {
+                    "id": "topbar_show_blog",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "إظهار رابط المدونة في الشريط العلوي",
+                        "en": "Show blog link in top bar"
+                    },
+                    "value": true
+                },
+                {
+                    "id": "categories_bar_limit",
+                    "type": "number",
+                    "format": "number",
+                    "label": {
+                        "ar": "الحد الأقصى للأقسام الظاهرة في الشريط",
+                        "en": "Max visible categories in bar"
+                    },
+                    "description": {
+                        "ar": "الأقسام الإضافية تُعرض تلقائياً داخل قائمة «المزيد»",
+                        "en": "Extra categories automatically collapse into a “More” dropdown"
+                    },
+                    "value": 7,
+                    "min": 3,
+                    "max": 12
+                },
+                {
+                    "id": "header_hanging_logo",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "شعار ذهبي متدلي في الصفحة الرئيسية",
+                        "en": "Hanging gold ribbon logo on homepage"
+                    },
+                    "value": true
+                },
+                {
+                    "id": "floating_whatsapp_enabled",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": {
+                        "ar": "إظهار زر واتساب العائم",
+                        "en": "Show floating WhatsApp button"
+                    },
+                    "description": {
+                        "ar": "يستخدم رقم الواتساب من إعدادات المتجر أو حسابات التواصل تلقائياً",
+                        "en": "Automatically uses the WhatsApp number from store settings or social links"
+                    },
+                    "value": true
                 },
                 {
                     "id": "topnav_links",
@@ -934,21 +1008,10 @@
         {
             "id": "default",
             "name": {
-                "ar": "الأساسي",
-                "en": "Default"
+                "ar": "رواعة الأساسي",
+                "en": "Rawaa Default"
             },
             "settings": {}
-        },
-        {
-            "id": "dark",
-            "name": {
-                "ar": "داكن",
-                "en": "Dark"
-            },
-            "settings": {
-                "topnav_is_dark": true,
-                "footer_is_dark": true
-            }
         }
     ]
 }
