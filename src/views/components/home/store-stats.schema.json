@@ -2,8 +2,8 @@
     "key": "falak-store-stats",
     "path": "home.store-stats",
     "title": {
-        "ar": "إحصائيات المتجر (بنر فاخر)",
-        "en": "Store Stats Banner"
+        "ar": "إحصائيات المتجر",
+        "en": "Store Stats"
     },
     "icon": "bar-chart-2-line",
     "preview": "images/sections/store-stats.png",
@@ -12,6 +12,10 @@
     "areas": [
         "home",
         "pages"
+    ],
+    "styleable": [
+        { "id": "value", "label": { "ar": "الرقم", "en": "Value" } },
+        { "id": "label", "label": { "ar": "الوصف", "en": "Label" } }
     ],
     "fields": [
         {

@@ -2,8 +2,8 @@
     "key": "falak-price-catalog",
     "path": "home.price-catalog",
     "title": {
-        "ar": "قائمة المنتجات الفاخرة (مع الأسعار)",
-        "en": "Luxury Price Catalog"
+        "ar": "كتالوج المنتجات",
+        "en": "Products Catalog"
     },
     "icon": "list-unordered",
     "preview": "images/sections/price-catalog.png",
@@ -39,14 +39,55 @@
             "value": { "ar": "نوصل طلبك بأسرع وقت مع تغليف أنيق يحافظ على جودة المنتجات", "en": "Fast delivery with signature luxury packaging that preserves every detail" }
         },
         {
+            "id": "source",
+            "type": "items",
+            "format": "dropdown-list",
+            "label": { "ar": "مصدر المنتجات", "en": "Products source" },
+            "description": {
+                "ar": "يتم جلب المنتجات والأسعار تلقائياً من المتجر، أو اختر يدوي لإدخال قائمة مخصصة",
+                "en": "Automatically pulls live store products and prices, or choose Manual for custom entries"
+            },
+            "value": "latest",
+            "options": [
+                { "label": { "ar": "أحدث المنتجات (تلقائي)", "en": "Latest products (Automatic)" }, "value": "latest" },
+                { "label": { "ar": "المنتجات المميزة (تلقائي)", "en": "Featured products (Automatic)" }, "value": "featured" },
+                { "label": { "ar": "الأكثر مبيعاً (تلقائي)", "en": "Best sellers (Automatic)" }, "value": "bestseller" },
+                { "label": { "ar": "تصنيف محدد (تلقائي)", "en": "Specific category (Automatic)" }, "value": "category" },
+                { "label": { "ar": "قائمة يدوية مخصصة", "en": "Manual custom list" }, "value": "manual" }
+            ]
+        },
+        {
+            "id": "category",
+            "type": "string",
+            "format": "category",
+            "label": { "ar": "التصنيف", "en": "Category" },
+            "required": false,
+            "conditions": [
+                { "id": "source", "value": "category" }
+            ]
+        },
+        {
+            "id": "limit",
+            "type": "number",
+            "format": "integer",
+            "label": { "ar": "عدد المنتجات", "en": "Number of products" },
+            "required": false,
+            "value": 8,
+            "min": 2,
+            "max": 12
+        },
+        {
             "id": "items",
             "type": "collection",
             "format": "collection",
-            "label": { "ar": "عناصر القائمة", "en": "Catalog items" },
+            "label": { "ar": "عناصر القائمة اليدوية", "en": "Manual catalog items" },
             "item_label": { "ar": "عنصر", "en": "Item" },
             "required": false,
             "minLength": 2,
             "maxLength": 12,
+            "conditions": [
+                { "id": "source", "value": "manual" }
+            ],
             "value": [
                 {
                     "items.image": "",

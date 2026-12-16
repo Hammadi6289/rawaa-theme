@@ -34,7 +34,7 @@
             </div>
         {% endif %}
 
-        <div class="rawaa-blog__grid" data-blog-home-feed data-read-more="{{ read_more }}" data-limit="{{ component.limit|default(3) }}">
+        <div class="rawaa-blog__grid" data-blog-home-feed data-read-more="{{ read_more }}" data-limit="{{ component.limit|default(3) }}" data-store-name="{{ store.name }}" data-fallback-img="{{ fallback_imgs[0] }}">
             {% for item in items %}
                 {% set img = item.image|default('')|trim %}
                 {% if not img or (img starts with '/theme-assets/') %}{% set img = fallback_imgs[loop.index0 % 3] %}{% endif %}
@@ -42,8 +42,7 @@
                 {% set author = item.author|default(store.name) %}
 
                 <article class="rawaa-blog-card"
-                         data-reveal="slide-up" style="--reveal-delay: {{ 60 + loop.index0 * 90 }}ms;"
-                         data-falak-field="items" data-falak-label="{{ trans('editor.field.items') }}" data-falak-bind="none">
+                         data-reveal="slide-up" style="--reveal-delay: {{ 60 + loop.index0 * 90 }}ms;">
                     <a class="rawaa-blog-card__media" href="{{ link }}" tabindex="-1">
                         <img src="{{ img }}" alt="{{ item.title|default('') }}" loading="lazy">
                     </a>
@@ -83,6 +82,13 @@
                 </article>
             {% endfor %}
         </div>
+
+        {% if component.show_view_all|default(false) %}
+            {% set view_all_text = component.view_all_text|default(is_ar ? 'عرض جميع المقالات' : 'View All Articles') %}
+            <div class="rawaa-section-foot" style="text-align: center; margin-block-start: 2rem;">
+                <a class="rawaa-btn rawaa-btn--espresso" href="/blogs">{{ view_all_text }}</a>
+            </div>
+        {% endif %}
     </div>
 </section>
 

@@ -245,3 +245,190 @@
         });
     });
 })();
+
+/* 5. Dynamic Homepage Blog Feed (fetches live merchant dashboard blogs like Jalawi) */
+(function () {
+    'use strict';
+    var feeds = document.querySelectorAll('[data-blog-home-feed]');
+    if (!feeds.length) return;
+
+    var isAr = (document.documentElement.lang || '').indexOf('ar') === 0 || document.documentElement.dir === 'rtl';
+
+    function esc(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function resolveImg(article, fallback) {
+        var src = article.featured_image_url || article.featured_image || article.image_url || article.image || article.cover_image || '';
+        if (src && typeof src === 'object') src = src.url || src.path || '';
+        return src || fallback || '';
+    }
+
+    function formatDate(raw) {
+        if (!raw) return '';
+        var d = new Date(raw);
+        if (isNaN(d.getTime())) return String(raw);
+        try {
+            return d.toLocaleDateString(isAr ? 'ar-SA' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        } catch (e) {
+            return String(raw).slice(0, 10);
+        }
+    }
+
+    function pickLocalized(article, key) {
+        if (isAr && article[key + '_ar']) return article[key + '_ar'];
+        if (!isAr && article[key + '_en']) return article[key + '_en'];
+        return article[key] || article[key + '_ar'] || article[key + '_en'] || '';
+    }
+
+    fetch('/api/storefront/blogs?per_page=12', { headers: { 'Accept': 'application/json' } })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (json) {
+            if (!json) return;
+            var list = [];
+            if (json.data) {
+                list = Array.isArray(json.data) ? json.data : (json.data.data || []);
+            } else if (Array.isArray(json)) {
+                list = json;
+            }
+            if (!list.length) return;
+
+            feeds.forEach(function (feed) {
+                var readMore = feed.getAttribute('data-read-more') || (isAr ? 'قراءة المزيد' : 'Read More');
+                var limit = parseInt(feed.getAttribute('data-limit'), 10) || 3;
+                var storeName = feed.getAttribute('data-store-name') || '';
+                var fallbackImg = feed.getAttribute('data-fallback-img') || '';
+                var items = list.slice(0, limit);
+
+                feed.innerHTML = items.map(function (article, index) {
+                    var url = '/blogs/' + encodeURIComponent(article.slug || article.id);
+                    var imgUrl = resolveImg(article, fallbackImg);
+                    var title = esc(pickLocalized(article, 'title'));
+                    var excerpt = esc(pickLocalized(article, 'excerpt') || pickLocalized(article, 'summary') || '');
+                    var dateStr = esc(formatDate(article.published_at || article.created_at));
+                    var author = esc((article.author && (article.author.name || article.author)) || article.author_name || storeName);
+                    var tag = esc((article.category && (isAr ? (article.category.name_ar || article.category.name) : (article.category.name || article.category.name_ar))) || article.tag || '');
+
+                    return '<article class="rawaa-blog-card is-revealed" style="--reveal-delay: ' + (60 + index * 90) + 'ms;">' +
+                        '<a class="rawaa-blog-card__media" href="' + url + '" tabindex="-1">' +
+                            (imgUrl ? '<img src="' + esc(imgUrl) + '" alt="' + title + '" loading="lazy">' : '') +
+                        '</a>' +
+                        '<div class="rawaa-blog-card__body">' +
+                            '<div class="rawaa-blog-card__meta">' +
+                                (dateStr ? '<span>' + dateStr + '</span>' : '') +
+                                (author ? '<span class="rawaa-blog-card__author"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg><span>' + author + '</span></span>' : '') +
+                            '</div>' +
+                            '<h3 class="rawaa-blog-card__title"><a href="' + url + '">' + title + '</a></h3>' +
+                            (excerpt ? '<p class="rawaa-blog-card__excerpt">' + excerpt + '</p>' : '') +
+                            '<a class="rawaa-blog-card__more" href="' + url + '">' + esc(readMore) + '</a>' +
+                            (tag ? '<div class="rawaa-blog-card__tag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/></svg><span>' + tag + '</span></div>' : '') +
+                        '</div>' +
+                    '</article>';
+                }).join('');
+            });
+        })
+        .catch(function (err) {
+            if (window.console && console.warn) console.warn('[Rawaa Blog] Home feed fallback:', err);
+        });
+})();
+
+/* 6. Dynamic Products Catalog (fetches live store products & prices via Falak SDK) */
+(function () {
+    'use strict';
+    var grids = document.querySelectorAll('[data-price-catalog-feed]');
+    if (!grids.length) return;
+
+    var isAr = (document.documentElement.lang || '').indexOf('ar') === 0 || document.documentElement.dir === 'rtl';
+
+    function esc(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function stripHtml(html) {
+        return String(html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function formatPrice(p, fallbackCurrency) {
+        var mapped = p.price_cents === undefined && p.price_amount !== undefined;
+        var base = mapped
+            ? Number(p.compare_at_amount != null ? p.compare_at_amount : (p.price_amount != null ? p.price_amount : 0))
+            : Number(p.price_cents != null ? p.price_cents : (p.price != null ? p.price : 0));
+        var disc = mapped
+            ? (p.compare_at_amount ? Number(p.price_amount != null ? p.price_amount : 0) : 0)
+            : Number(p.discount_price_cents != null ? p.discount_price_cents : 0);
+        var effective = (disc > 0 && disc < base) ? disc : base;
+        if (!isFinite(effective)) return '';
+        if (window.falak && typeof window.falak.money === 'function') {
+            try { return window.falak.money(effective, p.currency || undefined); } catch (e) {}
+        }
+        return effective.toFixed(2) + (fallbackCurrency ? ' ' + fallbackCurrency : '');
+    }
+
+    function hydrateCatalogs() {
+        if (!window.falak || !window.falak.product || typeof window.falak.product.fetch !== 'function') return;
+
+        grids.forEach(function (grid) {
+            var source = grid.getAttribute('data-source') || 'latest';
+            var limit = parseInt(grid.getAttribute('data-limit'), 10) || 8;
+            var catId = grid.getAttribute('data-category') || '';
+            var currency = grid.getAttribute('data-currency') || '';
+            var fallbackImg = grid.getAttribute('data-fallback-img') || '';
+
+            var query = { limit: limit, page: 1 };
+            if (source === 'bestseller') query.sort = 'best_selling';
+            else if (source === 'featured') query.sort = 'top_rated';
+            else if (source === 'category' && catId) query.category = catId;
+
+            window.falak.product.fetch(query)
+                .then(function (result) {
+                    var list = (result && (result.products || result.data)) || (Array.isArray(result) ? result : []);
+                    if (!list.length) return;
+
+                    grid.innerHTML = list.slice(0, limit).map(function (p, i) {
+                        var href = (window.falak.url && typeof window.falak.url.product === 'function')
+                            ? window.falak.url.product(p.id)
+                            : ('/product/' + encodeURIComponent(p.id));
+                        var name = esc((isAr && p.name_ar) ? p.name_ar : (p.name || p.name_ar || ''));
+                        var rawDesc = (isAr && p.short_description_ar) ? p.short_description_ar
+                            : (p.short_description || (isAr && p.description_ar ? p.description_ar : p.description) || '');
+                        var desc = esc(stripHtml(rawDesc).slice(0, 95));
+                        var img = p.image_path || p.image || (p.images && p.images[0] && (p.images[0].url || p.images[0].image_path)) || fallbackImg;
+                        var priceStr = esc(formatPrice(p, currency));
+
+                        return '<a class="rawaa-catalog__row is-revealed" href="' + esc(href) + '" style="--reveal-delay: ' + (40 + (i % 8) * 45) + 'ms;">' +
+                            '<div class="rawaa-catalog__thumb">' +
+                                (img ? '<img src="' + esc(img) + '" alt="' + name + '" loading="lazy">' : '') +
+                            '</div>' +
+                            '<div class="rawaa-catalog__body">' +
+                                '<div class="rawaa-catalog__top">' +
+                                    '<h3 class="rawaa-catalog__name">' + name + '</h3>' +
+                                    '<span class="rawaa-catalog__leader" aria-hidden="true"></span>' +
+                                    (priceStr ? '<span class="rawaa-catalog__price">' + priceStr + '</span>' : '') +
+                                '</div>' +
+                                (desc ? '<p class="rawaa-catalog__desc">' + desc + '</p>' : '') +
+                            '</div>' +
+                        '</a>';
+                    }).join('');
+                })
+                .catch(function (err) {
+                    if (window.console && console.warn) console.warn('[Rawaa Catalog] Live products fallback:', err);
+                });
+        });
+    }
+
+    if (window.falak && typeof window.falak.onReady === 'function') {
+        window.falak.onReady(hydrateCatalogs);
+    } else {
+        window.addEventListener('falak:ready', hydrateCatalogs, { once: true });
+    }
+})();

@@ -515,7 +515,7 @@
         affordance.
     */
     var catBar = document.querySelector('.cat-bar ul');
-    if (catBar) {
+    if (catBar && !catBar.querySelector('[data-cat-more]')) {
         var desktopBar = window.matchMedia('(min-width: 861px)');
 
         var moreLabel = function () {

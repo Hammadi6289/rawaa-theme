@@ -76,7 +76,7 @@
 
             {# Branch Panels (Cream Info Box + Embedded Map) #}
             {% for branch in items %}
-                {% set map_url = branch.map_url|default('')|trim %}
+                {% set map_url = branch.map_embed_url|default(branch.map_url|default(''))|trim %}
                 <div class="rawaa-branches__panel{{ loop.first ? ' is-active' : '' }}"
                      role="tabpanel"
                      data-branch-panel="{{ loop.index0 }}"

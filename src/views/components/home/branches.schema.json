@@ -62,14 +62,14 @@
                     "items.heading": { "ar": "زورونا في", "en": "Visit us at" },
                     "items.address": { "ar": "24 شارع عبدالعزيز، حي البساتين، الرياض", "en": "24 King Abdulaziz St, Al Basateen, Riyadh" },
                     "items.hours": { "ar": "السبت – الخميس: 10:00 ص – 10:00 م", "en": "Sat – Thu: 10:00 AM – 10:00 PM" },
-                    "items.map_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.674!2d46.6753!3d24.7136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f03890d489399%3A0xba974d1c98e79fd5!2sRiyadh!5e0!3m2!1sen!2ssa!4v1700000000000"
+                    "items.map_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.674!2d46.6753!3d24.7136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f03890d489399%3A0xba974d1c98e79fd5!2sRiyadh!5e0!3m2!1sen!2ssa!4v1700000000000"
                 },
                 {
                     "items.name": { "ar": "جدة", "en": "Jeddah" },
                     "items.heading": { "ar": "زورونا في", "en": "Visit us at" },
                     "items.address": { "ar": "طريق الملك عبدالعزيز، حي الشاطئ، جدة", "en": "King Abdulaziz Road, Al Shati, Jeddah" },
                     "items.hours": { "ar": "السبت – الخميس: 10:00 ص – 11:00 م", "en": "Sat – Thu: 10:00 AM – 11:00 PM" },
-                    "items.map_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3710.6!2d39.1925!3d21.4858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c3d01fb1137e59%3A0xe059579737b118db!2sJeddah!5e0!3m2!1sen!2ssa!4v1700000000000"
+                    "items.map_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3710.6!2d39.1925!3d21.4858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c3d01fb1137e59%3A0xe059579737b118db!2sJeddah!5e0!3m2!1sen!2ssa!4v1700000000000"
                 }
             ],
             "fields": [
@@ -78,7 +78,7 @@
                 { "id": "items.address", "type": "string", "format": "textarea", "label": { "ar": "العنوان", "en": "Address" }, "multilanguage": true, "required": false, "maxLength": 200 },
                 { "id": "items.hours", "type": "string", "format": "text", "label": { "ar": "ساعات العمل", "en": "Working hours" }, "multilanguage": true, "required": false, "maxLength": 100 },
                 { "id": "items.phone", "type": "string", "format": "text", "label": { "ar": "رقم الهاتف (اختياري)", "en": "Phone (optional)" }, "required": false, "maxLength": 30 },
-                { "id": "items.map_url", "type": "string", "format": "text", "label": { "ar": "رابط تضمين خرائط جوجل (Embed URL)", "en": "Google Maps Embed URL" }, "required": false, "maxLength": 500 }
+                { "id": "items.map_embed_url", "type": "string", "format": "text", "label": { "ar": "رابط تضمين خرائط جوجل (Embed URL)", "en": "Google Maps Embed URL" }, "required": false, "maxLength": 1000 }
             ]
         }
     ]

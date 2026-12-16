@@ -53,11 +53,14 @@
         {
             "id": "limit",
             "type": "number",
-            "format": "number",
+            "format": "integer",
             "label": { "ar": "عدد التقييمات التلقائية", "en": "Live reviews limit" },
             "value": 8,
             "min": 2,
-            "max": 20
+            "max": 20,
+            "conditions": [
+                { "id": "source", "value": "reviews" }
+            ]
         },
         {
             "id": "show_stars",
@@ -75,6 +78,9 @@
             "required": false,
             "minLength": 1,
             "maxLength": 12,
+            "conditions": [
+                { "id": "source", "value": "manual" }
+            ],
             "value": [
                 {
                     "items.name": { "ar": "نور القحطاني", "en": "Noura Al-Qahtani" },

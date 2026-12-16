@@ -41,6 +41,11 @@
     ] %}
 {% endif %}
 
+{% set source = component.source|default('latest') %}
+{% if source is iterable %}{% set source = source|first %}{% endif %}
+{% set limit = component.limit|default(8) %}
+{% set cat_id = component.category|default('') %}
+
 <section class="block block--price-catalog rawaa-catalog-block" id="price-catalog-{{ position }}" {{ falak_section() }}>
     <div class="container">
         {% if title or subtitle %}
@@ -54,7 +59,8 @@
             </div>
         {% endif %}
 
-        <div class="rawaa-catalog__grid" data-falak-field="items" data-falak-label="{{ trans('editor.field.items') }}" data-falak-bind="none">
+        <div class="rawaa-catalog__grid"
+             {% if source != 'manual' %}data-price-catalog-feed data-source="{{ source }}" data-limit="{{ limit }}"{% if cat_id %} data-category="{{ cat_id }}"{% endif %} data-currency="{{ currency }}" data-fallback-img="{{ fallback_imgs[0] }}"{% endif %}>
             {% for item in items %}
                 {% set pid = item.product|default(attribute(item, 'items.product')|default('')) %}
                 {% set img = item.image|default(attribute(item, 'items.image')|default('')) %}
