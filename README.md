@@ -1,10 +1,6 @@
-# Falak Cart Starter Theme
+# Rawaa (رواعة) — FalakCart Storefront Theme
 
-The starting point for a Falak Cart storefront theme. Bilingual
-(Arabic/English), RTL-first, and complete: every page type, a header and
-footer, and a set of components merchants can place on their pages.
-
-Rename it, restyle it, add or remove components — it is yours.
+Luxury modest-fashion & boutique storefront theme for FalakCart (`rawaa-theme`). Bilingual (Arabic RTL & English LTR), fully responsive, and powered by FalakCart's native SDK components and merchant dashboard data.
 
 ## Getting started
 
