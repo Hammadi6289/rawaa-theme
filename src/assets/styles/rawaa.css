@@ -4117,3 +4117,364 @@ falak-product-card.f-card .f-card__wishlist.is-active {
         grid-column: 1 / -1;
     }
 }
+
+/* ==========================================================================
+   RAWAA BLOG PAGES (Main Blog Index + Single Article + Sticky Related Sidebar)
+   ========================================================================== */
+
+/* 1. Main Blogs Index — Editorial Magazine Layout (Featured Hero + 3-Col Grid) */
+.blog-index {
+    padding-block: 1.75rem 4rem;
+}
+
+.blog-index .page-header,
+.blog-index > .container > h1,
+.blog-index h1.page-title {
+    position: relative;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    margin-block-end: 2.25rem;
+    border-radius: 1.25rem;
+    background: linear-gradient(135deg, #fbf7ee 0%, #f3ead8 100%);
+    border: 1px solid #e6dcc8;
+    color: #2c2218;
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.4rem);
+    font-weight: 800;
+}
+
+.blog-index .page-header::after,
+.blog-index > .container > h1::after,
+.blog-index h1.page-title::after {
+    content: "";
+    display: block;
+    inline-size: 3.5rem;
+    block-size: 3px;
+    border-radius: 999px;
+    background: #ba9f6a;
+    margin: 0.75rem auto 0;
+}
+
+.blog-index .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+}
+
+/* Rawaa Padded Editorial Blog Card */
+.blog-index .blog-card {
+    padding: 0.65rem;
+    border-radius: 1.15rem;
+    border: 1px solid #e2d4ba;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(90, 65, 35, 0.04);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 260ms ease,
+                border-color 220ms ease;
+}
+
+.blog-index .blog-card:hover {
+    transform: translateY(-4px);
+    border-color: #ba9f6a;
+    box-shadow: 0 16px 34px rgba(90, 65, 35, 0.11);
+}
+
+.blog-index .blog-card__media {
+    aspect-ratio: 16 / 10;
+    border-radius: 0.85rem;
+    background: #f5f2eb;
+    overflow: hidden;
+}
+
+.blog-index .blog-card__body {
+    padding: 1.15rem 0.75rem 0.85rem;
+    gap: 0.65rem;
+}
+
+.blog-index .blog-card__meta {
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: #8a7b6a;
+}
+
+.blog-index .blog-card__title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.blog-index .blog-card__title a {
+    color: #2c2218;
+    transition: color 180ms ease;
+}
+
+.blog-index .blog-card__title a:hover {
+    color: #ba9f6a;
+}
+
+.blog-index .blog-card__excerpt {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: #6a5f53;
+}
+
+.blog-index .blog-card__more {
+    margin-block-start: auto;
+    padding: 0.42rem 1rem;
+    border-radius: 999px;
+    background: #fbf7ee;
+    border: 1px solid #e2d4ba;
+    color: #5a4123;
+    font-size: 0.84rem;
+    font-weight: 700;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.blog-index .blog-card__more:hover {
+    background: #5a4123;
+    border-color: #5a4123;
+    color: #ffffff;
+}
+
+/* Signature Editorial Featured First Post (Full-Width Horizontal Split on Desktop) */
+@media (min-width: 960px) {
+    .blog-index .blog-grid > custom-falak-blog-card:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .blog-index .blog-grid > custom-falak-blog-card:first-child .blog-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        align-items: stretch;
+        padding: 0.85rem;
+        gap: 1.5rem;
+        background: linear-gradient(135deg, #ffffff 0%, #fbf8f2 100%);
+    }
+
+    .blog-index .blog-grid > custom-falak-blog-card:first-child .blog-card__media {
+        aspect-ratio: 16 / 10;
+        min-block-size: 320px;
+        border-radius: 0.95rem;
+    }
+
+    .blog-index .blog-grid > custom-falak-blog-card:first-child .blog-card__body {
+        padding: 1.25rem 1rem;
+        justify-content: center;
+        gap: 0.9rem;
+    }
+
+    .blog-index .blog-grid > custom-falak-blog-card:first-child .blog-card__title {
+        font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+        line-height: 1.38;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+
+    .blog-index .blog-grid > custom-falak-blog-card:first-child .blog-card__excerpt {
+        font-size: 0.96rem;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+
+    .blog-index .blog-grid > custom-falak-blog-card:first-child .blog-card__more {
+        margin-block-start: 0.5rem;
+        padding: 0.6rem 1.45rem;
+        background: #5a4123;
+        border-color: #5a4123;
+        color: #ffffff;
+    }
+
+    .blog-index .blog-grid > custom-falak-blog-card:first-child .blog-card__more:hover {
+        background: #ba9f6a;
+        border-color: #ba9f6a;
+    }
+}
+
+@media (max-width: 959px) {
+    .blog-index .blog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .blog-index .blog-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* 2. Single Blog Article Page — Full-Fit Image + Sticky Related Articles Sidebar */
+.blog-post {
+    padding-block: 1.5rem 4rem;
+    overflow: visible;
+}
+
+.blog-post .blog-post__grid {
+    align-items: start;
+    gap: 2.25rem;
+}
+
+@media (min-width: 1024px) {
+    .blog-post .blog-post__grid {
+        grid-template-columns: minmax(0, 1fr) 330px;
+    }
+
+    .blog-post .blog-post__aside {
+        position: sticky;
+        top: 6.25rem;
+        align-self: start;
+    }
+}
+
+.blog-post .blog-post__title {
+    font-size: clamp(1.55rem, 1.25rem + 1vw, 2.2rem);
+    font-weight: 800;
+    color: #2c2218;
+    line-height: 1.38;
+}
+
+.blog-post .blog-post__meta {
+    color: #8a7b6a;
+    padding-block-end: 1.1rem;
+    border-block-end: 1px solid #efe7d8;
+}
+
+.blog-post .blog-post__category {
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    background: #fef7e7;
+    border: 1px solid rgba(186, 159, 106, 0.35);
+    color: #5a4123;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+/* Fit Full Image Cleanly Inside Frame (Zero Cropping on Tall/Square/Wide Images) */
+.blog-post .blog-post__figure {
+    margin: 0 0 2rem;
+    padding: 0.75rem;
+    border-radius: 1.2rem;
+    border: 1px solid #e6dcc8;
+    background: #faf6ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 8px 26px rgba(90, 65, 35, 0.05);
+}
+
+.blog-post .blog-post__figure img {
+    width: 100%;
+    height: auto;
+    max-block-size: 520px;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: 0.85rem;
+    display: block;
+}
+
+/* Article Prose, Blockquotes & Tags */
+.blog-post .blog-post__body {
+    color: #4a4036;
+    font-size: 1.02rem;
+    line-height: 1.95;
+}
+
+.blog-post .blog-post__body h2,
+.blog-post .blog-post__body h3 {
+    color: #2c2218;
+    margin-block-start: 1.75rem;
+}
+
+.blog-post .blog-post__body blockquote {
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    background: #fbf8f1;
+    border-inline-start: 4px solid #ba9f6a;
+    color: #4e3b28;
+}
+
+.blog-post .blog-post__tags {
+    border-block-start-color: #efe7d8;
+}
+
+.blog-post .blog-post__tags a {
+    background: #fbf7ee;
+    border: 1px solid #e2d4ba;
+    color: #5a4123;
+    font-weight: 600;
+}
+
+.blog-post .blog-post__tags a:hover {
+    background: #5a4123;
+    border-color: #5a4123;
+    color: #ffffff;
+}
+
+/* Sticky Related Articles Sidebar Card */
+.blog-post .blog-post__aside {
+    padding: 1.35rem;
+    border-radius: 1.15rem;
+    background: #fbf8f1;
+    border: 1px solid #e6dcc8;
+    gap: 0.9rem;
+}
+
+.blog-post .blog-post__aside-title {
+    margin: 0 0 0.35rem;
+    padding-block-end: 0.75rem;
+    border-block-end: 1px solid #e6dcc8;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #2c2218;
+}
+
+.blog-post .blog-aside-card {
+    padding: 0.65rem;
+    border-radius: 0.9rem;
+    border: 1px solid #e6dcc8;
+    background: #ffffff;
+    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.blog-post .blog-aside-card:hover {
+    transform: translateY(-2px);
+    border-color: #ba9f6a;
+    box-shadow: 0 10px 22px rgba(90, 65, 35, 0.09);
+}
+
+.blog-post .blog-aside-card__media {
+    border-radius: 0.65rem;
+    background: #f5f2eb;
+}
+
+.blog-post .blog-aside-card__date {
+    color: #9a8668;
+}
+
+.blog-post .blog-aside-card__title {
+    color: #2c2218;
+    font-weight: 700;
+}
+
+.blog-post .blog-aside-card:hover .blog-aside-card__title {
+    color: #ba9f6a;
+}
+
+/* Blog Comments Section */
+.blog-post .blog-comments {
+    border-block-start-color: #efe7d8;
+}
+
+.blog-post .blog-comments .btn--primary,
+.blog-post .blog-comments button[type="submit"] {
+    border-radius: 999px;
+    background: #5a4123;
+    border-color: #5a4123;
+    color: #ffffff;
+}
+
+.blog-post .blog-comments .btn--primary:hover,
+.blog-post .blog-comments button[type="submit"]:hover {
+    background: #ba9f6a;
+    border-color: #ba9f6a;
+}
