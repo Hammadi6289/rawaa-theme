@@ -35,6 +35,12 @@
 {# `latest` is the endpoint’s own order, which it gives when no sort is sent —
    so the attribute is omitted rather than set to a value the API does not know. #}
 {% set source = component.source|default('latest') %}
+{% if source is iterable %}{% set source = source|first %}{% endif %}
+{% set valid_sorts = ['best_selling', 'top_rated', 'on_offer'] %}
+{% set columns = component.columns|default('4') %}
+{% if columns is iterable %}{% set columns = columns|first %}{% endif %}
+{% set cat_id = component.category|default('') %}
+{% if cat_id is iterable %}{% set cat_id = cat_id|first %}{% endif %}
 <section class="block block--products" id="products-{{ position }}" {{ falak_section() }}>
     <div class="container">
         {% if component.title %}
@@ -42,14 +48,20 @@
         {% endif %}
 
         <falak-products-list
-            {% if source != 'latest' %}sort="{{ source }}"{% endif %}
+            {% if source in valid_sorts %}sort="{{ source }}"{% endif %}
             limit="{{ component.limit|default(8) }}"
-            columns="{{ component.columns|default(4) }}"
-            {% if component.category %}category="{{ component.category }}"{% endif %}
+            columns="{{ columns }}"
+            {% if cat_id %}category="{{ cat_id }}"{% endif %}
             {% if component.show_count %}show-count{% endif %}
-            {# Each card carries the platform add-to-cart button. #}
             card-button
+            card-wishlist
             empty-message="{{ trans('product.none_added') }}"
             source="home.products"></falak-products-list>
+
+        <div class="products-slider__all" style="margin-block-start: 1.75rem;">
+            <a class="rawaa-btn rawaa-btn--espresso" href="/products{{ cat_id ? ('?category_id[]=' ~ cat_id) : '' }}">
+                {{ trans('common.view_all') }}
+            </a>
+        </div>
     </div>
 </section>

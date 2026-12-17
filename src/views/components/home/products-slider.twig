@@ -35,7 +35,16 @@
    component warns and renders nothing when the value is missing, so a source
    left half-filled falls back to the latest products rather than an empty row. #}
 {% set source = component.source|default('latest') %}
-{% set source = source == 'category' and not component.category ? 'latest' : source %}
+{% if source is iterable %}{% set source = source|first %}{% endif %}
+{% set cat_id = component.category|default('') %}
+{% if cat_id is iterable %}{% set cat_id = cat_id|first %}{% endif %}
+{% set valid_sources = ['latest', 'sales', 'top-rated', 'offers', 'category'] %}
+{% if source not in valid_sources %}{% set source = 'latest' %}{% endif %}
+{% set source = (source == 'category' and not cat_id) ? 'latest' : source %}
+{% set slides = component.slides|default('4') %}
+{% if slides is iterable %}{% set slides = slides|first %}{% endif %}
+{% set auto_speed = component.autoplay_speed|default('5000') %}
+{% if auto_speed is iterable %}{% set auto_speed = auto_speed|first %}{% endif %}
 <section class="block block--products-slider" id="products-slider-{{ position }}" {{ falak_section() }}>
     <div class="container">
         <falak-products-slider
@@ -45,38 +54,21 @@
             data-falak-bind="none"
             block-title="{{ component.title }}"
             source="{{ source }}"
-            {% if source == 'category' %}source-value="{{ component.category }}"{% endif %}
+            {% if source == 'category' and cat_id %}source-value="{{ cat_id }}"{% endif %}
             limit="{{ component.limit|default(10) }}"
-            slides-per-view="{{ component.slides|default(4) }}"
-            {# Autoplay implies loop: without it the carousel advances to the
-               last slide and stalls there for good, which reads as broken.
-               A shopper interacting still stops it permanently, and
-               prefers-reduced-motion disables it entirely. #}
-            {% if component.autoplay %}auto-play loop auto-play-delay="{{ component.autoplay_speed|default('5000') }}"{% endif %}
+            slides-per-view="{{ slides }}"
+            {% if component.autoplay %}auto-play loop auto-play-delay="{{ auto_speed }}"{% endif %}
             show-controls
             controls-outer
             static-when-single
             card-button
+            card-wishlist
             source-label="home.slider"></falak-products-slider>
 
-        {# The view-all sits centred UNDER the carousel. The component's own
-           display-all-url puts it in the head beside the title, a different
-           parent CSS cannot move it out of, so it is rendered here instead.
-           The link is derived, not typed: the listing filtered and ordered to
-           match the source. `show_all` is null on sections saved before the
-           switch existed; those show it.
-
-           It starts hidden: only the slider knows how many products match, so
-           app.js reveals it once `fetched` reports more than data-view-all-min
-           — with eight or fewer there is nothing more behind the link. #}
         {% if component.show_all ?? true %}
-            <div class="products-slider__all" data-view-all-min="8" hidden>
-                <a href="/products{{ {category: '?category_id%5B%5D=' ~ component.category, sales: '?sort=best_selling', 'top-rated': '?sort=top_rated', offers: '?on_offer=1'}[source] ?? '' }}">
+            <div class="products-slider__all">
+                <a class="rawaa-btn rawaa-btn--espresso" href="/products{{ {category: cat_id ? ('?category_id[]=' ~ cat_id) : '', sales: '?sort=best_selling', 'top-rated': '?sort=top_rated', offers: '?on_offer=1'}[source] ?? '' }}">
                     {{ trans('common.view_all') }}
-                    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                         stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M19.5 12h-15m0 0 6.75 6.75M4.5 12l6.75-6.75"></path>
-                    </svg>
                 </a>
             </div>
         {% endif %}
