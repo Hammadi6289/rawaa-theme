@@ -996,7 +996,7 @@ body.theme-rawaa {
     border-radius: 0.5rem;
     overflow: hidden;
     flex-shrink: 0;
-    background: var(--rawaa-ivory);
+    background: transparent;
 }
 
 .rawaa-lookbook__thumb img {
@@ -1318,7 +1318,7 @@ body.theme-rawaa {
     grid-area: media;
     aspect-ratio: auto;
     min-block-size: 205px;
-    background: #f5f3ee;
+    background: transparent;
     border-radius: 0;
 }
 
@@ -2542,6 +2542,25 @@ falak-product-card {
 }
 
 @media (max-width: 640px) {
+    .rawaa-faq-block {
+        padding-block: 2rem;
+        padding-inline: 0;
+        margin-inline: 0;
+    }
+
+    .rawaa-faq-block > .container {
+        padding-inline: 0.75rem;
+    }
+
+    .rawaa-faq__grid {
+        gap: 1.5rem;
+    }
+
+    .rawaa-faq__trigger {
+        padding: 0.8rem 0.85rem;
+        gap: 0.65rem;
+    }
+
     .rawaa-topbar__inner {
         flex-wrap: wrap;
         justify-content: center;
@@ -3073,8 +3092,16 @@ falak-product-card.f-card:not(.f-card--minimal):not(.f-card--full-image) .f-card
 
 falak-product-card.f-card .f-card__media {
     border-radius: 0.85rem;
-    background: #f5f4f2;
+    background: transparent;
     overflow: hidden;
+}
+
+/* Ensure all admin-rendered category & product image surfaces stay transparent/white */
+.block--categories .f-category__media,
+.block--categories .cat-circle__media,
+.block--categories .cat-card__media,
+.rawaa-catalog__thumb {
+    background: transparent;
 }
 
 falak-product-card.f-card .f-card__media img {
@@ -3386,7 +3413,7 @@ falak-product-card.f-card .f-card__wishlist.is-active {
     block-size: 15.5rem;
     border-radius: 1.1rem;
     border: 1px solid #efe7d8;
-    background: #f5f3ee;
+    background: transparent;
     object-fit: cover;
     box-shadow: 0 8px 22px rgba(44, 34, 24, 0.08);
 }
@@ -3591,8 +3618,71 @@ falak-product-card.f-card .f-card__wishlist.is-active {
 }
 
 .product-single falak-breadcrumb {
-    margin-block-end: 1.5rem;
     display: block;
+    padding: 0.9rem 1.35rem;
+    margin-block-end: 1.75rem;
+    border-radius: 0.85rem;
+    background: rgba(186, 159, 106, 0.12);
+    border: 1px solid rgba(186, 159, 106, 0.22);
+}
+
+/* Title Row + Floating Shadowed Circular Heart & Share Buttons (matches reference!) */
+.product-single .product-single__title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.product-single .product-single__title-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+    margin-block-start: 0.2rem;
+}
+
+.product-single .product-single__action-circle {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #f0e8da;
+    background: #ffffff;
+    color: #4e3b28;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(44, 34, 24, 0.11), 0 2px 6px rgba(44, 34, 24, 0.05);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.product-single .product-single__action-circle:hover {
+    transform: translateY(-2px);
+    border-color: #ba9f6a;
+    color: #ba9f6a;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(90, 65, 35, 0.16);
+}
+
+.product-single .product-single__action-circle.is-active {
+    background: #fff1f2;
+    border-color: #fecdd3;
+    color: #e11d48;
+}
+
+/* Price + Inline % OFF Row under Title */
+.product-single .product-single__price-bar {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.product-single .product-single__discount-inline {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #991b1b;
 }
 
 .product-single .product-single__layout {
@@ -3614,7 +3704,7 @@ falak-product-card.f-card .f-card__wishlist.is-active {
     position: relative;
     border-radius: 1.15rem;
     border: 1px solid #ece4d5;
-    background: #f7f5f0;
+    background: #ffffff;
     overflow: hidden;
     box-shadow: 0 8px 28px rgba(44, 34, 24, 0.05);
 }
@@ -3737,7 +3827,7 @@ falak-product-card.f-card .f-card__wishlist.is-active {
     block-size: 4.5rem;
     border-radius: 0.75rem;
     border: 1.5px solid #e8dfd0;
-    background: #f7f5f0;
+    background: #ffffff;
     overflow: hidden;
     padding: 0;
     transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
@@ -3883,47 +3973,112 @@ falak-product-card.f-card .f-card__wishlist.is-active {
     font-weight: 700;
 }
 
-/* Buy Box — Reference 2-Row Layout: Stepper + Heart on top, 50/50 Gold Add-to-Cart & Outlined Buy-Now below */
+/* Buy Box — Reference 3-Row Layout: Price Row, Quantity Row, 50/50 Gold Add-to-Cart & Outlined Buy-Now */
 .product-single .buy-box {
-    margin-block-start: 0.65rem;
+    margin-block-start: 0.75rem;
     padding-block-start: 1.25rem;
     border-block-start: 1px solid #efe7d8;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.05rem;
+}
+
+.product-single .buy-box__summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.product-single .buy-box__row-label {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #2c2218;
+}
+
+.product-single .buy-box__price-values {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.product-single .buy-box__price-now {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #2c2218;
+}
+
+.product-single .buy-box__price-was {
+    font-size: 0.92rem;
+    color: #991b1b;
+    opacity: 0.85;
+}
+
+.product-single .buy-box__discount-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.65rem;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+/* Crisp Bordered Quantity Stepper with Vertical Dividers (matches reference!) */
+.product-single .buy-box .f-qty {
+    border-radius: 0.55rem;
+    border: 1px solid #e2d4ba;
+    background: #ffffff;
+    min-block-size: 2.65rem;
+    overflow: hidden;
+}
+
+.product-single .buy-box .f-qty__step {
+    inline-size: 2.5rem;
+    color: #4e3b28;
+    font-weight: 600;
+}
+
+.product-single .buy-box .f-qty__input {
+    inline-size: 2.8rem;
+    border-inline: 1px solid #efe7d8;
+    color: #2c2218;
+    font-weight: 700;
+}
+
+/* Row 3 — Equal 50/50 Gold Add-to-Cart + Outlined Buy-Now Buttons */
+.product-single .buy-box__cta-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
     gap: 0.85rem;
+    margin-block-start: 0.25rem;
 }
 
-.product-single .buy-box falak-quantity-input {
-    grid-column: 1 / 2;
-    justify-self: start;
-}
-
-.product-single .buy-box .product-personalization {
-    grid-column: 1 / -1;
-}
-
-.product-single .buy-box falak-wishlist-button {
-    grid-column: 2 / 3;
-    grid-row: 1;
-    justify-self: end;
-}
-
-.product-single .buy-box .buy-box__design {
+.product-single .buy-box__cta-row .buy-box__design {
     grid-column: 1 / -1;
     inline-size: 100%;
 }
 
-.product-single .buy-box falak-add-product-button,
-.product-single .buy-box falak-quick-buy {
+.product-single .buy-box__cta-row falak-add-product-button,
+.product-single .buy-box__cta-row falak-quick-buy {
     display: block;
     inline-size: 100%;
 }
 
-.product-single .buy-box falak-add-product-button .btn,
-.product-single .buy-box falak-quick-buy .btn {
+.product-single .buy-box__cta-row falak-add-product-button .btn,
+.product-single .buy-box__cta-row falak-quick-buy .btn {
     inline-size: 100%;
     justify-content: center;
+}
+
+@media (max-width: 560px) {
+    .product-single .buy-box__cta-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .product-single .buy-box .f-qty {
@@ -4477,4 +4632,545 @@ falak-product-card.f-card .f-card__wishlist.is-active {
 .blog-post .blog-comments button[type="submit"]:hover {
     background: #ba9f6a;
     border-color: #ba9f6a;
+}
+
+/* ==========================================================================
+   RAWAA CART PAGE (pages/cart.twig)
+   Preserves 100% of falak-theme-raed structure & SDK logic (coupons, offers,
+   variants, printing previews, quantity mutations, order limits).
+   ========================================================================== */
+
+.cart-page {
+    padding-block: 1.5rem 4rem;
+}
+
+.cart-page .page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1.35rem 1.75rem;
+    margin-block-end: 2rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #f8f2e7 0%, #f1e7d5 100%);
+    border: 1px solid #e6dcc8;
+}
+
+.cart-page .page-head h1 {
+    margin: 0;
+    font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.95rem);
+    font-weight: 800;
+    color: #2c2218;
+}
+
+.cart-page .page-head__meta {
+    margin: 0;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e2d4ba;
+    color: #796042;
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.cart-page .cart-layout {
+    grid-template-columns: minmax(0, 1fr) 23rem;
+    gap: 2rem;
+    align-items: start;
+}
+
+.cart-page .cart-items {
+    gap: 1rem;
+}
+
+/* Luxury Bordered Cart Item Card (matches reference cart card) */
+.cart-page .cart-item {
+    position: relative;
+    padding: 1.25rem 1.35rem;
+    gap: 1.15rem;
+    border: 1px solid #e2d4ba;
+    border-radius: 0.95rem;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(90, 65, 35, 0.04);
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.cart-page .cart-item:hover {
+    border-color: #ba9f6a;
+    box-shadow: 0 10px 26px rgba(90, 65, 35, 0.08);
+}
+
+.cart-page .cart-item__media img,
+.cart-page .cart-item__clip {
+    inline-size: 86px;
+    block-size: 96px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    border: 1px solid #ece4d5;
+    background: transparent;
+}
+
+.cart-page .cart-item__name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #2c2218;
+    line-height: 1.45;
+    margin-block-end: 0.35rem;
+}
+
+.cart-page .cart-item__name:hover {
+    color: #ba9f6a;
+}
+
+.cart-page .cart-item__option {
+    background: #fbf8f1;
+    border-color: #e6dcc8;
+    color: #4e3b28;
+    border-radius: 999px;
+}
+
+.cart-page .cart-item__unit {
+    color: #796042;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.cart-page .cart-item__unit del {
+    color: #9a8f82;
+    font-weight: 400;
+}
+
+/* Quantity Stepper */
+.cart-page .cart-item__qty {
+    border: 1px solid #e2d4ba;
+    border-radius: 0.6rem;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.cart-page .cart-item__step {
+    color: #4e3b28;
+    font-weight: 700;
+    transition: background-color 160ms ease;
+}
+
+.cart-page .cart-item__step:hover:not(:disabled) {
+    background: #fbf7ee;
+}
+
+.cart-page .cart-item__qty-value {
+    color: #2c2218;
+    font-weight: 700;
+}
+
+/* Line Total in Signature Gold-Bronze */
+.cart-page .cart-item__line-total {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #9c824e;
+}
+
+/* Soft Coral-Rose Circular Remove Button (matching reference cart remove icon) */
+.cart-page .cart-item__remove {
+    inline-size: 2.2rem;
+    block-size: 2.2rem;
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid #fecdd3;
+    background: #fff1f2;
+    color: #ef4444;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.cart-page .cart-item__remove:hover {
+    background: #ef4444;
+    border-color: #ef4444;
+    color: #ffffff;
+    transform: scale(1.06);
+}
+
+/* Sticky Elevated Order Summary Card (matching reference summary box) */
+.cart-page .cart-summary {
+    border: 1px solid #ece4d5;
+    border-radius: 1.1rem;
+    background: #ffffff;
+    padding: 1.6rem;
+    box-shadow: 0 10px 32px rgba(90, 65, 35, 0.07);
+    position: sticky;
+    top: 6.25rem;
+}
+
+.cart-page .cart-summary h2 {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: #2c2218;
+    padding-block-end: 0.85rem;
+    margin-block-end: 1rem;
+    border-block-end: 1px solid #efe7d8;
+}
+
+/* Coupon Input & Apply Button (prevents placeholder truncation) */
+.cart-page .cart-coupon .f-coupon__form {
+    gap: 0.5rem;
+}
+
+.cart-page .cart-coupon input,
+.cart-page .cart-coupon .f-coupon__input {
+    min-inline-size: 0;
+    flex: 1 1 auto;
+    border: 1px solid #e2d4ba;
+    border-radius: 0.65rem;
+    background: #ffffff;
+    color: #2c2218;
+    font-size: 0.86rem;
+    padding-inline: 0.75rem;
+}
+
+.cart-page .cart-coupon input:focus,
+.cart-page .cart-coupon .f-coupon__input:focus {
+    border-color: #ba9f6a;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(186, 159, 106, 0.16);
+}
+
+.cart-page .cart-coupon button[type="submit"],
+.cart-page .cart-coupon .f-coupon__apply {
+    border-radius: 0.65rem;
+    background: #ba9f6a;
+    border: 1px solid #ba9f6a;
+    color: #ffffff;
+    font-weight: 700;
+    padding-inline: 1rem;
+    white-space: nowrap;
+}
+
+.cart-page .cart-coupon button[type="submit"]:hover,
+.cart-page .cart-coupon .f-coupon__apply:hover {
+    background: #9c824e;
+    border-color: #9c824e;
+}
+
+.cart-page .cart-summary__row {
+    font-size: 0.94rem;
+    color: #6a5f53;
+    margin-block-end: 0.7rem;
+}
+
+.cart-page .cart-summary__row--discount {
+    color: #9c824e;
+    font-weight: 600;
+}
+
+.cart-page .cart-summary__note {
+    padding: 0.45rem 0.85rem;
+    border-radius: 0.6rem;
+    background: #fef7e7;
+    border: 1px solid rgba(186, 159, 106, 0.35);
+    color: #5a4123;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.cart-page .cart-summary__row--total {
+    color: #2c2218;
+    font-size: 1.18rem;
+    font-weight: 800;
+    border-block-start: 1px solid #efe7d8;
+    padding-block-start: 0.9rem;
+    margin-block-start: 0.9rem;
+}
+
+.cart-page .cart-summary .btn--primary {
+    border-radius: 0.75rem;
+    min-block-size: 3.05rem;
+    background: #ba9f6a;
+    border: 1.5px solid #ba9f6a;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.98rem;
+    box-shadow: 0 6px 18px rgba(186, 159, 106, 0.28);
+    transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+
+.cart-page .cart-summary .btn--primary:hover {
+    background: #9c824e;
+    border-color: #9c824e;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(156, 130, 78, 0.34);
+}
+
+.cart-page .cart-summary__continue {
+    display: block;
+    text-align: center;
+    margin-block-start: 0.95rem;
+    color: #796042;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.cart-page .cart-summary__continue:hover {
+    color: #2c2218;
+}
+
+@media (max-width: 960px) {
+    .cart-page .cart-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .cart-page .cart-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .cart-page {
+        padding-block: 1rem 2.75rem;
+    }
+
+    .cart-page .page-head {
+        padding: 1rem 1.15rem;
+        margin-block-end: 1.25rem;
+    }
+
+    .cart-page .cart-item {
+        flex-wrap: wrap;
+        padding: 1rem;
+        gap: 0.85rem;
+    }
+
+    .cart-page .cart-item__media img,
+    .cart-page .cart-item__clip {
+        inline-size: 72px;
+        block-size: 80px;
+    }
+
+    .cart-page .cart-item__info {
+        flex: 1 1 calc(100% - 92px);
+    }
+
+    .cart-page .cart-item__line-total {
+        margin-inline-start: auto;
+    }
+}
+
+/* ==========================================================================
+   RAWAA CATEGORIES / PRODUCTS LISTING PAGE (pages/product/index.twig)
+   Aligned breadcrumbs + clean boutique filter sidebar (distinct from Jalawi)
+   ========================================================================== */
+
+.product-listing {
+    padding-block: 1.5rem 4rem;
+}
+
+/* Breadcrumb band — exact match with Product Details page */
+.product-listing falak-breadcrumb {
+    display: block;
+    padding: 0.9rem 1.35rem;
+    margin-block-end: 1.5rem;
+    border-radius: 0.85rem;
+    background: rgba(186, 159, 106, 0.12);
+    border: 1px solid rgba(186, 159, 106, 0.22);
+}
+
+.product-listing .page-head {
+    margin-block-end: 1.5rem;
+}
+
+.product-listing .page-head h1 {
+    margin: 0;
+    font-size: clamp(1.55rem, 1.3rem + 1vw, 2.15rem);
+    font-weight: 800;
+    color: #2c2218;
+}
+
+/* Filter Sidebar — Clean Boutique White & Sand-Gold Card */
+.product-listing .product-listing__sidebar {
+    position: sticky;
+    top: 6rem;
+    padding: 1.35rem 1.4rem;
+    border: 1px solid #e2d4ba;
+    border-radius: 1.1rem;
+    background: #ffffff;
+    box-shadow: 0 6px 24px rgba(90, 65, 35, 0.05);
+}
+
+.product-listing .product-listing__sidebar-head {
+    padding-block-end: 0.85rem;
+    margin-block-end: 0.85rem;
+    border-block-end: 1px solid #efe7d8;
+}
+
+.product-listing .product-listing__sidebar-head h2 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #2c2218;
+}
+
+/* Filter Widgets */
+.product-listing .f-filters__widget {
+    border-block-end-color: #efe7d8;
+    padding-block: 0.35rem 1rem;
+    margin-block-end: 0.65rem;
+}
+
+.product-listing .f-filters__title,
+.product-listing .f-filters__toggle {
+    color: #2c2218;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.product-listing .f-filters__plusminus::before,
+.product-listing .f-filters__plusminus::after {
+    background: #ba9f6a;
+}
+
+/* Selected Filter Chips — Warm Cream & Gold Pills (replaces Raed mint green) */
+.product-listing .f-filters__chips {
+    gap: 0.45rem;
+    margin-block-end: 0.9rem;
+}
+
+.product-listing .f-filters__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    background: #fef7e7;
+    border: 1px solid #dcc8a2;
+    color: #5a4123;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.product-listing .f-filters__chip-remove {
+    color: #796042;
+    border-radius: 50%;
+}
+
+.product-listing .f-filters__chip-remove:hover {
+    background: #5a4123;
+    color: #ffffff;
+}
+
+/* Reset Filters Button */
+.product-listing .f-filters__reset {
+    border-radius: 999px;
+    border: 1px solid #e2d4ba;
+    background: #fbf8f1;
+    color: #5a4123;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 0.48rem 1rem;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.product-listing .f-filters__reset:hover {
+    background: #5a4123;
+    border-color: #5a4123;
+    color: #ffffff;
+}
+
+/* Search & Price Inputs inside Filters */
+.product-listing .f-filters__search,
+.product-listing .f-filters input[type="text"],
+.product-listing .f-filters input[type="search"],
+.product-listing .f-filters input[type="number"] {
+    border: 1px solid #e2d4ba;
+    border-radius: 0.65rem;
+    background: #fbf9f4;
+    color: #2c2218;
+    font-size: 0.86rem;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.product-listing .f-filters__search:focus,
+.product-listing .f-filters input[type="text"]:focus,
+.product-listing .f-filters input[type="search"]:focus,
+.product-listing .f-filters input[type="number"]:focus {
+    background: #ffffff;
+    border-color: #ba9f6a;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(186, 159, 106, 0.16);
+}
+
+/* Category & Option Checkboxes */
+.product-listing .f-filters__values {
+    gap: 0.35rem;
+}
+
+.product-listing .f-filters__option {
+    padding: 0.32rem 0.45rem;
+    border-radius: 0.5rem;
+    color: #4a4036;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.product-listing .f-filters__option:hover {
+    background: #fbf7ee;
+    color: #2c2218;
+}
+
+.product-listing .f-filters__option.is-selected {
+    color: #4e3b28;
+    font-weight: 700;
+}
+
+.product-listing .f-filters__checkbox,
+.product-listing .f-filters__radio {
+    accent-color: #ba9f6a;
+}
+
+.product-listing .f-filters__count {
+    color: #9a8b79;
+    font-size: 0.78rem;
+}
+
+/* Toolbar, Sort Dropdown & Pagination */
+.product-listing .product-listing__toolbar {
+    padding: 0.75rem 1.1rem;
+    margin-block-end: 1.5rem;
+    border-radius: 0.85rem;
+    background: #fbf8f1;
+    border: 1px solid #ebe2d2;
+}
+
+.product-listing .product-listing__sort select {
+    border: 1px solid #e2d4ba;
+    border-radius: 0.6rem;
+    background: #ffffff;
+    color: #2c2218;
+    font-weight: 600;
+}
+
+.product-listing .product-listing__filters-trigger {
+    border-radius: 999px;
+    border: 1px solid #ba9f6a;
+    background: #ffffff;
+    color: #5a4123;
+    font-weight: 700;
+}
+
+.product-listing .pager a,
+.product-listing .pager .pager__step {
+    border-radius: 0.6rem;
+    border-color: #e2d4ba;
+    color: #4e3b28;
+}
+
+.product-listing .pager .is-active,
+.product-listing .pager [aria-current="page"] {
+    background: #5a4123;
+    border-color: #5a4123;
+    color: #ffffff;
 }

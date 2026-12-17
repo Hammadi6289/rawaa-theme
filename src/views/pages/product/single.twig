@@ -106,31 +106,41 @@
                         {% for cat in cats %}<a href="{{ cat.url }}">{{ cat.name }}</a>{% endfor %}
                     </nav>
                 {% endif %}
-                <h1>{{ product.name }}</h1>
+
+                {% set p_now = product.price_amount|default(0) %}
+                {% set p_was = product.compare_at_amount|default(0) %}
+                {% set discount_pct = (p_was > 0 and p_was > p_now) ? (((p_was - p_now) / p_was) * 100)|number_format(0) : 0 %}
+
+                <div class="product-single__title-row">
+                    <h1>{{ product.name }}</h1>
+                    <div class="product-single__title-actions">
+                        <falak-wishlist-button product-id="{{ product.id }}" button-class="btn btn--outline btn--wishlist product-single__action-circle"></falak-wishlist-button>
+                        <button type="button" class="product-single__copy-link product-single__action-circle" data-copy-link
+                                data-copied-text="{{ trans('product.link_copied') }}" data-failed-text="{{ trans('product.link_copy_failed') }}"
+                                aria-label="{{ trans('product.copy_link') }}" title="{{ trans('product.copy_link') }}">
+                            <svg class="product-single__copy-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            <svg class="product-single__copied-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                        </button>
+                    </div>
+                </div>
 
                 {% if product.sku %}
                     <p class="product-single__sku">{{ trans('product.sku') }}: <span dir="ltr">{{ product.sku }}</span></p>
                 {% endif %}
 
-                {#
-                    Platform component. `fetch` is opt-in per element — here it
-                    is on because the product page is one product and one extra
-                    request; the listing grid below leaves it off.
-
-                    Only rendered once the product HAS a review: empty stars and
-                    a "0" under the name read as a bad score rather than as no
-                    score yet, and the guard also saves the fetch on a product
-                    nobody has reviewed. The reviews section further down still
-                    shows, so a shopper can be the first to write one.
-                #}
                 {% if product.reviews_count > 0 %}
                     <falak-rating-stars product-id="{{ product.id }}" fetch show-value></falak-rating-stars>
                 {% endif %}
 
                 {# data-product-price: app.js rewrites it when a variant is chosen. #}
-                <p class="product-single__price" data-product-price>
-                    {{ product.price }}{% if product.compare_at %} <del>{{ product.compare_at }}</del>{% endif %}
-                </p>
+                <div class="product-single__price-bar">
+                    <p class="product-single__price" data-product-price>
+                        {{ product.price }}{% if product.compare_at %} <del>{{ product.compare_at }}</del>{% endif %}
+                    </p>
+                    {% if discount_pct > 0 %}
+                        <span class="product-single__discount-inline">{{ discount_pct }}%</span>
+                    {% endif %}
+                </div>
 
                 {% if product.description %}
                     {# Clamped preview + "see more". app.css owns the line count
@@ -190,22 +200,28 @@
                 {% endif %}
 
                 <div class="buy-box">
-                    {#
-                        Replaces the hand-rolled stepper. It renders a hidden
-                        input named `quantity` so a plain form post still works,
-                        and exposes .value plus a `change` event for app.js.
-                    #}
-                    <falak-quantity-input
-                        name="quantity"
-                        product-id="{{ product.id }}"
-                        value="1"
-                        min="1"{% if product.available is defined and product.available is not null %} max="{{ product.available }}"{% endif %}></falak-quantity-input>
+                    <div class="buy-box__summary-row buy-box__price-row">
+                        <span class="buy-box__row-label">{{ trans('product.price') }}</span>
+                        <div class="buy-box__price-values">
+                            <strong class="buy-box__price-now">{{ product.price }}</strong>
+                            {% if product.compare_at %}
+                                <del class="buy-box__price-was">{{ product.compare_at }}</del>
+                            {% endif %}
+                            {% if discount_pct > 0 %}
+                                <span class="buy-box__discount-pill">{{ discount_pct }}%</span>
+                            {% endif %}
+                        </div>
+                    </div>
 
-                    {#
-                        "Add a name to this product" — a paid add-on the merchant
-                        switches on per product. The add / buy-now buttons pick the
-                        name up from this element; the server prices it.
-                    #}
+                    <div class="buy-box__summary-row buy-box__qty-row">
+                        <span class="buy-box__row-label">{{ trans('product.quantity') }}</span>
+                        <falak-quantity-input
+                            name="quantity"
+                            product-id="{{ product.id }}"
+                            value="1"
+                            min="1"{% if product.available is defined and product.available is not null %} max="{{ product.available }}"{% endif %}></falak-quantity-input>
+                    </div>
+
                     {% if product.personalization %}
                     <falak-product-personalization class="product-personalization"
                         product-id="{{ product.id }}"
@@ -213,45 +229,33 @@
                         max-length="{{ product.personalization.max_length }}"></falak-product-personalization>
                     {% endif %}
 
-                    {% if is_designable %}
-                    {# One button: it opens the designer dialog at the foot
-                       of this template, which holds the real add / buy-now
-                       pair — so a design can never be skipped. #}
-                    <button type="button" class="btn btn--primary buy-box__design" data-designer-open>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
-                        </svg>
-                        <span>{{ trans('product.design_now') }}</span>
-                    </button>
-                    {% else %}
-                    {# SDK add button: reads the stepper above via
-                       quantity-selector, adds for guest or customer, and
-                       reports back itself. Sold out disables it. #}
-                    <falak-add-product-button product-id="{{ product.id }}"
-                                              product-status="{{ (product.in_stock is defined and not product.in_stock) ? 'out' : 'sale' }}"
-                                              quantity-selector="falak-quantity-input"
-                                              button-class="btn btn--primary"
-                                              source="product"></falak-add-product-button>
+                    <div class="buy-box__cta-row">
+                        {% if is_designable %}
+                        <button type="button" class="btn btn--primary buy-box__design" data-designer-open>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                            </svg>
+                            <span>{{ trans('product.design_now') }}</span>
+                        </button>
+                        {% else %}
+                        <falak-add-product-button product-id="{{ product.id }}"
+                                                  product-status="{{ (product.in_stock is defined and not product.in_stock) ? 'out' : 'sale' }}"
+                                                  quantity-selector="falak-quantity-input"
+                                                  button-class="btn btn--primary"
+                                                  source="product"></falak-add-product-button>
 
-                    {# Buy now — a single-item checkout that skips the cart
-                       entirely, in its own modal (mini-checkout). Shares
-                       add-to-cart's option/quantity/stock handling — it
-                       extends the same component — but never calls the cart
-                       API at all. #}
-                    <falak-quick-buy product-id="{{ product.id }}"
-                                     product-status="{{ (product.in_stock is defined and not product.in_stock) ? 'out' : 'sale' }}"
-                                     quantity-selector="falak-quantity-input"
-                                     button-class="btn btn--outline"
-                                     product-name="{{ product.name }}"
-                                     product-image="{{ product.image }}"
-                                     product-price="{{ product.price }}"
-                                     mini-checkout
-                                     source="product"></falak-quick-buy>
-                    {% endif %}
-
-                    {# Save for later — the platform heart, works signed out too. #}
-                    <falak-wishlist-button product-id="{{ product.id }}" button-class="btn btn--outline btn--wishlist f-card__wishlist"></falak-wishlist-button>
+                        <falak-quick-buy product-id="{{ product.id }}"
+                                         product-status="{{ (product.in_stock is defined and not product.in_stock) ? 'out' : 'sale' }}"
+                                         quantity-selector="falak-quantity-input"
+                                         button-class="btn btn--outline"
+                                         product-name="{{ product.name }}"
+                                         product-image="{{ product.image }}"
+                                         product-price="{{ product.price }}"
+                                         mini-checkout
+                                         source="product"></falak-quick-buy>
+                        {% endif %}
+                    </div>
                 </div>
 
                 {# Sold out (product or chosen variant): "notify me when it's back". #}

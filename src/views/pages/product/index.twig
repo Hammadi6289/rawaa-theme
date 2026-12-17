@@ -28,7 +28,9 @@
         {# Seeds the session trail with the category name, so a product
            reached from here shows Home / Category / Product instead of just
            Home / Product — see <falak-breadcrumb>'s own doc comment. #}
-        <falak-breadcrumb></falak-breadcrumb>
+        {% if theme.settings.get('product_show_breadcrumbs', true) %}
+            <falak-breadcrumb></falak-breadcrumb>
+        {% endif %}
 
         <header class="page-head">
             <h1>{{ category ? category.name : trans('common.products') }}</h1>

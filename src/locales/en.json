@@ -47,6 +47,7 @@
     "product.link_copied": "Link copied",
     "product.link_copy_failed": "Could not copy the link",
     "product.added_to_cart": "Added ✓",
+    "product.price": "Price",
     "product.quantity": "Quantity",
     "product.increase_qty": "Increase quantity",
     "product.decrease_qty": "Decrease quantity",

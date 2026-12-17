@@ -47,6 +47,7 @@
     "product.link_copied": "تم نسخ الرابط",
     "product.link_copy_failed": "تعذّر نسخ الرابط",
     "product.added_to_cart": "تمت الإضافة ✓",
+    "product.price": "السعر",
     "product.quantity": "الكمية",
     "product.increase_qty": "زيادة الكمية",
     "product.decrease_qty": "تقليل الكمية",
