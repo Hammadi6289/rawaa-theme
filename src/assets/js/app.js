@@ -4288,4 +4288,74 @@
         var obs = new MutationObserver(function () { applyCartIcon(); });
         obs.observe(cartHost, { childList: true, subtree: true });
     }
+
+    /* 3. Product Single Gallery — Reference Magnifying Glass Lens + Click-to-Lightbox */
+    var galleryMain = document.querySelector('.product-single .gallery__main');
+    var galleryImg = galleryMain && galleryMain.querySelector('[data-gallery-main]');
+    if (galleryMain && galleryImg) {
+        var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (canHover) {
+            galleryMain.classList.add('is-zoomable');
+            var lens = document.createElement('div');
+            lens.className = 'rawaa-magnify-lens';
+            lens.setAttribute('aria-hidden', 'true');
+            galleryMain.appendChild(lens);
+
+            var ZOOM = 2.1;
+
+            galleryMain.addEventListener('pointermove', function (e) {
+                if (e.target.closest('.gallery__arrow, .gallery__custom')) {
+                    lens.classList.remove('is-active');
+                    return;
+                }
+                var rect = galleryMain.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                var x = e.clientX - rect.left;
+                var y = e.clientY - rect.top;
+                var imgSrc = galleryImg.currentSrc || galleryImg.src;
+                if (!imgSrc) return;
+
+                lens.style.left = x + 'px';
+                lens.style.top = y + 'px';
+                lens.style.backgroundImage = 'url("' + imgSrc + '")';
+                lens.style.backgroundSize = (rect.width * ZOOM) + 'px ' + (rect.height * ZOOM) + 'px';
+                lens.style.backgroundPosition = (-(x * ZOOM - lens.offsetWidth / 2)) + 'px ' + (-(y * ZOOM - lens.offsetHeight / 2)) + 'px';
+                lens.classList.add('is-active');
+            });
+
+            galleryMain.addEventListener('pointerleave', function () {
+                lens.classList.remove('is-active');
+            });
+        }
+
+        /* Click main image to open fullscreen Lightbox (matching reference fslightbox) */
+        var lb = null;
+        var lbImg = null;
+        function openLightbox(src, alt) {
+            if (!lb) {
+                lb = document.createElement('div');
+                lb.className = 'rawaa-lightbox';
+                lb.setAttribute('role', 'dialog');
+                lb.setAttribute('aria-modal', 'true');
+                lb.innerHTML = '<button type="button" class="rawaa-lightbox__close" aria-label="Close">&times;</button><img class="rawaa-lightbox__img" alt="">';
+                document.body.appendChild(lb);
+                lbImg = lb.querySelector('.rawaa-lightbox__img');
+                lb.querySelector('.rawaa-lightbox__close').addEventListener('click', closeLightbox);
+                lb.addEventListener('click', function (ev) { if (ev.target === lb) closeLightbox(); });
+                document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && lb.classList.contains('is-open')) closeLightbox(); });
+            }
+            lbImg.src = src;
+            lbImg.alt = alt || '';
+            lb.classList.add('is-open');
+        }
+        function closeLightbox() {
+            if (lb) lb.classList.remove('is-open');
+        }
+
+        galleryMain.addEventListener('click', function (e) {
+            if (e.target.closest('.gallery__arrow, .gallery__custom')) return;
+            var src = galleryImg.currentSrc || galleryImg.src;
+            if (src) openLightbox(src, galleryImg.alt);
+        });
+    }
 })();

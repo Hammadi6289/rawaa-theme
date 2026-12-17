@@ -3048,15 +3048,17 @@ falak-product-card {
 }
 
 /* ==========================================================================
-   RAWAA PRODUCT CARDS (Global Skin — Vertical Grids, Sliders & Listings)
-   Preserves 100% of SDK <falak-product-card> structure & commerce logic.
+   RAWAA PRODUCT CARDS (Matches Reference Theme Cards 1:1)
+   Preserves 100% of SDK <falak-product-card> structure, badges & logic.
    ========================================================================== */
 
 falak-product-card.f-card .f-card__inner {
+    position: relative;
+    padding: 0.65rem;
     border-radius: 1.15rem;
-    border: 1px solid #e6dcc8;
+    border: 1px solid #e2d4ba;
     background: #ffffff;
-    box-shadow: 0 4px 16px rgba(44, 34, 24, 0.04);
+    box-shadow: 0 3px 14px rgba(90, 65, 35, 0.04);
     overflow: hidden;
     transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 260ms ease,
@@ -3065,97 +3067,108 @@ falak-product-card.f-card .f-card__inner {
 
 falak-product-card.f-card:not(.f-card--minimal):not(.f-card--full-image) .f-card__inner:hover {
     transform: translateY(-4px);
-    border-color: var(--rawaa-gold);
-    box-shadow: 0 16px 34px rgba(78, 59, 40, 0.11);
+    border-color: #ba9f6a;
+    box-shadow: 0 14px 30px rgba(90, 65, 35, 0.11);
 }
 
 falak-product-card.f-card .f-card__media {
-    background: #f5f3ee;
+    border-radius: 0.85rem;
+    background: #f5f4f2;
     overflow: hidden;
 }
 
 falak-product-card.f-card .f-card__media img {
-    transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 falak-product-card.f-card .f-card__inner:hover .f-card__media img {
-    transform: scale(1.045);
+    transform: scale(1.04);
 }
 
-/* Warm Cream & Sand-Gold Badges (matching reference product card pills) */
+/* Warm Cream Promotion & Discount Pills (top-start of image, matching --card-promotion-bg) */
 falak-product-card.f-card .f-card__marks {
-    inset-block-start: 0.7rem;
-    inset-inline-start: 0.7rem;
+    inset-block-start: 0.65rem;
+    inset-inline-start: 0.65rem;
     gap: 0.35rem;
 }
 
 falak-product-card.f-card .f-card__badge {
     border-radius: 999px;
-    background: #c8b288;
-    color: #ffffff;
-    font-size: 0.75rem;
+    background: #fef7e7;
+    color: #5a4123;
+    border: 1px solid rgba(186, 159, 106, 0.32);
+    font-size: 0.74rem;
     font-weight: 700;
-    padding: 0.24rem 0.7rem;
-    box-shadow: 0 4px 12px rgba(78, 59, 40, 0.16);
+    padding: 0.26rem 0.78rem;
+    box-shadow: 0 3px 10px rgba(90, 65, 35, 0.09);
 }
 
 falak-product-card.f-card .f-card__hot {
     border-radius: 999px;
-    background: #4e3b28;
+    background: #5a4123;
     color: #fef7e7;
     font-size: 0.72rem;
     font-weight: 700;
-    padding: 0.2rem 0.65rem;
+    padding: 0.22rem 0.68rem;
 }
 
 falak-product-card.f-card .f-card__ship,
 falak-product-card.f-card .f-card__offer {
     border-radius: 999px;
     background: #fef7e7;
-    color: #4e3b28;
-    border: 1px solid rgba(181, 155, 101, 0.35);
+    color: #5a4123;
+    border: 1px solid rgba(186, 159, 106, 0.35);
     font-size: 0.73rem;
     font-weight: 700;
     padding: 0.24rem 0.75rem;
-    box-shadow: 0 4px 12px rgba(44, 34, 24, 0.08);
+    box-shadow: 0 3px 10px rgba(90, 65, 35, 0.08);
 }
 
-/* Card Body — Refined Typography & Warm Espresso/Bronze Pricing */
+/* Centered Card Body — Reference Layout (1-line bold title + walnut price) */
 falak-product-card.f-card:not(.f-card--minimal):not(.f-card--full-image) .f-card__body {
-    padding: 1rem 1.05rem 0.65rem;
-    gap: 0.4rem;
+    padding: 0.9rem 0.45rem 0.6rem;
+    align-items: center;
+    text-align: center;
+    gap: 0.42rem;
 }
 
 falak-product-card.f-card .f-card__title {
     font-size: 0.96rem;
     font-weight: 700;
     line-height: 1.45;
+    max-inline-size: 100%;
 }
 
 falak-product-card.f-card:not(.f-card--full-image) .f-card__link {
-    color: #2c2218;
+    color: #1d1f1f;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
     transition: color 180ms ease;
 }
 
 falak-product-card.f-card:not(.f-card--full-image) .f-card__link:hover {
-    color: var(--rawaa-gold-deep);
+    color: #ba9f6a;
 }
 
 falak-product-card.f-card .f-card__price {
+    justify-content: center;
     gap: 0.5rem;
     align-items: baseline;
     flex-wrap: wrap;
 }
 
 falak-product-card.f-card:not(.f-card--full-image) .f-card__price-now {
-    font-size: 1.06rem;
+    font-size: 1.08rem;
     font-weight: 800;
-    color: #5b4123;
+    color: #796042;
 }
 
 falak-product-card.f-card:not(.f-card--full-image) .f-card__price-was {
     font-size: 0.84rem;
-    color: #9a8f82;
+    color: #7b6a55;
 }
 
 falak-product-card.f-card .f-card__stock {
@@ -3163,32 +3176,67 @@ falak-product-card.f-card .f-card__stock {
     font-size: 0.78rem;
 }
 
-/* Card Actions — Signature Espresso Pill Button + Circular White Wishlist Heart */
+/* Video Commerce Overlay Cards — High-Contrast White & Champagne Text over Video */
+.block--video-products falak-product-card.f-card .f-card__inner {
+    padding: 0;
+    border-color: rgba(255, 255, 255, 0.14);
+    background: #1b140e;
+}
+
+.block--video-products falak-product-card.f-card .f-card__media {
+    border-radius: 0;
+}
+
+.block--video-products falak-product-card.f-card .f-card__link {
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.block--video-products falak-product-card.f-card .f-card__link:hover {
+    color: #f3dfb6;
+}
+
+.block--video-products falak-product-card.f-card .f-card__price-now {
+    color: #f3dfb6;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.block--video-products falak-product-card.f-card .f-card__price-was {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.block--video-products falak-product-card.f-card .f-card__stock {
+    color: #fde68a;
+}
+
+/* Card Actions — Full-Width Espresso Pill Button + Floating Top-End Circular Wishlist Heart */
 falak-product-card.f-card .f-card__actions {
-    padding: 0.15rem 1.05rem 1.05rem;
-    gap: 0.55rem;
+    padding: 0.15rem 0.45rem 0.45rem;
+    gap: 0.5rem;
     align-items: center;
+    justify-content: center;
 }
 
 falak-product-card.f-card .f-card__add {
-    border-radius: 999px;
-    background: #4e3b28;
-    border: 1px solid #4e3b28;
+    flex: 1 1 100%;
+    border-radius: 50px;
+    background: #5a4123;
+    border: 1px solid #5a4123;
     color: #ffffff;
     font-weight: 700;
     font-size: 0.86rem;
-    min-block-size: 2.65rem;
+    min-block-size: 2.55rem;
     padding-inline: 1rem;
-    box-shadow: 0 4px 12px rgba(78, 59, 40, 0.16);
+    box-shadow: 0 4px 12px rgba(90, 65, 35, 0.16);
     transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
 
 falak-product-card.f-card .f-card__add:hover:not(:disabled) {
-    background: #674e34;
-    border-color: #674e34;
+    background: #735430;
+    border-color: #735430;
     color: #ffffff;
     transform: translateY(-1px);
-    box-shadow: 0 8px 18px rgba(78, 59, 40, 0.24);
+    box-shadow: 0 8px 18px rgba(90, 65, 35, 0.24);
 }
 
 falak-product-card.f-card .f-card__add:disabled {
@@ -3198,23 +3246,28 @@ falak-product-card.f-card .f-card__add:disabled {
     box-shadow: none;
 }
 
+/* Float Wishlist Heart on Top-End Corner of Image (matches reference card screenshot!) */
 falak-product-card.f-card .f-card__wishlist {
-    inline-size: 2.65rem;
-    block-size: 2.65rem;
+    position: absolute;
+    inset-block-start: 1.2rem;
+    inset-inline-end: 1.2rem;
+    z-index: 6;
+    inline-size: 2.35rem;
+    block-size: 2.35rem;
     flex: none;
     border-radius: 50%;
-    border: 1px solid #e6dcc8;
-    background: #ffffff;
-    color: #4e3b28;
-    box-shadow: 0 3px 10px rgba(44, 34, 24, 0.07);
+    border: 1px solid rgba(226, 212, 186, 0.8);
+    background: rgba(255, 255, 255, 0.96);
+    color: #5a4123;
+    box-shadow: 0 4px 12px rgba(44, 34, 24, 0.12);
     transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
 falak-product-card.f-card .f-card__wishlist:hover {
     background: #fef7e7;
-    border-color: var(--rawaa-gold);
-    color: #4e3b28;
-    transform: scale(1.06);
+    border-color: #ba9f6a;
+    color: #5a4123;
+    transform: scale(1.08);
 }
 
 falak-product-card.f-card .f-card__wishlist.is-active {
@@ -3223,21 +3276,51 @@ falak-product-card.f-card .f-card__wishlist.is-active {
     color: #e11d48;
 }
 
+/* Keep heart inline inside Video Commerce & Horizontal Featured Showcase cards */
+.block--video-products falak-product-card.f-card .f-card__wishlist {
+    position: static;
+    inline-size: 2.55rem;
+    block-size: 2.55rem;
+}
+
+.block--video-products falak-product-card.f-card .f-card__actions {
+    padding: 0.25rem 0.75rem 0.85rem;
+}
+
+.rawaa-horizontal-cards falak-product-card.f-card .f-card__inner {
+    padding: 0;
+}
+
+.rawaa-horizontal-cards falak-product-card.f-card .f-card__media {
+    border-radius: 0;
+}
+
+.rawaa-horizontal-cards falak-product-card.f-card .f-card__wishlist {
+    position: static;
+    inline-size: 2.55rem;
+    block-size: 2.55rem;
+}
+
 @media (max-width: 520px) {
+    falak-product-card.f-card .f-card__inner {
+        padding: 0.45rem;
+    }
+
     falak-product-card.f-card .f-card__actions {
-        padding: 0.1rem 0.75rem 0.85rem;
-        gap: 0.4rem;
+        padding: 0.1rem 0.25rem 0.35rem;
     }
 
     falak-product-card.f-card .f-card__add {
-        min-block-size: 2.4rem;
-        font-size: 0.8rem;
-        padding-inline: 0.7rem;
+        min-block-size: 2.3rem;
+        font-size: 0.78rem;
+        padding-inline: 0.65rem;
     }
 
     falak-product-card.f-card .f-card__wishlist {
-        inline-size: 2.4rem;
-        block-size: 2.4rem;
+        inset-block-start: 0.9rem;
+        inset-inline-end: 0.9rem;
+        inline-size: 2.1rem;
+        block-size: 2.1rem;
     }
 }
 
@@ -3494,5 +3577,543 @@ falak-product-card.f-card .f-card__wishlist.is-active {
 
     .f-quick-add .f-qty {
         align-self: flex-start;
+    }
+}
+
+/* ==========================================================================
+   RAWAA PRODUCT DETAILS PAGE (pages/product/single.twig)
+   Preserves 100% of SDK features: printing designer, booking, wishlist,
+   personalization, size guide, free shipping, offers, WhatsApp, reviews & Q&A.
+   ========================================================================== */
+
+.product-single {
+    padding-block: 1.5rem 4rem;
+}
+
+.product-single falak-breadcrumb {
+    margin-block-end: 1.5rem;
+    display: block;
+}
+
+.product-single .product-single__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+}
+
+/* Gallery (Sticky on Desktop + Reference Magnifier Lens + Click-to-Lightbox) */
+@media (min-width: 961px) {
+    .product-single .product-single__gallery {
+        position: sticky;
+        top: 6rem;
+    }
+}
+
+.product-single .gallery__main {
+    position: relative;
+    border-radius: 1.15rem;
+    border: 1px solid #ece4d5;
+    background: #f7f5f0;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(44, 34, 24, 0.05);
+}
+
+.product-single .gallery__main.is-zoomable {
+    cursor: crosshair;
+}
+
+.rawaa-magnify-lens {
+    position: absolute;
+    inline-size: 168px;
+    block-size: 168px;
+    border-radius: 50%;
+    border: 2.5px solid #ba9f6a;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 12px 30px rgba(44, 34, 24, 0.28);
+    background-repeat: no-repeat;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.88);
+    transition: opacity 160ms ease, transform 160ms ease;
+    z-index: 4;
+}
+
+.rawaa-magnify-lens.is-active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Click-to-Lightbox Modal (matching reference fslightbox) */
+.rawaa-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(24, 17, 11, 0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.rawaa-lightbox.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.rawaa-lightbox__img {
+    max-inline-size: min(90vw, 960px);
+    max-block-size: 86vh;
+    object-fit: contain;
+    border-radius: 1rem;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    background: #ffffff;
+}
+
+.rawaa-lightbox__close {
+    position: absolute;
+    inset-block-start: 1.25rem;
+    inset-inline-end: 1.25rem;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.rawaa-lightbox__close:hover {
+    background: #ba9f6a;
+    border-color: #ba9f6a;
+    transform: rotate(90deg);
+}
+
+.product-single .gallery__custom {
+    border-radius: 999px;
+    background: var(--rawaa-gold);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.3rem 0.85rem;
+    box-shadow: 0 6px 16px rgba(78, 59, 40, 0.18);
+}
+
+.product-single .gallery__arrow {
+    inline-size: 2.65rem;
+    block-size: 2.65rem;
+    border-radius: 50%;
+    border: 1px solid #e6dcc8;
+    background: rgba(255, 255, 255, 0.94);
+    color: #4e3b28;
+    box-shadow: 0 6px 18px rgba(44, 34, 24, 0.12);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.product-single .gallery__arrow:hover {
+    background: var(--rawaa-gold);
+    border-color: var(--rawaa-gold);
+    color: #ffffff;
+    transform: translateY(-50%) scale(1.06);
+}
+
+.product-single .gallery__thumbs {
+    margin-block-start: 1rem;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.product-single .gallery__thumb {
+    inline-size: 5.25rem;
+    block-size: 4.5rem;
+    border-radius: 0.75rem;
+    border: 1.5px solid #e8dfd0;
+    background: #f7f5f0;
+    overflow: hidden;
+    padding: 0;
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.product-single .gallery__thumb:hover {
+    border-color: var(--rawaa-gold);
+    transform: translateY(-2px);
+}
+
+.product-single .gallery__thumb.is-active {
+    border-color: var(--rawaa-gold);
+    box-shadow: 0 0 0 2px rgba(181, 155, 101, 0.22);
+}
+
+/* Info Column */
+.product-single .product-single__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.product-single .product-single__categories {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #9a8f82;
+}
+
+.product-single .product-single__categories a {
+    color: #8f7e6a;
+    font-weight: 600;
+}
+
+.product-single .product-single__categories a:hover {
+    color: #4e3b28;
+}
+
+.product-single .product-single__info h1 {
+    margin: 0;
+    font-size: clamp(1.55rem, 1.3rem + 1vw, 2.1rem);
+    font-weight: 800;
+    color: #2c2218;
+    line-height: 1.32;
+}
+
+.product-single .product-single__sku {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #8f8476;
+}
+
+.product-single .product-single__price {
+    margin: 0.15rem 0 0.25rem;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.85rem);
+    font-weight: 800;
+    color: var(--rawaa-gold-deep);
+}
+
+.product-single .product-single__price del {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #9a8f82;
+}
+
+.product-single .product-single__description {
+    margin: 0.25rem 0;
+    color: #5a5046;
+    font-size: 0.96rem;
+    line-height: 1.85;
+}
+
+.product-single .product-single__description-toggle {
+    color: var(--rawaa-gold-deep);
+    font-weight: 700;
+}
+
+/* Variant Options on Product Page (Matching Reference Rounded Option Cards) */
+.product-single .product-single__options {
+    margin-block: 0.5rem;
+    padding-block: 1rem;
+    border-block: 1px solid #efe7d8;
+}
+
+.product-single .product-single__options .f-options__pill {
+    border-radius: 0.65rem;
+    min-inline-size: 4.25rem;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid #e3d5bf;
+    background: #ffffff;
+    color: #4e3b28;
+    font-weight: 600;
+}
+
+.product-single .product-single__options .f-options__pill:hover:not(:disabled) {
+    border-color: var(--rawaa-gold);
+    background: #fef7e7;
+}
+
+.product-single .product-single__options .f-options__pill.is-selected {
+    border-color: var(--rawaa-gold);
+    background: #fef7e7;
+    color: #4e3b28;
+    box-shadow: 0 0 0 1px var(--rawaa-gold);
+}
+
+.product-single .product-single__options .f-options__pill--swatch {
+    border-radius: 50%;
+    min-inline-size: auto;
+    padding: 0.22rem;
+}
+
+/* Product Specs */
+.product-single .product-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0;
+    margin: 0.25rem 0;
+    list-style: none;
+}
+
+.product-single .product-specs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: #fbf8f1;
+    border: 1px solid #ede4d4;
+    font-size: 0.84rem;
+}
+
+.product-single .product-specs__label {
+    color: #8a7d6d;
+}
+
+.product-single .product-specs__value {
+    color: #2c2218;
+    font-weight: 700;
+}
+
+/* Buy Box — Reference 2-Row Layout: Stepper + Heart on top, 50/50 Gold Add-to-Cart & Outlined Buy-Now below */
+.product-single .buy-box {
+    margin-block-start: 0.65rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid #efe7d8;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.product-single .buy-box falak-quantity-input {
+    grid-column: 1 / 2;
+    justify-self: start;
+}
+
+.product-single .buy-box .product-personalization {
+    grid-column: 1 / -1;
+}
+
+.product-single .buy-box falak-wishlist-button {
+    grid-column: 2 / 3;
+    grid-row: 1;
+    justify-self: end;
+}
+
+.product-single .buy-box .buy-box__design {
+    grid-column: 1 / -1;
+    inline-size: 100%;
+}
+
+.product-single .buy-box falak-add-product-button,
+.product-single .buy-box falak-quick-buy {
+    display: block;
+    inline-size: 100%;
+}
+
+.product-single .buy-box falak-add-product-button .btn,
+.product-single .buy-box falak-quick-buy .btn {
+    inline-size: 100%;
+    justify-content: center;
+}
+
+.product-single .buy-box .f-qty {
+    border-radius: 0.65rem;
+    border: 1px solid #e3d5bf;
+    background: #ffffff;
+    min-block-size: 3rem;
+}
+
+.product-single .buy-box .f-qty__step {
+    color: #4e3b28;
+    font-weight: 700;
+}
+
+.product-single .buy-box .f-qty__step:hover:not(:disabled) {
+    background: #fbf7ee;
+}
+
+.product-single .buy-box .btn--primary,
+.product-single .buy-box .f-add-product__button.btn--primary {
+    border-radius: 0.7rem;
+    min-block-size: 3rem;
+    padding-inline: 1.4rem;
+    background: var(--rawaa-gold);
+    border: 1.5px solid var(--rawaa-gold);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 6px 18px rgba(181, 155, 101, 0.28);
+    transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+
+.product-single .buy-box .btn--primary:hover:not(:disabled),
+.product-single .buy-box .f-add-product__button.btn--primary:hover:not(:disabled) {
+    background: var(--rawaa-gold-deep);
+    border-color: var(--rawaa-gold-deep);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(143, 116, 67, 0.34);
+}
+
+.product-single .buy-box falak-quick-buy .btn--outline {
+    border-radius: 0.7rem;
+    min-block-size: 3rem;
+    padding-inline: 1.35rem;
+    background: #ffffff;
+    border: 1.5px solid var(--rawaa-gold);
+    color: #5b4123;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.product-single .buy-box falak-quick-buy .btn--outline:hover:not(:disabled) {
+    background: #fef7e7;
+    border-color: var(--rawaa-gold-deep);
+    color: #4e3b28;
+    transform: translateY(-1px);
+}
+
+.product-single .buy-box .btn--wishlist {
+    inline-size: 3rem;
+    block-size: 3rem;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #e6dcc8;
+    background: #ffffff;
+    color: #4e3b28;
+    box-shadow: 0 3px 10px rgba(44, 34, 24, 0.06);
+}
+
+.product-single .buy-box .btn--wishlist:hover {
+    background: #fef7e7;
+    border-color: var(--rawaa-gold);
+}
+
+.product-single .buy-box .btn--wishlist.is-active {
+    background: #fff1f2;
+    border-color: #f43f5e;
+    color: #e11d48;
+}
+
+/* WhatsApp & Notify Buttons */
+.product-single .product-single__whatsapp,
+.product-single .btn--notify {
+    border-radius: 0.7rem;
+    border: 1px solid #e3d5bf;
+    background: #fbf8f1;
+    color: #4e3b28;
+    font-weight: 600;
+}
+
+.product-single .product-single__whatsapp:hover,
+.product-single .btn--notify:hover {
+    border-color: var(--rawaa-gold);
+    background: #fef7e7;
+}
+
+/* Collapsible Detail Panels (Accordions) */
+.product-single .product-single__panels {
+    margin-block-start: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.product-single .product-single__panels .f-accordion {
+    border-radius: 0.85rem;
+    border: 1px solid #e6dcc8;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.product-single .product-single__panels .f-accordion__head {
+    background: #fbf8f1;
+    color: #4e3b28;
+    font-weight: 700;
+}
+
+/* Share Row */
+.product-single .product-single__share {
+    padding-block-start: 0.9rem;
+    border-block-start: 1px solid #efe7d8;
+}
+
+.product-single .product-single__copy-link {
+    border-radius: 50%;
+    border: 1px solid #e6dcc8;
+    background: #ffffff;
+    color: #4e3b28;
+}
+
+.product-single .product-single__copy-link:hover,
+.product-single .product-single__copy-link.is-copied {
+    border-color: var(--rawaa-gold);
+    background: #fef7e7;
+    color: #4e3b28;
+}
+
+/* Reviews, Q&A & Related Products */
+.product-single .product-single__reviews,
+.product-single .product-single__questions,
+.product-single .product-single__related {
+    margin-block-start: 3rem;
+    padding-block-start: 2.25rem;
+    border-block-start: 1px solid #efe7d8;
+}
+
+.product-single .product-single__related > h2,
+.product-single .product-single__related .f-slider__title {
+    font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.65rem);
+    font-weight: 800;
+    color: #2c2218;
+    margin-block-end: 1.25rem;
+}
+
+.product-single .product-single__related .f-slider__btn {
+    border-radius: 50%;
+    border: 1px solid #e6dcc8;
+    background: #ffffff;
+    color: #4e3b28;
+    box-shadow: 0 3px 10px rgba(44, 34, 24, 0.06);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.product-single .product-single__related .f-slider__btn:hover:not(:disabled) {
+    background: var(--rawaa-gold);
+    border-color: var(--rawaa-gold);
+    color: #ffffff;
+}
+
+@media (max-width: 960px) {
+    .product-single .product-single__layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .product-single {
+        padding-block: 1rem 2.75rem;
+    }
+
+    .product-single .gallery__thumb {
+        inline-size: 4.1rem;
+        block-size: 3.6rem;
+    }
+
+    .product-single .buy-box falak-add-product-button,
+    .product-single .buy-box falak-quick-buy {
+        grid-column: 1 / -1;
     }
 }

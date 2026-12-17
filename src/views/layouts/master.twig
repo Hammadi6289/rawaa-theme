@@ -54,7 +54,7 @@
     {% block styles %}{% endblock %}
     {# ?v= busts browser caches from before the dev no-cache header; bump on asset changes #}
     <link rel="stylesheet" href="{{ 'styles/app.css'|asset }}?v=58">
-    <link rel="stylesheet" href="{{ 'styles/rawaa.css'|asset }}?v=8">
+    <link rel="stylesheet" href="{{ 'styles/rawaa.css'|asset }}?v=12">
 
     <style>
         :root {
@@ -240,7 +240,7 @@
         })();
     </script>
 
-    <script defer src="{{ 'js/app.js'|asset }}?v=28"></script>
+    <script defer src="{{ 'js/app.js'|asset }}?v=30"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

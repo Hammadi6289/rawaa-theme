@@ -49,7 +49,7 @@
                             </span>
                         {% endif %}
 
-                        {% if is_printing and gallery_count > 1 %}
+                        {% if gallery_count > 1 %}
                             <button type="button" class="gallery__arrow gallery__arrow--prev" data-gallery-step="-1"
                                     aria-label="{{ trans('product.gallery_prev') }}">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -356,9 +356,15 @@
            (data-max-cards) — the rail stays full either way, and a product
            never suggests itself. #}
         <section class="product-single__related">
-            <h2>{{ trans('product.related') }}</h2>
-            <falak-products-list limit="5" columns="4" card-button source="product.single"
-                data-exclude-product="{{ product.id }}" data-max-cards="4"></falak-products-list>
+            <falak-products-slider
+                block-title="{{ trans('product.related') }}"
+                source="latest"
+                limit="8"
+                slides-per-view="4"
+                show-controls
+                static-when-single
+                card-button
+                source-label="product.single"></falak-products-slider>
         </section>
     </div>
 
