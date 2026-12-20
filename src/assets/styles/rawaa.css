@@ -1816,6 +1816,17 @@ body.theme-rawaa {
     flex-shrink: 0;
 }
 
+.rawaa-tcard__avatar--initial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--rawaa-gold, #ba9f6a);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
 .rawaa-tcard__who {
     display: flex;
     flex-direction: column;
@@ -4752,7 +4763,9 @@ falak-product-card.f-card .f-card__wishlist.is-active {
 /* Luxury Bordered Cart Item Card (matches reference cart card) */
 .cart-page .cart-item {
     position: relative;
-    padding: 1.25rem 1.35rem;
+    padding-block: 1.25rem;
+    padding-inline-start: 1.35rem;
+    padding-inline-end: 3.35rem;
     gap: 1.15rem;
     border: 1px solid #e2d4ba;
     border-radius: 0.95rem;
@@ -4836,10 +4849,17 @@ falak-product-card.f-card .f-card__wishlist.is-active {
     color: #9c824e;
 }
 
-/* Soft Coral-Rose Circular Remove Button (matching reference cart remove icon) */
+/* Top-End Corner Circular Cross Remove Button (LTR top-right, RTL top-left) */
 .cart-page .cart-item__remove {
-    inline-size: 2.2rem;
-    block-size: 2.2rem;
+    position: absolute;
+    inset-block-start: 0.7rem;
+    inset-inline-end: 0.7rem;
+    z-index: 3;
+    inline-size: 1.95rem;
+    block-size: 1.95rem;
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: 0;
     flex: none;
     border-radius: 50%;
     border: 1px solid #fecdd3;
@@ -4848,6 +4868,8 @@ falak-product-card.f-card .f-card__wishlist.is-active {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.12);
     transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
@@ -4855,7 +4877,22 @@ falak-product-card.f-card .f-card__wishlist.is-active {
     background: #ef4444;
     border-color: #ef4444;
     color: #ffffff;
-    transform: scale(1.06);
+    transform: scale(1.08);
+}
+
+@media (max-width: 640px) {
+    .cart-page .cart-item {
+        padding-block: 1.1rem;
+        padding-inline-start: 1rem;
+        padding-inline-end: 2.95rem;
+    }
+
+    .cart-page .cart-item__remove {
+        inset-block-start: 0.6rem;
+        inset-inline-end: 0.6rem;
+        inline-size: 1.8rem;
+        block-size: 1.8rem;
+    }
 }
 
 /* Sticky Elevated Order Summary Card (matching reference summary box) */

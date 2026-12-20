@@ -3673,8 +3673,28 @@
 
     class CustomFalakTestimonials extends HTMLElement {
         connectedCallback() {
-            if (!window.falak) return;
-            window.falak.onReady(() => this.load());
+            if (this._started) return;
+            this._started = true;
+
+            const start = () => {
+                if (this._loaded) return true;
+                if (!window.falak || typeof window.falak.onReady !== 'function') return false;
+                this._loaded = true;
+                window.falak.onReady(() => this.load());
+                return true;
+            };
+
+            if (start()) return;
+
+            const onReady = () => { start(); };
+            document.addEventListener('falak::ready', onReady, { once: true });
+            window.addEventListener('load', onReady, { once: true });
+
+            let tries = 0;
+            const timer = setInterval(() => {
+                tries += 1;
+                if (start() || tries > 80) clearInterval(timer);
+            }, 100);
         }
 
         escape(v) {
@@ -3685,11 +3705,8 @@
 
         async load() {
             const falak = window.falak;
-            const limit = Number(this.getAttribute('limit')) || 6;
+            const limit = Number(this.getAttribute('limit')) || 8;
 
-            /* Card-shaped blanks rather than a spinner, so the band holds its
-               height and the page does not jump when the reviews land — the
-               same loading state the blog grid uses. */
             this.innerHTML = '<div class="testimonials-grid">'
                 + new Array(Math.min(limit, 3)).fill(
                     '<div class="testimonial-card testimonial-card--skeleton" aria-hidden="true"></div>'
@@ -3697,19 +3714,14 @@
                 + '</div>';
 
             try {
-                /* 'reviews', not '/reviews': url.api() returns a leading-slash
-                   path verbatim and would fetch a storefront page. */
                 const response = await falak.api.withoutNotifier(() => falak.api.request('reviews', {
                     params: { per_page: limit },
                 }));
 
-                /* This endpoint answers { reviews: [...], pagination: {...} } —
-                   its own shape, not the { success, data } envelope the blog
-                   endpoints use. Read both rather than assume either. */
                 this.reviews = (response && (response.reviews || response.data)) || [];
                 if (!Array.isArray(this.reviews)) this.reviews = [];
             } catch (e) {
-                falak.logger.warn('custom-falak-testimonials: fetch failed', e);
+                if (falak.logger) falak.logger.warn('custom-falak-testimonials: fetch failed', e);
                 this.reviews = [];
             }
 
@@ -3719,12 +3731,9 @@
         render() {
             const falak = window.falak;
             const showStars = this.hasAttribute('show-stars');
+            const isAr = (document.documentElement.dir === 'rtl') || (document.documentElement.lang === 'ar');
+            const verifiedRole = isAr ? 'عميل مميز' : 'Verified Customer';
 
-            /*
-             * Nothing to show is a reason to remove the whole block, heading
-             * and all. The section is this element's grandparent:
-             * <section><div class="container"> … this.
-             */
             if (!this.reviews.length) {
                 this.innerHTML = '';
 
@@ -3733,30 +3742,84 @@
                 return;
             }
 
-            this.innerHTML = '<div class="testimonials-grid">'
-                + this.reviews.map((row) => {
-                    /* customer_name is nullable on the endpoint — a guest
-                       checkout has no customer row behind it — so the fallback
-                       is a label, never an empty byline. */
-                    const name = row.customer_name || falak.lang.get('product.anonymous');
-                    const text = row.review_comment || '';
-                    const rating = Math.min(5, Math.round(Number(row.review_rating) || 0));
+            const cardsHtml = this.reviews.map((row) => {
+                const name = row.customer_name || (falak.lang && falak.lang.get ? falak.lang.get('product.anonymous') : (isAr ? 'عميل' : 'Customer'));
+                const text = row.review_comment || row.comment || '';
+                const rating = Math.min(5, Math.round(Number(row.review_rating || row.rating) || 0));
+                const initial = String(name).trim().charAt(0).toUpperCase() || '?';
 
-                    return '<figure class="testimonial-card">'
-                        + (showStars && rating > 0
-                            ? '<div class="testimonial-card__stars" aria-label="' + rating + '/5">'
-                                + new Array(rating).fill('★').join('')
-                              + '</div>'
-                            : '')
-                        + (text ? '<blockquote>' + this.escape(text) + '</blockquote>' : '')
-                        + '<figcaption>' + this.escape(name) + '</figcaption>'
+                let starsHtml = '';
+                if (showStars && rating > 0) {
+                    let spans = '';
+                    for (let i = 1; i <= 5; i++) {
+                        spans += '<span class="rawaa-tcard__star' + (i <= rating ? ' is-filled' : '') + '">★</span>';
+                    }
+                    starsHtml = '<div class="rawaa-tcard__stars" data-falak-part="stars" aria-label="' + rating + '/5">' + spans + '</div>';
+                }
+
+                return '<figure class="testimonial-card rawaa-tcard">'
+                    + '<div class="rawaa-tcard__top">'
+                    + '<div class="rawaa-tcard__meta">'
+                    + starsHtml
+                    + '<span class="rawaa-tcard__quote-mark" aria-hidden="true">”</span>'
+                    + '</div>'
+                    + (text ? '<blockquote class="rawaa-tcard__text" data-falak-part="quote">' + this.escape(text) + '</blockquote>' : '')
+                    + '</div>'
+                    + '<figcaption class="rawaa-tcard__foot" data-falak-part="author">'
+                    + '<span class="rawaa-tcard__avatar rawaa-tcard__avatar--initial" aria-hidden="true">' + this.escape(initial) + '</span>'
+                    + '<div class="rawaa-tcard__who">'
+                    + '<strong>' + this.escape(name) + '</strong>'
+                    + '<span>' + this.escape(verifiedRole) + '</span>'
+                    + '</div>'
+                    + '</figcaption>'
                     + '</figure>';
-                }).join('')
+            }).join('');
+
+            this.innerHTML = '<div class="testimonials-slider-wrap rawaa-testimonials-wrap">'
+                + '<falak-slider class="testimonials-slider rawaa-testimonials-slider" slides-per-view="3" gap="1.25rem" show-controls loop auto-play auto-play-delay="5000">'
+                + '<div slot="items" class="testimonials-grid rawaa-testimonials__track">'
+                + cardsHtml
+                + '</div>'
+                + '</falak-slider>'
                 + '</div>';
         }
     }
 
     customElements.define('custom-falak-testimonials', CustomFalakTestimonials);
+
+    /* Phone number validation in login modal: reject dummy numbers or repetitive digits (e.g. 000000000000000) */
+    document.addEventListener('submit', function (event) {
+        var form = event.target;
+        if (!form || !form.matches || !form.matches('falak-login-modal form[data-step="phone"]')) return;
+
+        var field = form.querySelector('[data-digits="phone"]');
+        var value = field ? field.value.trim().replace(/[\s-]/g, '') : '';
+        if (!value) return;
+
+        var digits = value.replace(/\D/g, '');
+        var isDummy = digits.length < 7 || /^(\d)\1+$/.test(digits) || /^0{3,}/.test(digits);
+        var isInvalidPrefix = (value.charAt(0) === '+' && value.slice(0, 2) === '+0') || (value.slice(0, 2) === '00' && value.slice(0, 3) === '000');
+
+        if (isDummy || isInvalidPrefix) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+
+            var modal = form.closest('falak-login-modal');
+            var message = modal && modal.trans ? modal.trans('checkout.phone_invalid') : '';
+            if (!message || message === 'checkout.phone_invalid') {
+                message = document.documentElement.lang === 'en'
+                    ? 'Please enter a valid phone number.'
+                    : 'يرجى إدخال رقم جوال صحيح.';
+            }
+
+            var error = form.querySelector('[data-error]');
+            if (error) {
+                error.textContent = message;
+                error.hidden = false;
+            }
+            if (field) field.focus();
+        }
+    }, true);
 })();
 
 /*
