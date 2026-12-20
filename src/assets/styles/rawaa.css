@@ -5058,13 +5058,33 @@ falak-product-card.f-card .f-card__wishlist.is-active {
 
 /* Filter Sidebar — Clean Boutique White & Sand-Gold Card */
 .product-listing .product-listing__sidebar {
-    position: sticky;
-    top: 6rem;
     padding: 1.35rem 1.4rem;
     border: 1px solid #e2d4ba;
-    border-radius: 1.1rem;
     background: #ffffff;
     box-shadow: 0 6px 24px rgba(90, 65, 35, 0.05);
+}
+
+@media (min-width: 900px) {
+    .product-listing .product-listing__sidebar {
+        position: sticky;
+        top: 6rem;
+        border-radius: 1.1rem;
+    }
+}
+
+@media (max-width: 899px) {
+    .product-listing .product-listing__sidebar {
+        position: fixed;
+        top: 0;
+        inset-block: 0;
+        inset-inline-start: 0;
+        border-radius: 0;
+        z-index: 90;
+    }
+
+    .product-listing .product-listing__backdrop {
+        z-index: 89;
+    }
 }
 
 .product-listing .product-listing__sidebar-head {
