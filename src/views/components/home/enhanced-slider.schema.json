@@ -80,12 +80,49 @@
                     "required": false
                 },
                 {
-                    "id": "slides.video",
+                    "id": "slides.video_source",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": { "ar": "مصدر فيديو الشريحة (اختياري)", "en": "Slide video source (optional)" },
+                    "description": {
+                        "ar": "اختياري — ارفع ملف فيديو من جهازك أو أضف رابط فيديو مباشر (MP4 / WebM) ليعمل بدل الصورة",
+                        "en": "Optional — upload a video file from your device or paste a direct MP4/WebM URL to play instead of the image"
+                    },
+                    "value": "upload",
+                    "required": false,
+                    "options": [
+                        { "label": { "ar": "رفع من جهازي", "en": "Upload from my device" }, "value": "upload" },
+                        { "label": { "ar": "رابط مباشر (URL)", "en": "Direct link (URL)" }, "value": "url" }
+                    ]
+                },
+                {
+                    "id": "slides.video_file",
                     "type": "string",
                     "format": "video",
-                    "label": { "ar": "فيديو الخلفية (اختياري)", "en": "Background video (optional)" },
+                    "label": { "ar": "ملف الفيديو (MP4 / WebM)", "en": "Video file (MP4 / WebM)" },
+                    "description": {
+                        "ar": "يعمل تلقائياً بدون صوت وبشكل متكرر بدل صورة الشريحة",
+                        "en": "Plays muted and looping instead of the slide image"
+                    },
                     "required": false,
-                    "maxLength": 255
+                    "conditions": [
+                        { "id": "slides.video_source", "value": "upload" }
+                    ]
+                },
+                {
+                    "id": "slides.video",
+                    "type": "string",
+                    "format": "text",
+                    "label": { "ar": "رابط الفيديو المباشر", "en": "Direct video URL" },
+                    "description": {
+                        "ar": "رابط مباشر لملف MP4 أو WebM يعمل بدون صوت وبشكل متكرر",
+                        "en": "Direct link to an MP4 or WebM file played muted and looping"
+                    },
+                    "required": false,
+                    "maxLength": 500,
+                    "conditions": [
+                        { "id": "slides.video_source", "value": "url" }
+                    ]
                 },
                 {
                     "id": "slides.badge",

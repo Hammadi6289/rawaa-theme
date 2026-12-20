@@ -497,6 +497,7 @@
     "product.quick_view": "Quick view",
     "product.quick_view_failed": "Could not load this product.",
     "product.full_details": "View full details",
+    "product.tax_included": "Tax included",
     "categories.none_added": "No categories added yet",
     "common.language_currency": "Language & currency",
     "menu.shop": "Shop",

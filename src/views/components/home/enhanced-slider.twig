@@ -37,10 +37,14 @@
                 {% set s_image = (loop.index0 % 2 == 0 ? 'images/hero-model.jpg' : 'images/gold-abaya.jpg')|asset %}
             {% endif %}
             {% set image_mobile = slide.image_mobile|default('')|trim %}
-            {% set video_desktop = slide.video|default('')|trim %}
-            {% set video_mobile = slide.video_mobile|default('')|trim %}
-            {% if not (video_desktop starts with 'http' or video_desktop starts with '/') %}{% set video_desktop = '' %}{% endif %}
-            {% if not (video_mobile starts with 'http' or video_mobile starts with '/') %}{% set video_mobile = '' %}{% endif %}
+            {% set s_video_source = slide.video_source|default('upload') %}
+            {% if s_video_source is iterable %}{% set s_video_source = s_video_source|first %}{% endif %}
+            {% if s_video_source == 'url' %}
+                {% set slide_video = slide.video|default('')|trim %}
+            {% else %}
+                {% set slide_video = slide.video_file|default(slide.video)|default('')|trim %}
+            {% endif %}
+            {% if not (slide_video starts with 'http' or slide_video starts with '/') %}{% set slide_video = '' %}{% endif %}
 
             {# Jalawi-style user-friendly button destination resolver #}
             {% set s_link_type = slide.link_type|default('products') %}
@@ -125,15 +129,16 @@
 
                     <div class="rawaa-hero__media">
                         <div class="rawaa-hero__circle">
-                            {% if video_desktop or video_mobile %}
-                                <video class="rawaa-hero__video"
+                            {% if slide_video %}
+                                <video class="rawaa-hero__video hero-slider__video"
                                        data-hero-video
-                                       {% if video_desktop %}data-hero-src="{{ video_desktop }}"{% endif %}
-                                       {% if video_mobile %}data-hero-src-mobile="{{ video_mobile }}"{% endif %}
+                                       data-hero-src="{{ slide_video }}"
+                                       data-hero-src-mobile="{{ slide_video }}"
+                                       src="{{ slide_video }}"
                                        poster="{{ s_image }}"
                                        {% if image_mobile %}data-hero-poster-mobile="{{ image_mobile }}"{% endif %}
                                        muted loop playsinline aria-hidden="true"
-                                       preload="{{ loop.first ? 'auto' : 'none' }}"></video>
+                                       {{ loop.first ? 'autoplay preload="auto"' : 'preload="metadata"' }}></video>
                             {% else %}
                                 <picture>
                                     {% if image_mobile %}

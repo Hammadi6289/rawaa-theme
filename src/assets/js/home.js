@@ -426,9 +426,146 @@
         });
     }
 
-    if (window.falak && typeof window.falak.onReady === 'function') {
-        window.falak.onReady(hydrateCatalogs);
-    } else {
-        window.addEventListener('falak:ready', hydrateCatalogs, { once: true });
+    function whenSdk(fn) {
+        if (window.falak && typeof window.falak.onReady === 'function') {
+            window.falak.onReady().then(fn);
+            return;
+        }
+        var ran = false;
+        function tryRun() {
+            if (ran) return;
+            if (window.falak && typeof window.falak.onReady === 'function') {
+                ran = true;
+                window.falak.onReady().then(fn);
+            }
+        }
+        window.addEventListener('load', tryRun);
+        window.addEventListener('falak::ready', tryRun);
+        var attempts = 0;
+        var timer = window.setInterval(function () {
+            attempts++;
+            if (ran || attempts > 40) { window.clearInterval(timer); return; }
+            tryRun();
+        }, 150);
     }
+
+    whenSdk(hydrateCatalogs);
+})();
+
+/* 7. Dynamic Photo Grid / Shop by Category (aligned with Jalawi — pulls live store categories & images) */
+(function () {
+    'use strict';
+    var autoGrids = document.querySelectorAll('[data-rawaa-catcards]');
+    var pickedCards = document.querySelectorAll('[data-rawaa-catcards-picked] .rawaa-catcard[data-category-id]');
+    if (!autoGrids.length && !pickedCards.length) return;
+
+    var isAr = (document.documentElement.lang || '').indexOf('ar') === 0 || document.documentElement.dir === 'rtl';
+
+    function esc(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function catImage(cat) {
+        var raw = cat.image_url || cat.image || cat.image_path || cat.thumbnail || '';
+        if (raw && typeof raw === 'object') raw = raw.url || raw.path || '';
+        return String(raw || '').trim();
+    }
+
+    function catName(cat) {
+        return (isAr && cat.name_ar) ? cat.name_ar : (cat.name || cat.name_ar || '');
+    }
+
+    function whenSdk(fn) {
+        if (window.falak && typeof window.falak.onReady === 'function') {
+            window.falak.onReady().then(fn);
+            return;
+        }
+        var ran = false;
+        function tryRun() {
+            if (ran) return;
+            if (window.falak && typeof window.falak.onReady === 'function') {
+                ran = true;
+                window.falak.onReady().then(fn);
+            }
+        }
+        window.addEventListener('load', tryRun);
+        window.addEventListener('falak::ready', tryRun);
+        var attempts = 0;
+        var timer = window.setInterval(function () {
+            attempts++;
+            if (ran || attempts > 40) { window.clearInterval(timer); return; }
+            tryRun();
+        }, 150);
+    }
+
+    function hydrateCatCards() {
+        if (!window.falak || !window.falak.product || typeof window.falak.product.categories !== 'function') return;
+
+        window.falak.product.categories()
+            .then(function (res) {
+                var raw = (res && res.data) ? res.data : (res && res.categories ? res.categories : res);
+                var list = Array.isArray(raw) ? raw : [];
+                if (!list.length) return;
+
+                /* Index all categories (including children) for picked cards */
+                var byId = {};
+                (function walk(arr) {
+                    arr.forEach(function (c) {
+                        byId[String(c.id)] = c;
+                        if (Array.isArray(c.children)) walk(c.children);
+                    });
+                })(list);
+
+                pickedCards.forEach(function (card) {
+                    var c = byId[card.getAttribute('data-category-id')];
+                    if (!c) return;
+                    card.href = '/products?category_id[]=' + encodeURIComponent(c.id);
+                    var nameEl = card.querySelector('[data-cat-name]');
+                    if (nameEl && !nameEl.hasAttribute('data-custom')) nameEl.textContent = catName(c);
+                    var imgEl = card.querySelector('[data-cat-image]');
+                    var liveImg = catImage(c);
+                    if (imgEl && !imgEl.hasAttribute('data-custom') && liveImg) {
+                        imgEl.src = liveImg;
+                        imgEl.alt = catName(c);
+                    }
+                });
+
+                /* Auto-populated grids: use top-level root categories (like Jalawi) */
+                var roots = list.filter(function (c) { return c.parent_id === null || c.parent_id === undefined; });
+                var shownBase = roots.length ? roots : list;
+
+                autoGrids.forEach(function (grid) {
+                    var limit = parseInt(grid.getAttribute('data-limit'), 10) || 5;
+                    var fallbacks = (grid.getAttribute('data-fallbacks') || '').split('|').filter(Boolean);
+                    var items = shownBase.slice(0, limit);
+
+                    grid.innerHTML = items.map(function (cat, i) {
+                        var href = '/products?category_id[]=' + encodeURIComponent(cat.id);
+                        var name = esc(catName(cat));
+                        var fb = fallbacks.length ? fallbacks[i % fallbacks.length] : '';
+                        var img = catImage(cat) || fb;
+
+                        return '<a class="rawaa-catcard" href="' + href + '">' +
+                            '<div class="rawaa-catcard__media">' +
+                                (img ? '<img src="' + esc(img) + '" alt="' + name + '" loading="lazy"' + (fb && img !== fb ? ' onerror="this.onerror=null;this.src=\'' + esc(fb) + '\'"' : '') + '>' : '') +
+                            '</div>' +
+                            '<div class="rawaa-catcard__foot">' +
+                                '<span class="rawaa-catcard__name">' + name + '</span>' +
+                                '<svg class="rawaa-catcard__arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>' +
+                            '</div>' +
+                        '</a>';
+                    }).join('');
+                });
+            })
+            .catch(function (err) {
+                if (window.console && console.warn) console.warn('[Rawaa PhotoGrid] Fallback:', err);
+            });
+    }
+
+    whenSdk(hydrateCatCards);
 })();

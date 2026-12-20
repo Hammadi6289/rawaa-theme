@@ -150,9 +150,7 @@ body.theme-rawaa {
 }
 
 .rawaa-header.rawaa-header--scrolled {
-    background: rgba(166, 153, 138, 0.92);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(166, 153, 138, 0.96);
     box-shadow: 0 8px 24px rgba(44, 34, 24, 0.14);
 }
 
@@ -474,6 +472,19 @@ body.theme-rawaa {
     padding: 0;
 }
 
+/* Reset text color inside the light user dropdown panel so it never inherits navbar white */
+.rawaa-navbar__actions .f-user__panel {
+    color: var(--rawaa-ink);
+}
+
+.rawaa-navbar__actions .f-user__greeting strong {
+    color: var(--rawaa-ink);
+}
+
+.rawaa-navbar__actions .f-user__greeting small {
+    color: var(--rawaa-muted);
+}
+
 /* Search modal: hide duplicate inner clear-X so only the single clean close button shows */
 .f-search__clear {
     display: none;
@@ -723,12 +734,23 @@ body.theme-rawaa {
     }
 }
 
+.rawaa-hero__circle {
+    position: relative;
+}
+
 .rawaa-hero__img,
-.rawaa-hero__video {
+.rawaa-hero__video,
+.rawaa-hero__circle .rawaa-hero__video.hero-slider__video {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
     object-fit: cover;
-    object-position: center top;
+    object-position: center;
     display: block;
     transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1299,6 +1321,7 @@ body.theme-rawaa {
 }
 
 /* Horizontal Product Card Skin inside Featured Showcase (Matches Reference Card Screenshot) */
+.rawaa-horizontal-cards .f-list__grid,
 .rawaa-horizontal-cards .f-products-list__grid,
 .rawaa-horizontal-cards .f-grid {
     display: flex;
@@ -3060,23 +3083,35 @@ falak-product-card {
 }
 
 @media (max-width: 560px) {
+    .rawaa-horizontal-cards .f-list__grid,
+    .rawaa-horizontal-cards .f-products-list__grid,
+    .rawaa-horizontal-cards .f-grid {
+        gap: 0.85rem;
+    }
+
     .rawaa-horizontal-cards .f-card__inner {
-        grid-template-columns: 128px minmax(0, 1fr);
+        grid-template-columns: 116px minmax(0, 1fr);
     }
 
     .rawaa-horizontal-cards .f-card__media {
-        min-block-size: 155px;
+        min-block-size: 144px;
     }
 
     .rawaa-horizontal-cards .f-card__body {
-        padding: 0.85rem 0.85rem 0.45rem;
+        padding: 0.75rem 0.85rem 0.4rem;
         align-items: flex-start;
         text-align: start;
     }
 
     .rawaa-horizontal-cards .f-card__actions {
-        padding: 0.25rem 0.85rem 0.85rem;
+        padding: 0.25rem 0.85rem 0.75rem;
         justify-content: flex-start;
+        gap: 0.45rem;
+    }
+
+    .rawaa-horizontal-cards falak-product-card.f-card .f-card__wishlist {
+        inline-size: 2.3rem;
+        block-size: 2.3rem;
     }
 }
 
@@ -5187,4 +5222,911 @@ falak-product-card.f-card .f-card__wishlist.is-active {
     background: #5a4123;
     border-color: #5a4123;
     color: #ffffff;
+}
+
+/* ==========================================================================
+   RAWAA SHOP BY CATEGORY (PORTRAIT CARDS — home/categories-cards.twig)
+   ========================================================================== */
+
+.rawaa-catcards-block {
+    padding-block: 3.5rem;
+}
+
+.rawaa-catcards__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--catcards-cols, 5), minmax(0, 1fr));
+    gap: 1.35rem;
+}
+
+.rawaa-catcard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #2c2218;
+}
+
+.rawaa-catcard__media {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: transparent;
+    border: 1px solid #ede4d4;
+    box-shadow: 0 6px 20px rgba(90, 65, 35, 0.06);
+    transition: border-color 220ms ease, box-shadow 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rawaa-catcard__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rawaa-catcard:hover .rawaa-catcard__media {
+    border-color: #ba9f6a;
+    box-shadow: 0 14px 32px rgba(90, 65, 35, 0.13);
+    transform: translateY(-3px);
+}
+
+.rawaa-catcard:hover .rawaa-catcard__media img {
+    transform: scale(1.05);
+}
+
+.rawaa-catcard__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-inline: 0.2rem;
+}
+
+.rawaa-catcard__name {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #2c2218;
+    transition: color 180ms ease;
+}
+
+.rawaa-catcard:hover .rawaa-catcard__name {
+    color: #9c824e;
+}
+
+.rawaa-catcard__arrow {
+    color: #796042;
+    flex-shrink: 0;
+    transition: transform 200ms ease, color 180ms ease;
+}
+
+[dir="rtl"] .rawaa-catcard__arrow {
+    transform: scaleX(-1);
+}
+
+.rawaa-catcard:hover .rawaa-catcard__arrow {
+    color: #ba9f6a;
+    transform: translateX(4px);
+}
+
+[dir="rtl"] .rawaa-catcard:hover .rawaa-catcard__arrow {
+    transform: scaleX(-1) translateX(4px);
+}
+
+@media (max-width: 1024px) {
+    .rawaa-catcards__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .rawaa-catcards-block {
+        padding-block: 2.5rem;
+    }
+
+    .rawaa-catcards__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+    }
+
+    .rawaa-catcard__name {
+        font-size: 0.88rem;
+    }
+}
+
+/* quick-view dialog (onyx)
+
+   The card's eye icon opens the product here instead of leaving the listing:
+   the gallery down one side, a short buy box down the other. Built by
+   <custom-falak-quick-view> in app.js.
+
+   Everything is written in LOGICAL properties, and the two columns are placed
+   in DOM order Ã¢â‚¬â€ so the picture sits on the left in English and on the right in
+   Arabic without a second rule, which is exactly how the reference behaves.
+
+   Sized against the DIALOG, not the viewport: this is a preview, and a box that
+   fills the screen has stopped being one. 64rem wide with a stage that is never
+   taller than 60% of the viewport keeps the add-to-cart on screen on a laptop,
+   which is the whole point of not sending the shopper to the page.
+    */
+
+.f-quick-view > .f-modal__wrapper > .f-modal__body {
+    inline-size: min(76rem, 95vw);
+    max-inline-size: 76rem;
+    padding: 0;
+    overflow: hidden;
+}
+
+/*
+   The header is only ever the close button here â€” no title. Lifting it out of
+   the flow and into the corner is what lets the picture run to the dialog's top
+   edge; left in place it pushed both columns down by a row of empty space.
+   Direct-child combinators ensure nested modals (e.g. Notify me) are unaffected.
+*/
+.f-quick-view > .f-modal__wrapper > .f-modal__body > .f-modal__header {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    z-index: 4;
+}
+
+.f-quick-view > .f-modal__wrapper > .f-modal__body > .f-modal__header > .f-modal__close {
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-soft);
+    font-size: 1.5rem;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.f-quick-view > .f-modal__wrapper > .f-modal__body > .f-modal__header > .f-modal__close:hover {
+    background: var(--color-bg);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* The dialog and its skeleton stacked in one cell; the skeleton on top until
+   the dialog is ready, then faded off and removed. */
+.qv-shell { display: grid; }
+
+.qv-shell > .qv { grid-area: 1 / 1; }
+
+.qv {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: stretch;
+    min-block-size: 26rem;
+}
+
+.qv--loading {
+    position: relative;
+    z-index: 3;
+    background: var(--color-bg);
+    transition: opacity 0.25s ease;
+}
+
+.qv--loading.is-done { opacity: 0; pointer-events: none; }
+
+/* media */
+
+/*
+   The gallery is a padded column: a tinted, rounded frame holding the photo,
+   and a strip of thumbs under it. The frame is SQUARE Ã¢â‚¬â€ the one shape that
+   treats portrait, square and landscape photographs all decently with
+   `contain` Ã¢â‚¬â€ but capped, so on a short laptop screen it gives up height
+   before it pushes the thumbs out of the dialog.
+*/
+.qv__media {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    min-inline-size: 0;
+    background: var(--color-bg);
+}
+
+/* Fills the whole column, however tall the buy box beside it makes the
+   dialog Ã¢â‚¬â€ a fixed square left empty bands around the picture. */
+.qv__frame {
+    position: relative;
+    flex: 1 1 auto;
+    inline-size: 100%;
+    min-block-size: 24rem;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    overflow: hidden;
+}
+
+.qv__stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.qv__slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.qv__slide.is-active { opacity: 1; }
+
+/*
+   Pinned to the slide rather than laid out inside it Ã¢â‚¬â€ a centring grid sizes
+   its row to the media's intrinsic height and a portrait clip overflowed the
+   stage. `cover`, so the picture always fills the frame edge to edge whatever
+   its own shape Ã¢â‚¬â€ letterboxing left blank bands beside it.
+*/
+.qv__slide img,
+.qv__slide video {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    background: var(--color-surface, #f8f9fa);
+}
+
+.qv__slide--empty { background: var(--color-surface); opacity: 1; }
+
+.qv__nav {
+    position: absolute;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    z-index: 2;
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: var(--shadow-icon-disc);
+    cursor: pointer;
+    transition: color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qv__nav:hover { color: var(--color-primary); box-shadow: var(--shadow-icon-disc-hover); }
+
+.qv__nav--prev { inset-inline-start: 0.75rem; }
+.qv__nav--next { inset-inline-end: 0.75rem; }
+
+/* The chevrons are drawn for LTR; in Arabic "previous" sits on the right and
+   must point right. */
+[dir="rtl"] .qv__nav svg { scale: -1 1; }
+
+.qv__badge {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 2;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--color-sale, var(--color-danger));
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+}
+
+.qv__counter {
+    position: absolute;
+    inset-block-end: 0.75rem;
+    inset-inline-end: 0.75rem;
+    z-index: 2;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(16, 22, 49, 0.6);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+}
+
+.qv__thumbs {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Room for the active tile's ring, which the scroller would clip. */
+    padding: 2px;
+}
+
+.qv__thumbs::-webkit-scrollbar { display: none; }
+
+.qv__thumb {
+    flex: 0 0 auto;
+    inline-size: 3.75rem;
+    block-size: 3.75rem;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qv__thumb img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+
+.qv__thumb:hover { border-color: var(--color-primary); }
+
+.qv__thumb.is-active {
+    border-color: var(--color-primary-dark);
+    box-shadow: 0 0 0 1px var(--color-primary-dark);
+}
+
+/* ------------------------------------------------------------------- info */
+
+/*
+   A scrolling body over a pinned footer: however many option groups the
+   product has, the stepper and the add button never leave the dialog.
+*/
+.qv__info {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    max-block-size: min(85vh, 46rem);
+    border-inline-start: 1px solid var(--color-border);
+    background: var(--color-bg);
+}
+
+.qv__desc {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--color-text-soft);
+    margin-block: 0.25rem 0.5rem;
+    max-block-size: 8.5rem;
+    overflow-y: auto;
+    padding-inline-end: 0.35rem;
+    scrollbar-width: thin;
+}
+
+.qv__desc p {
+    margin: 0 0 0.5rem;
+}
+
+.qv__desc p:last-child {
+    margin-bottom: 0;
+}
+
+.f-quick-view .product-specs {
+    display: none;
+}
+
+.qv__body {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.qv__body > * { margin-block: 0; }
+
+/*
+   Category on the start edge; wishlist, share, a hairline and then the
+   dialog's own close button on the end edge. The close button is the modal's
+   and is positioned absolutely onto this row (see .f-modal__header below), so
+   the row keeps room for it.
+*/
+.qv__tools {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-inline-end: 3rem;
+    min-block-size: 2.25rem;
+}
+
+.qv__tools::after {
+    content: "";
+    inline-size: 1px;
+    block-size: 1.25rem;
+    margin-inline-start: 0.35rem;
+    background: var(--color-border);
+}
+
+.qv__eyebrow {
+    margin-inline-end: auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    color: var(--color-text-faint);
+    text-decoration: none;
+}
+
+a.qv__eyebrow:hover { color: var(--color-primary); }
+
+.qv__tool { position: relative; display: block; }
+
+/* One shape for both, whether the button is the theme's own (share) or the
+   wishlist component's, which takes the class through `button-class`. */
+.qv__tool-btn {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.qv__tool-btn:hover { color: var(--color-primary); background: var(--color-surface); }
+
+.qv__tool-btn[aria-pressed="true"],
+.qv__tool .f-wishlist-btn.is-added { color: var(--color-danger); }
+
+/* The share row, parked as a popover under its trigger. The component still
+   renders its own list; this only decides when it is on screen. */
+.qv__share-sheet {
+    position: absolute;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    z-index: 3;
+    /* Without max-content the absolutely positioned sheet shrink-fits inside
+       its 2.25rem trigger and the networks wrap into a vertical strip. */
+    inline-size: max-content;
+    padding: 0.45rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -6px;
+    transition: opacity 0.2s ease, translate 0.2s ease, visibility 0.2s;
+}
+
+.qv__share.is-open .qv__share-sheet { opacity: 1; visibility: visible; translate: none; }
+
+.qv__share-sheet .f-social__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: 0.3rem;
+}
+
+.qv__share-sheet .f-social__link {
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--color-text-soft);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.qv__share-sheet .f-social__link:hover {
+    background: var(--color-primary-tint);
+    color: var(--color-primary-dark);
+}
+
+.qv__title {
+    font-size: 1.6rem;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--color-text);
+    text-wrap: balance;
+}
+
+.qv__title a { color: inherit; text-decoration: none; }
+.qv__title a:hover { color: var(--color-primary); }
+
+.qv__price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.qv__amount {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    font-variant-numeric: tabular-nums;
+}
+
+.qv__was {
+    font-size: 0.95rem;
+    color: var(--color-text-faint);
+    font-variant-numeric: tabular-nums;
+}
+
+.qv__was[hidden] { display: none; }
+
+.qv__rating {
+    display: inline-flex;
+    align-items: center;
+    inline-size: fit-content;
+    text-decoration: none;
+}
+
+/*
+   Stock Â· SKU Â· VAT on one quiet line. It carries the divider because it is
+   the one row that is always there, whichever of the rest a product has.
+*/
+.qv__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0;
+    padding-block-end: 1rem;
+    border-block-end: 1px solid var(--color-border);
+    font-size: 0.8rem;
+    color: var(--color-text-faint);
+}
+
+.qv__status > * + *::before {
+    content: "\00B7";
+    margin-inline: 0.5rem;
+    color: var(--color-text-faint);
+}
+
+.qv__status > [hidden] { display: none; }
+
+.qv__stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--color-success);
+}
+
+/* Always the line's first item, so its ::before is free for the dot. */
+.qv__stock::before {
+    content: "";
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.qv__stock--out { color: var(--color-danger); }
+
+.qv__options { display: block; }
+
+/* ----------------------------------------------------------------- footer */
+
+.qv__footer {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem 1.15rem;
+    border-block-start: 1px solid var(--color-border);
+    background: var(--color-bg);
+}
+
+/* The stepper is only ever as wide as its three cells; the button takes the
+   rest. */
+.qv__actions {
+    display: flex;
+    align-items: stretch;
+    gap: 0.75rem;
+}
+
+.qv__add { flex: 1 1 auto; min-inline-size: 0; }
+
+/* Skinned through its inner button only, so the component keeps every one of
+   its own states (busy, sold out, "choose options"). */
+.qv__add-btn {
+    inline-size: 100%;
+    min-block-size: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.qv__qty { flex: 0 0 auto; display: flex; align-items: stretch; }
+.qv__qty .f-qty { block-size: 100%; border-radius: var(--radius-sm); background: var(--color-bg); }
+.qv__qty .f-qty__step { inline-size: 2.6rem; block-size: 100%; color: var(--color-text); }
+/* One outlined box, no dividers between the cells Ã¢â‚¬â€ the reference's stepper. */
+.qv__qty .f-qty__input { inline-size: 2.25rem; block-size: 100%; border-inline: 0; font-weight: 600; }
+
+.qv__notify { display: block; }
+
+.qv__foot-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.8rem;
+}
+
+.qv__summary {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-text-faint);
+}
+
+.qv__details {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.qv__details:hover { color: var(--color-primary); }
+
+[dir="rtl"] .qv__arrow { scale: -1 1; }
+
+/* ---------------------------------------------------- loading and failure */
+
+/* Centred over the frame; the disc keeps it readable on any photograph. */
+.qv__spinner {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    margin: auto;
+    border: 3px solid var(--color-border);
+    border-block-start-color: var(--color-primary);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-bg) 80%, transparent);
+    animation: f-spin 0.7s linear infinite;
+}
+
+/* The skeleton's placeholder bars, in the same shimmer as the card skeletons. */
+.qv__bone {
+    display: block;
+    block-size: 0.9rem;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg,
+        color-mix(in srgb, var(--color-text) 7%, transparent) 25%,
+        color-mix(in srgb, var(--color-text) 13%, transparent) 37%,
+        color-mix(in srgb, var(--color-text) 7%, transparent) 63%);
+    background-size: 400% 100%;
+    animation: f-shimmer 1.4s ease infinite;
+}
+
+.qv__bone--fill { position: absolute; inset: 0; block-size: auto; border-radius: 0; }
+.qv__bone--thumb { flex: 0 0 auto; inline-size: 3.75rem; block-size: 3.75rem; }
+.qv__bone--eyebrow { inline-size: 30%; block-size: 0.75rem; }
+.qv__bone--title { inline-size: 80%; block-size: 1.5rem; }
+.qv__bone--price { inline-size: 35%; block-size: 1.6rem; margin-block-end: 0.5rem; }
+.qv__bone--line { inline-size: 100%; }
+.qv__bone--short { inline-size: 60%; }
+.qv__bone--qty { flex: 0 0 auto; inline-size: 7.5rem; block-size: 3rem; }
+.qv__bone--button { flex: 1 1 auto; block-size: 3rem; }
+
+.qv__failed {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: var(--color-text-soft);
+}
+
+/* desktop */
+
+/*
+   The close button joins the tools row: borderless, at the row's end edge,
+   past the hairline. Desktop only Ã¢â‚¬â€ on a phone it stays the disc on the
+   picture's corner.
+*/
+@media (min-width: 48.01rem) {
+    .f-quick-view > .f-modal__wrapper > .f-modal__body > .f-modal__header {
+        inset-block-start: 1.25rem;
+        inset-inline-end: 1.25rem;
+    }
+
+    .f-quick-view > .f-modal__wrapper > .f-modal__body > .f-modal__header > .f-modal__close,
+    .f-quick-view > .f-modal__wrapper > .f-modal__body > .f-modal__header > .f-modal__close:hover {
+        inline-size: 2.25rem;
+        block-size: 2.25rem;
+        border-color: transparent;
+        background: transparent;
+    }
+
+    .f-quick-view > .f-modal__wrapper > .f-modal__body > .f-modal__header > .f-modal__close { color: var(--color-text); }
+    .f-quick-view > .f-modal__wrapper > .f-modal__body > .f-modal__header > .f-modal__close:hover { color: var(--color-primary); }
+}
+
+/* phone */
+
+/*
+   One column, picture first, and the whole dialog scrolls as one â€” two
+   independently scrolling columns on a 380px screen is a trap. The desktop
+   additions that only cost height here (thumbs, the hairline in the tools
+   row) are dropped.
+*/
+@media (max-width: 48rem) {
+    .f-quick-view > .f-modal__wrapper > .f-modal__body { max-inline-size: 100%; }
+
+    .qv { grid-template-columns: minmax(0, 1fr); min-block-size: 0; }
+
+    .qv__media { padding: 0; gap: 0; }
+
+    .qv__frame { flex: none; min-block-size: 0; aspect-ratio: 1 / 1; max-block-size: 50vh; border-radius: 0; }
+
+    .qv__thumbs { display: none; }
+
+    .qv__info { max-block-size: none; border-inline-start: 0; }
+
+    .qv__body { overflow: visible; padding: 1.25rem 1.25rem 0.5rem; }
+
+    /* The close button is up on the picture at this width. */
+    .qv__tools { padding-inline-end: 0; }
+    .qv__tools::after { content: none; }
+
+    .qv__title { font-size: 1.1rem; }
+    .qv__amount { font-size: 1.25rem; }
+
+    .qv__footer { border-block-start: 0; padding: 0.5rem 1.25rem 1.25rem; }
+
+    /* Side by side at this width leaves the button too narrow to read. */
+    .qv__actions { flex-direction: column; }
+    .qv__qty { align-self: flex-start; }
+
+    /* Stacked, the row no longer lends the stepper the button's height. */
+    .qv__qty .f-qty__step,
+    .qv__qty .f-qty__input { block-size: 2.75rem; }
+}
+
+/* A shopper who asked for less motion gets the slide swapped, not faded. */
+@media (prefers-reduced-motion: reduce) {
+    .qv__slide { transition: none; }
+    .qv__bone { animation: none; }
+}
+
+/* ==========================================================================
+   RAWAA QUICK VIEW EYE BUTTON & MODAL PALETTE SKIN
+   ========================================================================== */
+
+/* Floating Circular Eye Button directly beneath Wishlist Heart on Product Cards */
+falak-product-card.f-card .f-card__quickview {
+    position: absolute;
+    inset-block-start: 4rem;
+    inset-inline-end: 1.2rem;
+    z-index: 6;
+    inline-size: 2.35rem;
+    block-size: 2.35rem;
+    border-radius: 50%;
+    border: 1px solid rgba(226, 212, 186, 0.85);
+    background: rgba(255, 255, 255, 0.96);
+    color: #5a4123;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(44, 34, 24, 0.12);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+falak-product-card.f-card .f-card__quickview:hover {
+    background: #fef7e7;
+    border-color: #ba9f6a;
+    color: #5a4123;
+    transform: scale(1.08);
+}
+
+@media (max-width: 520px) {
+    falak-product-card.f-card .f-card__quickview {
+        inset-block-start: 3.35rem;
+        inset-inline-end: 0.9rem;
+        inline-size: 2.1rem;
+        block-size: 2.1rem;
+    }
+}
+
+/* Rawaa Luxury Palette for <custom-falak-quick-view> Modal */
+custom-falak-quick-view {
+    display: block;
+}
+
+.f-quick-view > .f-modal__wrapper > .f-modal__body {
+    border-radius: 1.35rem;
+    border: 1px solid #e6dcc8;
+    background: #ffffff;
+    box-shadow: 0 28px 72px rgba(44, 34, 24, 0.26);
+}
+
+.f-quick-view .qv__frame,
+.f-quick-view .qv__slide {
+    background: #ffffff;
+}
+
+.f-quick-view .qv__frame {
+    border: 1px solid #efe7d8;
+    border-radius: 1rem;
+}
+
+.f-quick-view .qv__thumb {
+    border-color: #e6dcc8;
+    border-radius: 0.65rem;
+    background: #ffffff;
+}
+
+.f-quick-view .qv__thumb.is-active,
+.f-quick-view .qv__thumb:hover {
+    border-color: #ba9f6a;
+}
+
+.f-quick-view .qv__badge {
+    border-radius: 999px;
+    background: #fef7e7;
+    color: #5a4123;
+    border: 1px solid rgba(186, 159, 106, 0.35);
+    font-weight: 700;
+}
+
+.f-quick-view .qv__title {
+    color: #2c2218;
+    font-weight: 800;
+}
+
+.f-quick-view .qv__amount {
+    color: #9c824e;
+    font-weight: 800;
+}
+
+.f-quick-view .qv__compare {
+    color: #9a8f82;
+}
+
+.f-quick-view .qv__qty .f-qty {
+    border-radius: 0.65rem;
+    border-color: #e2d4ba;
+    background: #ffffff;
+}
+
+.f-quick-view .qv__add,
+.f-quick-view .qv__actions .f-add-product__button {
+    border-radius: 0.75rem;
+    background: #ba9f6a;
+    border: 1.5px solid #ba9f6a;
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(186, 159, 106, 0.28);
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.f-quick-view .qv__add:hover:not(:disabled),
+.f-quick-view .qv__actions .f-add-product__button:hover:not(:disabled) {
+    background: #9c824e;
+    border-color: #9c824e;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.f-quick-view .qv__details {
+    color: #5a4123;
+    font-weight: 700;
+}
+
+.f-quick-view .qv__details:hover {
+    color: #ba9f6a;
 }
