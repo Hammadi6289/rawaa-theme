@@ -7,7 +7,7 @@
     },
     "icon": "article-line",
     "preview": "images/sections/blog-articles.png",
-    "is_default": true,
+    "is_default": false,
     "default_sort": 120,
     "areas": [
         "home",

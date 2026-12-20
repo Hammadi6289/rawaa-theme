@@ -8,7 +8,7 @@
     "icon": "award-line",
     "preview": "images/sections/features.png",
     "is_default": true,
-    "default_sort": 90,
+    "default_sort": 60,
     "areas": [
         "home",
         "pages"

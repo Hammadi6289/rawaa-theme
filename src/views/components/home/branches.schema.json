@@ -7,7 +7,7 @@
     },
     "icon": "map-pin-line",
     "preview": "images/sections/store-branches.png",
-    "is_default": true,
+    "is_default": false,
     "default_sort": 125,
     "areas": [
         "home",

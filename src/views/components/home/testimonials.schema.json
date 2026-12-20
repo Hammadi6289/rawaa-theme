@@ -8,7 +8,7 @@
     "icon": "chat-quote-line",
     "preview": "images/sections/testimonials.png",
     "is_default": true,
-    "default_sort": 100,
+    "default_sort": 70,
     "areas": [
         "home",
         "pages"

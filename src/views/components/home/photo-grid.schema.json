@@ -8,7 +8,7 @@
     "icon": "grid-line",
     "preview": "images/sections/photo-grid.png",
     "is_default": true,
-    "default_sort": 30,
+    "default_sort": 40,
     "areas": [
         "home",
         "pages"

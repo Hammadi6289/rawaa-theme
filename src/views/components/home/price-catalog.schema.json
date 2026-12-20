@@ -7,7 +7,7 @@
     },
     "icon": "list-unordered",
     "preview": "images/sections/price-catalog.png",
-    "is_default": true,
+    "is_default": false,
     "default_sort": 50,
     "areas": [
         "home",

@@ -7,7 +7,7 @@
     },
     "icon": "bar-chart-2-line",
     "preview": "images/sections/store-stats.png",
-    "is_default": true,
+    "is_default": false,
     "default_sort": 130,
     "areas": [
         "home",

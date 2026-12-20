@@ -7,7 +7,7 @@
     },
     "icon": "image-line",
     "preview": "images/sections/banner.png",
-    "is_default": true,
+    "is_default": false,
     "default_sort": 70,
     "areas": [
         "home",

@@ -7,7 +7,7 @@
     },
     "icon": "layout-column-line",
     "preview": "images/sections/image-with-text.png",
-    "is_default": true,
+    "is_default": false,
     "default_sort": 80,
     "areas": [
         "home",

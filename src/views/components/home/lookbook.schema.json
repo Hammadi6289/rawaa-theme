@@ -7,7 +7,7 @@
     },
     "icon": "t-shirt-line",
     "preview": "images/sections/lookbook.png",
-    "is_default": true,
+    "is_default": false,
     "default_sort": 40,
     "areas": [
         "home",

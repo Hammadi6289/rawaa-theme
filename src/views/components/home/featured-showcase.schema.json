@@ -8,7 +8,7 @@
     "icon": "sparkling-line",
     "preview": "images/sections/featured-showcase.png",
     "is_default": true,
-    "default_sort": 60,
+    "default_sort": 50,
     "areas": [
         "home",
         "pages"

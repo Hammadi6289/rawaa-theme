@@ -7,7 +7,7 @@
     },
     "icon": "question-line",
     "preview": "images/sections/faq.png",
-    "is_default": true,
+    "is_default": false,
     "default_sort": 110,
     "areas": [
         "home",
