@@ -1165,6 +1165,8 @@ body.theme-rawaa {
     display: flex;
     align-items: center;
     gap: 1.15rem;
+    min-inline-size: 0;
+    overflow: hidden;
     text-decoration: none;
     color: var(--rawaa-ink);
     padding: 0.35rem;
@@ -1207,11 +1209,16 @@ body.theme-rawaa {
     display: flex;
     align-items: baseline;
     gap: 0.65rem;
+    min-inline-size: 0;
     margin-block-end: 0.35rem;
 }
 
 .rawaa-catalog__name {
     margin: 0;
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-size: 1.05rem;
     font-weight: 700;
     color: var(--rawaa-ink);
@@ -1219,12 +1226,13 @@ body.theme-rawaa {
 }
 
 .rawaa-catalog__leader {
-    flex: 1 1 auto;
+    flex: 1 0 1.25rem;
     border-block-end: 1.5px dotted rgba(78, 59, 40, 0.38);
-    min-inline-size: 1.5rem;
+    min-inline-size: 1.25rem;
 }
 
 .rawaa-catalog__price {
+    flex: 0 0 auto;
     font-size: 0.95rem;
     font-weight: 700;
     color: var(--rawaa-espresso);
@@ -1236,6 +1244,10 @@ body.theme-rawaa {
     font-size: 0.86rem;
     color: var(--rawaa-ink-soft);
     line-height: 1.5;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
 }
 
 /* --------------------------------------------------------------------------
@@ -3330,6 +3342,9 @@ falak-product-card.f-card .f-card__wishlist {
     z-index: 6;
     inline-size: 2.35rem;
     block-size: 2.35rem;
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: 0;
     flex: none;
     border-radius: 50%;
     border: 1px solid rgba(226, 212, 186, 0.8);
@@ -6009,11 +6024,14 @@ a.qv__eyebrow:hover { color: var(--color-primary); }
 /* Floating Circular Eye Button directly beneath Wishlist Heart on Product Cards */
 falak-product-card.f-card .f-card__quickview {
     position: absolute;
-    inset-block-start: 4rem;
+    inset-block-start: 4.15rem;
     inset-inline-end: 1.2rem;
     z-index: 6;
     inline-size: 2.35rem;
     block-size: 2.35rem;
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: 0;
     border-radius: 50%;
     border: 1px solid rgba(226, 212, 186, 0.85);
     background: rgba(255, 255, 255, 0.96);
@@ -6035,7 +6053,7 @@ falak-product-card.f-card .f-card__quickview:hover {
 
 @media (max-width: 520px) {
     falak-product-card.f-card .f-card__quickview {
-        inset-block-start: 3.35rem;
+        inset-block-start: 3.55rem;
         inset-inline-end: 0.9rem;
         inline-size: 2.1rem;
         block-size: 2.1rem;

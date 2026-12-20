@@ -2979,7 +2979,7 @@
 
             try {
                 return new Intl.DateTimeFormat(
-                    window.falak.lang.locale === 'ar' ? 'ar' : 'en-GB',
+                    'en-US',
                     { day: 'numeric', month: 'long', year: 'numeric' }
                 ).format(date);
             } catch (e) {
@@ -3278,7 +3278,7 @@
 
             try {
                 return new Intl.DateTimeFormat(
-                    window.falak.lang.locale === 'ar' ? 'ar' : 'en-GB',
+                    'en-US',
                     { day: 'numeric', month: 'long', year: 'numeric' }
                 ).format(parsed);
             } catch (e) {
@@ -3505,7 +3505,7 @@
 
             try {
                 return new Intl.DateTimeFormat(
-                    window.falak.lang.locale === 'ar' ? 'ar' : 'en-GB',
+                    'en-US',
                     { day: 'numeric', month: 'long', year: 'numeric' }
                 ).format(parsed);
             } catch (e) {

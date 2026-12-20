@@ -274,7 +274,7 @@
         var d = new Date(raw);
         if (isNaN(d.getTime())) return String(raw);
         try {
-            return d.toLocaleDateString(isAr ? 'ar-SA' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
         } catch (e) {
             return String(raw).slice(0, 10);
         }
