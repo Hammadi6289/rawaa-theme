@@ -792,6 +792,28 @@ body.theme-rawaa {
     inset-inline-start: auto;
 }
 
+/* Beside the arrow (1.5rem in, 42px wide) the slide text starts past it. */
+@media (min-width: 961px) {
+    .rawaa-hero:has(.rawaa-hero__arrow) .rawaa-hero__inner {
+        padding-inline-start: clamp(5.75rem, 7vw, 7rem);
+    }
+}
+
+/* Stacked layout: the arrows flank the round photo, never the text under it. */
+@media (max-width: 960px) {
+    .rawaa-hero .rawaa-hero__arrow {
+        inset-block-start: calc(2.25rem + min(82vw, 340px) / 2);
+    }
+
+    .rawaa-hero .rawaa-hero__arrow--prev {
+        inset-inline-start: 0.75rem;
+    }
+
+    .rawaa-hero .rawaa-hero__arrow--next {
+        inset-inline-end: 0.75rem;
+    }
+}
+
 [dir="rtl"] .rawaa-hero__chevron {
     transform: scaleX(-1);
 }
@@ -1339,8 +1361,9 @@ body.theme-rawaa {
 .rawaa-horizontal-cards .f-list__grid,
 .rawaa-horizontal-cards .f-products-list__grid,
 .rawaa-horizontal-cards .f-grid {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr; /* one column, every card as tall as the tallest */
     gap: 1.1rem;
 }
 
@@ -1372,6 +1395,13 @@ body.theme-rawaa {
     min-block-size: 205px;
     background: transparent;
     border-radius: 0;
+}
+
+/* Out of flow, so a tall photo cannot stretch its card. */
+.rawaa-horizontal-cards .f-card__media img {
+    position: absolute;
+    inset: 0;
+    padding: 0.65rem;
 }
 
 .rawaa-horizontal-cards .f-card__body {
@@ -1739,6 +1769,52 @@ body.theme-rawaa {
     display: contents;
 }
 
+/* The base track sizes its columns for a 1rem gap; this slider's is wider, which
+   pushed the last card past the edge. The block padding leaves room for the
+   cards' shadow and hover lift inside the scrolling track. */
+.rawaa-testimonials-slider .f-slider__track {
+    --rawaa-tcards: var(--f-slider-per-view, 3);
+    grid-auto-columns: calc((100% - (var(--rawaa-tcards) - 1) * var(--f-slider-gap, 1.25rem)) / var(--rawaa-tcards));
+    padding-block: 0.5rem 1.25rem;
+}
+
+/* Arrows get a gutter of their own on both sides of the cards. */
+@media (min-width: 768px) {
+    .rawaa-testimonials-slider .f-slider__viewport {
+        padding-inline: 3.25rem;
+    }
+
+    .rawaa-testimonials-slider.f-slider:not(.f-slider--controls-outer) .f-slider__arrow {
+        margin-inline: 0;
+    }
+}
+
+@media (max-width: 1023px) {
+    .rawaa-testimonials-slider .f-slider__track {
+        --rawaa-tcards: 2;
+    }
+}
+
+/* No room beside the cards on a phone: the arrows sit under them. */
+@media (max-width: 767px) {
+    .rawaa-testimonials-slider.f-slider:not(.f-slider--controls-outer) .f-slider__controls {
+        position: static;
+        transform: none;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+
+    .rawaa-testimonials-slider.f-slider:not(.f-slider--controls-outer) .f-slider__arrow {
+        margin-inline: 0;
+    }
+}
+
+@media (max-width: 479px) {
+    .rawaa-testimonials-slider .f-slider__track {
+        grid-auto-columns: 78%;
+    }
+}
+
 .rawaa-tcard {
     margin: 0;
     block-size: 100%;
@@ -1796,6 +1872,16 @@ body.theme-rawaa {
     font-size: 0.88rem;
     line-height: 1.7;
     color: var(--rawaa-ink-soft);
+}
+
+/* Live reviews have no length limit; one long one would stretch every card. */
+custom-falak-testimonials .rawaa-tcard__text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+    overflow: hidden;
+    overflow-wrap: anywhere;
 }
 
 .rawaa-tcard__foot {
@@ -2269,6 +2355,15 @@ falak-product-card {
     color: #ffffff;
 }
 
+/* Beside the other columns, the logo centres on their heading line: a fixed box,
+   raised by half its height, lines up tall, wide and padded logo files alike. */
+@media (min-width: 641px) {
+    .rawaa-footer__logo {
+        block-size: 68px;
+        margin-block: calc((1.3rem - 68px) / 2) 0.35rem;
+    }
+}
+
 .rawaa-footer__logo img {
     max-block-size: 68px;
     width: auto;
@@ -2395,6 +2490,18 @@ falak-product-card {
     --falak-btn-color: #ffffff;
     display: block;
     margin-block-end: 1.25rem;
+}
+
+/* The error carries its own light surface, so it reads on the brown footer, the
+   dark one and any colour the merchant picks. */
+.rawaa-footer__newsletter-form .f-newsletter__status.is-error {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.5rem;
+    background: #fff1f0;
+    color: var(--rawaa-sale);
+    font-weight: 600;
 }
 
 .rawaa-footer__social falak-social {
@@ -3183,6 +3290,11 @@ falak-product-card.f-card .f-card__media {
     background: transparent;
 }
 
+/* The whole photo, whatever its shape; the full-image and video cards still fill. */
+falak-product-card.f-card:not(.f-card--full-image) .f-card__media > img:not(.f-card__still) {
+    object-fit: contain;
+}
+
 falak-product-card.f-card .f-card__media img {
     transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -3420,6 +3532,10 @@ falak-product-card.f-card .f-card__wishlist[aria-pressed="true"]:hover {
 
 .rawaa-horizontal-cards falak-product-card.f-card .f-card__media {
     border-radius: 0;
+}
+
+.rawaa-horizontal-cards falak-product-card.f-card .f-card__actions {
+    padding-block-end: 1rem;
 }
 
 .rawaa-horizontal-cards falak-product-card.f-card .f-card__wishlist {
@@ -3717,7 +3833,7 @@ falak-product-card.f-card .f-card__wishlist[aria-pressed="true"]:hover {
     padding-block: 1.5rem 4rem;
 }
 
-.product-single falak-breadcrumb {
+.product-single falak-breadcrumb:has(.f-breadcrumb__list) {
     display: block;
     padding: 0.9rem 1.35rem;
     margin-block-end: 1.75rem;
@@ -5113,18 +5229,15 @@ falak-product-card.f-card .f-card__wishlist[aria-pressed="true"]:hover {
     padding-block: 1.5rem 4rem;
 }
 
-/* Breadcrumb band — exact match with Product Details page (hide when empty) */
-.product-listing falak-breadcrumb {
+/* Breadcrumb band — exact match with Product Details page. Only a rendered trail
+   gets the band; an empty one shows nothing. */
+.product-listing falak-breadcrumb:has(.f-breadcrumb__list) {
     display: block;
     padding: 0.9rem 1.35rem;
     margin-block-end: 1.5rem;
     border-radius: 0.85rem;
     background: rgba(186, 159, 106, 0.12);
     border: 1px solid rgba(186, 159, 106, 0.22);
-}
-
-.product-listing falak-breadcrumb:empty {
-    display: none;
 }
 
 .product-listing .page-head {
@@ -6599,5 +6712,429 @@ falak-placeholder.f-placeholder button.btn:hover {
     .account .f-orders__filter {
         inline-size: 100%;
         min-inline-size: 0;
+    }
+}
+
+/* ==========================================================================
+   RAWAA THANK YOU PAGE (pages/thank-you.twig)
+   A patterned brand band with the gold ribbon, the order number, the total and
+   the two buttons; bordered cards below, as on the cart page. The product list
+   and totals are drawn by <falak-order-summary compact>.
+   ========================================================================== */
+
+.container.thank-you {
+    gap: 1.5rem;
+    max-inline-size: var(--falak-container, 72rem);
+    padding-block: 1.5rem 4rem;
+}
+
+/* --- Band --- */
+
+.thank-you .thank-you__hero {
+    --ty-on: var(--color-on-primary, #ffffff);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 0 1.5rem 2.75rem;
+    border: 0;
+    border-radius: 1rem;
+    background-color: var(--color-primary, var(--rawaa-espresso));
+    background-image: var(--rawaa-pattern-dark);
+    background-size: 96px 96px;
+    color: var(--ty-on);
+    box-shadow: 0 10px 32px rgba(90, 65, 35, 0.12);
+}
+
+/* The homepage's hanging logo ribbon, carrying the tick. */
+.thank-you .thank-you__icon {
+    inline-size: 5.25rem;
+    block-size: 6.25rem;
+    margin: 0 0 1.35rem;
+    padding-block-end: 1.35rem;
+    border-radius: 0;
+    background-color: var(--rawaa-gold);
+    background-image: var(--rawaa-pattern-dark);
+    background-size: 60px 60px;
+    clip-path: polygon(0 0, 100% 0, 100% 74%, 50% 100%, 0 74%);
+    color: #ffffff;
+}
+
+.thank-you .thank-you__hero h1 {
+    font-size: clamp(1.6rem, 1.25rem + 1.5vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.4;
+    color: inherit;
+}
+
+.thank-you .thank-you__hero > p {
+    margin-block-start: 0.4rem;
+    max-inline-size: 100%;
+    line-height: 1.75;
+    color: color-mix(in srgb, var(--ty-on) 84%, transparent);
+}
+
+.thank-you .thank-you__hero > .thank-you__sent {
+    margin-block-start: 0.1rem;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+/* --- Order number and total: one cream slip, two halves --- */
+
+.thank-you .thank-you__order {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    inline-size: 100%;
+    max-inline-size: 38rem;
+    margin-block: 1.6rem 0;
+    border-radius: 0.95rem;
+    background: var(--rawaa-cream);
+    color: var(--rawaa-ink);
+    text-align: start;
+}
+
+.thank-you .thank-you__pill,
+.thank-you__sum {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    gap: 0.1rem 0.75rem;
+    min-inline-size: 0;
+    padding: 1rem 1.4rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+.thank-you__sum {
+    border-inline-start: 1.5px dotted rgba(78, 59, 40, 0.38);
+}
+
+.thank-you .thank-you__pill-label {
+    grid-column: 1;
+    font-size: 0.84rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--rawaa-ink-soft);
+}
+
+.thank-you__pill b,
+.thank-you .thank-you__total {
+    grid-column: 1;
+    justify-self: start;
+    min-inline-size: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* The number is always dir="ltr"; a wrapped one still lines up with its label. */
+[dir="rtl"] .thank-you__pill b {
+    text-align: right;
+}
+
+.thank-you .thank-you__copy {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border: 1px solid #e2d4ba;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--rawaa-espresso);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.thank-you .thank-you__copy:hover,
+.thank-you .thank-you__copy.is-copied {
+    border-color: var(--rawaa-espresso);
+    background: var(--rawaa-espresso);
+    color: #ffffff;
+}
+
+/* --- Buttons --- */
+
+.thank-you .thank-you__actions {
+    margin-block: 1.6rem 0;
+}
+
+.thank-you .thank-you__actions .btn {
+    min-block-size: 2.95rem;
+    margin: 0;
+    padding: 0.65rem 2rem;
+    border: 1.5px solid var(--ty-on);
+    border-radius: 999px;
+    font-weight: 700;
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.thank-you .thank-you__actions .btn--primary {
+    background: var(--ty-on);
+    color: var(--color-primary, var(--rawaa-espresso));
+}
+
+.thank-you .thank-you__actions .btn--outline {
+    border-color: color-mix(in srgb, var(--ty-on) 55%, transparent);
+    background: transparent;
+    color: var(--ty-on);
+}
+
+.thank-you .thank-you__actions .btn--outline:hover {
+    border-color: var(--ty-on);
+    background: var(--ty-on);
+    color: var(--color-primary, var(--rawaa-espresso));
+}
+
+.thank-you .thank-you__actions .btn:hover {
+    transform: translateY(-2px);
+}
+
+.thank-you__actions .btn:focus-visible {
+    outline: 2px solid var(--ty-on);
+    outline-offset: 3px;
+    border-radius: 999px;
+}
+
+/* --- Cards --- */
+
+.thank-you .thank-you__grid,
+.thank-you .thank-you__aside {
+    gap: 1.25rem;
+}
+
+.thank-you .thank-you__card {
+    gap: 1rem;
+    min-inline-size: 0;
+    padding: 1.5rem;
+    border: 1px solid #e2d4ba;
+    border-radius: 1rem;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(90, 65, 35, 0.04);
+}
+
+.thank-you .thank-you__card-title {
+    padding-block-end: 0.85rem;
+    border-block-end: 1px solid #efe7d8;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--rawaa-ink);
+}
+
+.thank-you .thank-you__card-text {
+    font-size: 0.93rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.thank-you .thank-you__card-text strong {
+    color: var(--rawaa-ink);
+}
+
+.thank-you .thank-you__facts {
+    gap: 0.35rem;
+}
+
+.thank-you .thank-you__facts > div {
+    border: 0;
+    font-size: 0.92rem;
+}
+
+.thank-you .thank-you__facts dd {
+    text-align: end;
+}
+
+/* --- Products: the price catalog's dotted leader between name and price --- */
+
+.thank-you__card .f-order[compact] .f-order__items,
+.thank-you__card .thank-you__items {
+    gap: 1.15rem;
+}
+
+.thank-you__card .f-order[compact] .f-order__item,
+.thank-you__card .thank-you__items li {
+    align-items: center;
+    gap: 1rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+.thank-you__card .f-order__item-image,
+.thank-you__card .thank-you__items img {
+    inline-size: 4.5rem;
+    block-size: 5.25rem;
+    border: 1px solid #ece4d5;
+    border-radius: 0.65rem;
+    background-color: transparent;
+}
+
+.thank-you__card .f-order__item-image--empty {
+    background-color: var(--rawaa-cream);
+}
+
+.thank-you__card .f-order[compact] .f-order__item-info,
+.thank-you__card .thank-you__item-name {
+    flex: 0 1 auto;
+}
+
+.thank-you__card .f-order__item-name,
+.thank-you__card .thank-you__item-name {
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--rawaa-ink);
+}
+
+.thank-you__card a.f-order__item-name:hover {
+    color: var(--rawaa-gold-deep);
+}
+
+.thank-you__card .f-order__item-total,
+.thank-you__card .thank-you__item-total {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.85rem;
+    font-weight: 800;
+    color: var(--rawaa-espresso);
+}
+
+.thank-you__card .f-order__item-total::before,
+.thank-you__card .thank-you__item-total::before {
+    content: "";
+    flex: 1 1 1.5rem;
+    border-block-end: 1.5px dotted rgba(78, 59, 40, 0.38);
+}
+
+/* --- Totals --- */
+
+.thank-you__card .f-order[compact] .f-order__totals {
+    gap: 0.65rem;
+    padding: 1.15rem 1.25rem;
+    border: 0;
+    border-radius: 0.85rem;
+    background: var(--rawaa-cream);
+}
+
+.thank-you__card .f-order__row--total {
+    margin-block-start: 0.35rem;
+    padding-block-start: 0.85rem;
+    border-block-start: 1px solid #e6dcc8;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+/* --- What happens next: numbered ribbons --- */
+
+.thank-you .thank-you__steps {
+    gap: 0.9rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: ty-step;
+    font-size: 0.93rem;
+}
+
+.thank-you__steps li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.8rem;
+    line-height: 1.7rem;
+    counter-increment: ty-step;
+}
+
+.thank-you__steps li::before {
+    content: counter(ty-step);
+    display: grid;
+    place-items: center;
+    inline-size: 1.7rem;
+    block-size: 2.1rem;
+    padding-block-end: 0.45rem;
+    background-color: var(--color-primary, var(--rawaa-espresso));
+    clip-path: polygon(0 0, 100% 0, 100% 74%, 50% 100%, 0 74%);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-on-primary, #ffffff);
+}
+
+@media (min-width: 820px) {
+    .thank-you .thank-you__grid {
+        grid-template-columns: minmax(0, 1fr) clamp(18rem, 30vw, 23rem);
+    }
+}
+
+@media (max-width: 640px) {
+    .container.thank-you {
+        gap: 1.15rem;
+        padding-block: 1rem 2.75rem;
+    }
+
+    .thank-you .thank-you__hero {
+        padding: 0 1rem 1.5rem;
+    }
+
+    .thank-you .thank-you__icon {
+        inline-size: 4.5rem;
+        block-size: 5.4rem;
+        margin-block-end: 1rem;
+    }
+
+    .thank-you .thank-you__order {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .thank-you .thank-you__pill,
+    .thank-you__sum {
+        padding: 0.9rem 1.1rem;
+    }
+
+    .thank-you__sum {
+        border-block-start: 1.5px dotted rgba(78, 59, 40, 0.38);
+        border-inline-start: 0;
+    }
+
+    .thank-you .thank-you__actions {
+        inline-size: 100%;
+    }
+
+    .thank-you .thank-you__actions .btn {
+        flex: 1 1 100%;
+    }
+
+    .thank-you .thank-you__card {
+        padding: 1.15rem;
+    }
+
+    /* No room for the leader: the price drops under the name. */
+    .thank-you__card .f-order[compact] .f-order__item {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 0.2rem 0.9rem;
+    }
+
+    .thank-you__card .f-order[compact] .f-order__item > :first-child {
+        grid-row: 1 / span 2;
+    }
+
+    .thank-you__card .f-order[compact] .f-order__item-info {
+        align-self: end;
+    }
+
+    .thank-you__card .f-order[compact] .f-order__item-total {
+        align-self: start;
+        justify-content: flex-start;
+    }
+
+    .thank-you__card .f-order__item-total::before,
+    .thank-you__card .thank-you__item-total::before {
+        content: none;
     }
 }

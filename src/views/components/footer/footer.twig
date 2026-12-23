@@ -116,7 +116,7 @@
             <div class="rawaa-footer__col rawaa-footer__col--subscribe" data-reveal="slide-up" style="--reveal-delay: 240ms;">
                 {% if theme.settings.get('footer_newsletter_enabled', true) %}
                     <div class="rawaa-footer__newsletter"
-                         data-falak-field="footer_newsletter_title" data-falak-label="{{ trans('footer.newsletter_short') }}" data-falak-bind="none">
+                         data-falak-field="footer_newsletter_enabled" data-falak-label="{{ trans('footer.newsletter_short') }}" data-falak-bind="none">
                         <falak-newsletter class="rawaa-footer__newsletter-form"></falak-newsletter>
                     </div>
                 {% endif %}
@@ -139,8 +139,7 @@
     {# ------------------------------------------------ Bottom Compliance & Copyright Bar #}
     <div class="rawaa-footer__bottom">
         <div class="container rawaa-footer__bottom-inner">
-            <div class="rawaa-footer__badges"
-                 data-falak-field="footer_commercial_registry" data-falak-label="{{ trans('footer.compliance') }}" data-falak-bind="none">
+            <div class="rawaa-footer__badges">
                 <falak-trust-badges dark></falak-trust-badges>
                 <falak-payments hide-title></falak-payments>
             </div>

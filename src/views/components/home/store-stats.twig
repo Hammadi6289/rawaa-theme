@@ -61,9 +61,9 @@
                             <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                         {% endif %}
                     </span>
-                    <strong class="rawaa-stat__val" dir="ltr"{% if count_up %} data-count-up="{{ item.value }}"{% endif %}>{{ item.value }}</strong>
+                    <strong class="rawaa-stat__val" data-falak-part="value" dir="ltr"{% if count_up %} data-count-up="{{ item.value }}"{% endif %}>{{ item.value }}</strong>
                     {% if item.label|default('') %}
-                        <span class="rawaa-stat__label">{{ item.label }}</span>
+                        <span class="rawaa-stat__label" data-falak-part="label">{{ item.label }}</span>
                     {% endif %}
                 </div>
             {% endfor %}

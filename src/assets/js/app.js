@@ -3648,11 +3648,12 @@
 /*
  * <custom-falak-testimonials> — the testimonials block's "real reviews" source.
  *
- * Reads GET /api/storefront/reviews, the store-wide endpoint that already
- * existed. It owns the enable_reviews switch and the per-review review_visible
- * opt-in, so neither is restated here: a store with reviews turned off gets an
- * empty list and this element hides the whole section rather than printing
- * "no reviews yet" on a shop's home page.
+ * Reads GET /api/storefront/reviews, the store-wide endpoint, first. That feed
+ * only carries reviews the merchant marked visible (review_visible), so a store
+ * whose customers reviewed its products can still get an empty list; the
+ * approved product reviews, the same ones the product pages show, fill in then.
+ * With no review from either, this element hides the whole section rather than
+ * printing "no reviews yet" on a shop's home page.
  *
  * It builds the SAME .testimonial-card figures the block's manual branch
  * writes in Twig, so a quote looks identical whichever source it came from —
@@ -3713,19 +3714,69 @@
                 ).join('')
                 + '</div>';
 
+            this.reviews = await this.storeReviews(falak, limit);
+            if (!this.reviews.length) this.reviews = await this.productReviews(falak, limit);
+
+            this.render();
+        }
+
+        /* One shape for both feeds, whose columns are named differently. */
+        normalise(row) {
+            const user = row.user || row.customer || {};
+            return {
+                name: row.customer_name || user.name || row.name || '',
+                text: String(row.review_comment || row.review_text || row.comment || '').trim(),
+                rating: Math.max(0, Math.min(5, Math.round(Number(row.review_rating || row.rating) || 0))),
+            };
+        }
+
+        rows(response) {
+            const list = (response && (response.reviews || response.data)) || [];
+            const rows = Array.isArray(list) ? list : (Array.isArray(list.data) ? list.data : []);
+            return rows.map((row) => this.normalise(row)).filter((row) => row.text || row.rating);
+        }
+
+        async storeReviews(falak, limit) {
             try {
                 const response = await falak.api.withoutNotifier(() => falak.api.request('reviews', {
                     params: { per_page: limit },
                 }));
-
-                this.reviews = (response && (response.reviews || response.data)) || [];
-                if (!Array.isArray(this.reviews)) this.reviews = [];
+                return this.rows(response).slice(0, limit);
             } catch (e) {
-                if (falak.logger) falak.logger.warn('custom-falak-testimonials: fetch failed', e);
-                this.reviews = [];
+                if (falak.logger) falak.logger.warn('custom-falak-testimonials: store reviews failed', e);
+                return [];
             }
+        }
 
-            this.render();
+        async productReviews(falak, limit) {
+            try {
+                return await falak.api.withoutNotifier(async () => {
+                    const listing = await falak.product.fetch({ limit: 24, sort: 'top_rated' });
+                    /* Skip products known to have no reviews; one whose row says
+                       nothing about reviews still gets asked. */
+                    const products = ((listing && listing.products) || [])
+                        .filter((p) => (p.reviews_count === undefined && p.reviews_avg_rating === undefined)
+                            || Number(p.reviews_count) > 0 || Number(p.reviews_avg_rating) > 0)
+                        .slice(0, 6);
+                    const lists = await Promise.all(products.map((p) =>
+                        falak.api.request('products/' + encodeURIComponent(p.id) + '/reviews', {
+                            params: { per_page: limit },
+                        }).then((response) => this.rows(response).filter((row) => row.text), () => [])));
+
+                    /* One from each product in turn, so a single best seller
+                       does not fill the whole slider. */
+                    const picked = [];
+                    for (let i = 0; picked.length < limit && lists.some((list) => i < list.length); i++) {
+                        lists.forEach((list) => {
+                            if (i < list.length && picked.length < limit) picked.push(list[i]);
+                        });
+                    }
+                    return picked;
+                });
+            } catch (e) {
+                if (falak.logger) falak.logger.warn('custom-falak-testimonials: product reviews failed', e);
+                return [];
+            }
         }
 
         render() {
@@ -3743,9 +3794,9 @@
             }
 
             const cardsHtml = this.reviews.map((row) => {
-                const name = row.customer_name || (falak.lang && falak.lang.get ? falak.lang.get('product.anonymous') : (isAr ? 'عميل' : 'Customer'));
-                const text = row.review_comment || row.comment || '';
-                const rating = Math.min(5, Math.round(Number(row.review_rating || row.rating) || 0));
+                const name = row.name || (falak.lang && falak.lang.get ? falak.lang.get('product.anonymous') : (isAr ? 'عميل' : 'Customer'));
+                const text = row.text;
+                const rating = row.rating;
                 const initial = String(name).trim().charAt(0).toUpperCase() || '?';
 
                 let starsHtml = '';

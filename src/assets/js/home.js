@@ -323,9 +323,9 @@
                                 (dateStr ? '<span>' + dateStr + '</span>' : '') +
                                 (author ? '<span class="rawaa-blog-card__author"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg><span>' + author + '</span></span>' : '') +
                             '</div>' +
-                            '<h3 class="rawaa-blog-card__title"><a href="' + url + '">' + title + '</a></h3>' +
+                            '<h3 class="rawaa-blog-card__title" data-falak-part="article_title"><a href="' + url + '">' + title + '</a></h3>' +
                             (excerpt ? '<p class="rawaa-blog-card__excerpt">' + excerpt + '</p>' : '') +
-                            '<a class="rawaa-blog-card__more" href="' + url + '">' + esc(readMore) + '</a>' +
+                            '<a class="rawaa-blog-card__more" data-falak-part="read_more" href="' + url + '">' + esc(readMore) + '</a>' +
                             (tag ? '<div class="rawaa-blog-card__tag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/></svg><span>' + tag + '</span></div>' : '') +
                         '</div>' +
                     '</article>';

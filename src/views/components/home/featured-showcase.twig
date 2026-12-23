@@ -32,8 +32,11 @@
 {% elseif b_type == 'none' %}
     {% set banner_url = null %}
 {% endif %}
-{% set source = component.source|default('featured') %}
+{% set source = component.source|default('latest') %}
 {% if source is iterable %}{% set source = source|first %}{% endif %}
+{# The list component orders by `sort`; 'latest' is the endpoint's own order, so it sends none.
+   The API has no "featured" order, so it maps to top rated, as the Products Catalog block does. #}
+{% set sort = {bestsellers: 'best_selling', featured: 'top_rated', sale: 'on_offer'}[source] ?? '' %}
 {% set limit = component.limit|default('6') %}
 {% if limit is iterable %}{% set limit = limit|first %}{% endif %}
 
@@ -78,7 +81,8 @@
             <div class="rawaa-featured__products" data-reveal="slide-up" style="--reveal-delay: 140ms;">
                 <falak-products-list
                     class="rawaa-horizontal-cards"
-                    source="{{ source }}"
+                    source="home.featured-showcase"
+                    {% if sort %}sort="{{ sort }}"{% endif %}
                     {% if component.category|default(null) %}category-id="{{ component.category }}"{% endif %}
                     limit="{{ limit }}"
                     columns="1"

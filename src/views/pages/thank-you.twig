@@ -2,6 +2,10 @@
     Post-checkout confirmation.
     | Variable | Type   | Description                                                                 |
     | order    | ?array | number, total, payment_method, payment_method_name, payment_status, address, items[], url |
+
+    A brand-coloured band with the gold ribbon says the order went through and
+    carries its number, its total and the two buttons; the cards below hold the
+    details. Styles: "RAWAA THANK YOU PAGE" in rawaa.css.
 #}
 {% extends "layouts.master" %}
 
@@ -10,13 +14,18 @@
 {% block content %}
     <div class="container thank-you">
         <section class="thank-you__hero">
-            <div class="thank-you__icon" aria-hidden="true">✓</div>
+            <div class="thank-you__icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            </div>
             <h1>{{ trans('thank_you.title') }}</h1>
             <p>{{ trans('thank_you.message') }}</p>
 
             {% if order|default(null) %}
-                <p class="thank-you__order">
-                    <span class="thank-you__pill">
+                {% if order.address.email|default(null) %}
+                    <p class="thank-you__sent">{{ trans('thank_you.confirmation_sent', {email: order.address.email}) }}</p>
+                {% endif %}
+                <div class="thank-you__order">
+                    <div class="thank-you__pill">
                         <span class="thank-you__pill-label">{{ trans('account.order') }}</span>
                         <b dir="ltr">#{{ order.number }}</b>
                         <button type="button" class="thank-you__copy" data-copy="{{ order.number }}"
@@ -25,13 +34,20 @@
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                             <span class="thank-you__copied">{{ trans('thank_you.copied') }}</span>
                         </button>
-                    </span>
-                    <span class="thank-you__total">{{ order.display_total is defined and order.display_total is not null ? falak_currency(order.display_total, order.display_currency, false) : falak_currency(order.total|default(0)) }}</span>
-                </p>
-                {% if order.address.email|default(null) %}
-                    <p class="thank-you__sent">{{ trans('thank_you.confirmation_sent', {email: order.address.email}) }}</p>
-                {% endif %}
+                    </div>
+                    <div class="thank-you__sum">
+                        <span class="thank-you__pill-label">{{ trans('cart.total') }}</span>
+                        <span class="thank-you__total">{{ order.display_total is defined and order.display_total is not null ? falak_currency(order.display_total, order.display_currency, false) : falak_currency(order.total|default(0)) }}</span>
+                    </div>
+                </div>
             {% endif %}
+
+            <div class="thank-you__actions">
+                {% if order|default(null) and order.url|default(null) %}
+                    <a class="btn btn--primary" href="{{ order.url }}">{{ trans('thank_you.view_order') }}</a>
+                {% endif %}
+                <a class="btn btn--outline" href="{{ store.url }}">{{ trans('checkout.continue_shopping') }}</a>
+            </div>
         </section>
 
         {% if order|default(null) %}
@@ -111,12 +127,5 @@
                 </aside>
             </div>
         {% endif %}
-
-        <div class="thank-you__actions">
-            {% if order|default(null) and order.url|default(null) %}
-                <a class="btn btn--primary" href="{{ order.url }}">{{ trans('thank_you.view_order') }}</a>
-            {% endif %}
-            <a class="btn btn--outline" href="{{ store.url }}">{{ trans('checkout.continue_shopping') }}</a>
-        </div>
     </div>
 {% endblock %}
