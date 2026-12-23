@@ -53,7 +53,7 @@
             {% set own_urls = menus.footer_menu|default([])|length > 0
                 ? menus.footer_menu|map(i => i.url)|join('|')
                 : footer_links|map(i => i.url|default(i['footer_links.url']))|join('|') %}
-            {% set show_contact = ('|' ~ contact_url ~ '|') not in ('|' ~ own_urls ~ '|') %}
+            {% set show_contact = ('|' ~ contact_url ~ '|') not in ('|' ~ own_urls ~ '|') and '|contact-us|' not in ('|' ~ own_urls ~ '|') %}
 
             <nav class="rawaa-footer__col" aria-labelledby="rawaa-footer-links" data-reveal="slide-up" style="--reveal-delay: 140ms;"
                  data-falak-field="{{ menus.footer_menu|default([])|length > 0 ? 'footer_links_menu' : 'footer_links' }}"
@@ -70,6 +70,13 @@
                             {% set item_label = item.label|default(item['footer_links.label']) %}
                             {% if item_label is iterable %}
                                 {% set item_label = item_label[user.language.code|default('ar')]|default(item_label.ar)|default(item_label.en) %}
+                            {% endif %}
+                            {# An address typed without its slash ("blogs") only works from the home page:
+                               on /product/… it would open /product/blogs. #}
+                            {% if item_url starts with 'www.' %}
+                                {% set item_url = 'https://' ~ item_url %}
+                            {% elseif item_url and ':' not in item_url and not (item_url starts with '/' or item_url starts with '#' or item_url starts with '?') %}
+                                {% set item_url = '/' ~ item_url %}
                             {% endif %}
                             {% if item_url and item_label %}
                                 <li><a href="{{ item_url }}">{{ item_label }}</a></li>

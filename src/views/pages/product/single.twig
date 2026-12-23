@@ -363,7 +363,9 @@
             <falak-products-slider
                 block-title="{{ trans('product.related') }}"
                 source="latest"
-                limit="8"
+                limit="9"
+                data-exclude-product="{{ product.id }}"
+                data-max-cards="8"
                 slides-per-view="4"
                 show-controls
                 static-when-single

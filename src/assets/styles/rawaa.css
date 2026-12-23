@@ -7138,3 +7138,232 @@ falak-placeholder.f-placeholder button.btn:hover {
         content: none;
     }
 }
+
+/* ==========================================================================
+   QA PASS: SMALL FIXES ACROSS THE STORE
+   ========================================================================== */
+
+/* The SDK's screen-reader labels. Nothing defined this class, so its words
+   were printed on the page. */
+.sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* The number or address itself, not the word "Phone". The narrow top bar has
+   no room for them and keeps the words. */
+.rawaa-footer__contact-sdk .f-contact-links__chip,
+.rawaa-topbar__contact .f-contact-links__chip {
+    opacity: 1;
+}
+
+.rawaa-footer__contact-sdk .f-contact-links__chip::after {
+    content: attr(title);
+    unicode-bidi: plaintext;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 961px) {
+    .rawaa-topbar__contact .f-contact-links__chip::after {
+        content: attr(title);
+        unicode-bidi: plaintext;
+    }
+}
+
+@media (max-width: 960px) {
+    .rawaa-topbar__contact .sr-only {
+        position: static;
+        inline-size: auto;
+        block-size: auto;
+        margin: 0;
+        clip-path: none;
+    }
+}
+
+/* Buttons inside the sections use the store's font, not the browser's. */
+.rawaa-lookbook__add-all,
+.rawaa-branches__tab {
+    font-family: inherit;
+}
+
+/* "View all" under the product grid: white on the brand colour. */
+.products-slider__all > .rawaa-btn--espresso {
+    padding: 0.7rem 2rem;
+    color: #ffffff;
+}
+
+/* Gold copy on a white or beige ground, dark enough to read. */
+.rawaa-section-head__subtitle:not(.rawaa-section-head__subtitle--muted),
+.block--categories .block__subtitle,
+.rawaa-feature-card__text {
+    color: #86683a;
+}
+
+.rawaa-catalog-block .rawaa-section-head__subtitle:not(.rawaa-section-head__subtitle--muted) {
+    color: #654c26;
+}
+
+/* The square banner kept its 420px height and grew wider than the phone. */
+@media (max-width: 960px) {
+    .rawaa-featured__banner {
+        aspect-ratio: auto;
+        block-size: 420px;
+    }
+}
+
+/* A bookable service picks its time in the wizard: no quantity, no buy-now. */
+.product-single .buy-box__qty-row:has(falak-quantity-input[hidden]),
+.product-single .buy-box__cta-row falak-quick-buy[hidden] {
+    display: none;
+}
+
+.product-single .buy-box__cta-row:has(falak-quick-buy[hidden]) falak-add-product-button {
+    grid-column: 1 / -1;
+}
+
+/* The red hint beside the option name already says it; the line under the
+   options stays for screen readers only. */
+.f-options:has(.f-options__group--invalid .f-options__hint) .f-options__error:not([hidden]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* The WhatsApp label sat on top of the cart, buy and total rows. On phones and
+   on the buying pages only the icon stays; the label comes back on hover. */
+#falak-whatsapp-button .falak-whatsapp__label {
+    transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+body:has(.product-single, .cart-page, .checkout-page, .thank-you) #falak-whatsapp-button:not(:hover, :focus-visible) {
+    pointer-events: none;
+}
+
+body:has(.product-single, .cart-page, .checkout-page, .thank-you) #falak-whatsapp-button:not(:hover, :focus-visible) .falak-whatsapp__label {
+    opacity: 0;
+    visibility: hidden;
+}
+
+body:has(.product-single, .cart-page, .checkout-page, .thank-you) #falak-whatsapp-button .falak-whatsapp__key {
+    pointer-events: auto;
+}
+
+@media (max-width: 767.98px) {
+    #falak-whatsapp-button .falak-whatsapp__label {
+        display: none;
+    }
+}
+
+/* A long announcement wraps instead of running under the close button. */
+@media (max-width: 640px) {
+    falak-announcement:not(.f-announce--scroll) .f-announce__text {
+        min-inline-size: 0;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.5;
+    }
+}
+
+/* Orders: search and status filter share one row when there is room. */
+@media (min-width: 768px) {
+    .account .f-orders__toolbar .f-orders__search {
+        flex: 1 1 0;
+        inline-size: auto;
+    }
+
+    .account .f-orders__toolbar .f-orders__filter {
+        flex: 0 0 14rem;
+        inline-size: 14rem;
+    }
+}
+
+.product-single__discount-inline[hidden] {
+    display: none;
+}
+
+/* Footer: the contact column fits a full email address, and in the
+   three-column layout the newsletter takes the two cells left beside it. */
+@media (min-width: 1181px) {
+    .rawaa-footer__grid {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.7fr) minmax(0, 0.8fr) minmax(max-content, 1fr) minmax(0, 1.3fr);
+        gap: 2rem;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1180px) {
+    .rawaa-footer__col--subscribe {
+        grid-column: span 2;
+    }
+}
+
+/* Categories bar "More": a row per category, its sub-categories folded under
+   an arrow. Two classes on the lists, because `.cat-bar ul` lays out the strip
+   itself and would turn them into more rows of chips. */
+.cat-bar__dropdown-group[hidden] {
+    display: none;
+}
+
+.cat-bar__dropdown-row {
+    display: flex;
+    align-items: center;
+}
+
+.cat-bar__dropdown-row .cat-bar__dropdown-item {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+
+.cat-bar__dropdown-toggle {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--rawaa-ink);
+    cursor: pointer;
+}
+
+.cat-bar__dropdown-toggle:hover {
+    background: var(--rawaa-cream);
+    color: var(--rawaa-espresso);
+}
+
+.cat-bar__dropdown-group.is-expanded .cat-bar__dropdown-toggle .cat-bar__caret {
+    transform: rotate(180deg);
+}
+
+.cat-bar .cat-bar__dropdown-kids {
+    display: block;
+    margin: 0;
+    padding: 0;
+    padding-inline-start: 0.85rem;
+    overflow: visible;
+}
+
+.cat-bar .cat-bar__dropdown-group:not(.is-expanded) .cat-bar__dropdown-kids {
+    display: none;
+}
+
+.cat-bar .cat-bar__dropdown-kids a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    white-space: normal;
+}

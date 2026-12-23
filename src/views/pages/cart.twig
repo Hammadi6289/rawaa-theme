@@ -25,7 +25,7 @@
         <header class="page-head">
             <h1>{{ trans('cart.title') }}</h1>
             {% if cart_items|length > 0 %}
-                <p class="page-head__meta">{{ trans('cart.items_count', {count: cart_items|length}) }}</p>
+                <p class="page-head__meta">{{ cart_items|length == 1 ? trans('cart.item_one') : trans('cart.items_count', {count: cart_items|length}) }}</p>
             {% endif %}
         </header>
 
@@ -148,9 +148,21 @@
                        the server redraws the totals. #}
                     <falak-cart-coupons class="cart-coupon"></falak-cart-coupons>
 
+                    {# cart_total.subtotal already has the product discounts taken off. The row
+                       under it subtracts them again, so show the price before them, like the
+                       checkout. #}
+                    {% set shown_subtotal = cart_total.subtotal %}
+                    {% if cart_total.product_discount > 0 %}
+                        {% set gross = 0 %}
+                        {% for item in cart_items %}
+                            {% set gross = gross + (item.old_amount ? item.old_amount : item.unit_amount) * item.quantity %}
+                        {% endfor %}
+                        {% set gap = gross - cart_total.product_discount - cart_total.subtotal %}
+                        {% if gap < 0.02 and gap > -0.02 %}{% set shown_subtotal = gross %}{% endif %}
+                    {% endif %}
                     <div class="cart-summary__row">
                         <span>{{ trans('cart.subtotal') }}</span>
-                        <span>{{ falak_currency(cart_total.subtotal) }}</span>
+                        <span>{{ falak_currency(shown_subtotal) }}</span>
                     </div>
                     {% if cart_total.product_discount > 0 %}
                         <div class="cart-summary__row cart-summary__row--discount">

@@ -127,6 +127,13 @@
                    (`has_blog`) — until then the page it opens is empty. #}
                 {% for link in starter_links %}
                     {% set u = link.url|default('/') %}
+                    {# An address typed without its slash ("blogs") only works from the home page:
+                       on /product/… it would open /product/blogs. #}
+                    {% if u starts with 'www.' %}
+                        {% set u = 'https://' ~ u %}
+                    {% elseif u and ':' not in u and not (u starts with '/' or u starts with '#' or u starts with '?') %}
+                        {% set u = '/' ~ u %}
+                    {% endif %}
                     {% if (link.visible is not defined or link.visible) and (has_blog or '/blogs' not in u) %}
                         {% set icon = 'link' %}
                         {% if u == '/' or u|trim('/') == store_root %}{% set icon = 'home' %}

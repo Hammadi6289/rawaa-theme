@@ -125,24 +125,40 @@
                             </li>
                         {% endfor %}
 
-                        {% if overflow_count > 0 %}
-                            <li class="cat-bar__more" data-cat-more>
-                                <button type="button" class="cat-bar__more-btn" data-cat-more-btn aria-expanded="false" aria-haspopup="true">
+                        {# "More" holds every category; the ones already in the strip
+                           are hidden here. app.js moves further ones over when the
+                           strip is too narrow for the set limit. #}
+                        {% if total_cats > 1 %}
+                            <li class="cat-bar__more" data-cat-more{{ overflow_count > 0 ? '' : ' hidden' }}>
+                                <button type="button" class="cat-bar__more-btn" data-cat-more-btn aria-expanded="false" aria-controls="cat-bar-more">
                                     <span class="cat-bar__more-label">
                                         <span class="cat-bar__more-text">{{ trans('common.more') }}</span>
-                                        <span class="cat-bar__more-count">{{ overflow_count }}</span>
+                                        <span class="cat-bar__more-count" data-cat-more-count>{{ overflow_count }}</span>
                                     </span>
                                     <svg class="cat-bar__more-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </button>
-                                <div class="cat-bar__dropdown" data-cat-dropdown role="menu">
+                                <div class="cat-bar__dropdown" id="cat-bar-more" data-cat-dropdown>
                                     {% for item in menus.categories_menu %}
-                                        {% if loop.index > desktop_cat_limit %}
-                                            <a class="cat-bar__dropdown-item" href="{{ item.url }}"{{ item.is_new_tab ? ' target="_blank" rel="noopener"' : '' }} role="menuitem">
-                                                {{ item.title }}
-                                            </a>
-                                        {% endif %}
+                                        {% set kids = item.children|default([]) %}
+                                        <div class="cat-bar__dropdown-group" data-cat-dropdown-group{{ loop.index > desktop_cat_limit ? '' : ' hidden' }}>
+                                            <div class="cat-bar__dropdown-row">
+                                                <a class="cat-bar__dropdown-item" href="{{ item.url }}"{{ item.is_new_tab ? ' target="_blank" rel="noopener"' : '' }}>
+                                                    {{ item.title }}
+                                                </a>
+                                                {% if kids|length > 0 %}
+                                                    <button type="button" class="cat-bar__dropdown-toggle" data-cat-dropdown-toggle aria-expanded="false" aria-controls="cat-bar-more-{{ loop.index }}" aria-label="{{ item.title }}">
+                                                        <svg class="cat-bar__caret" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                                                    </button>
+                                                {% endif %}
+                                            </div>
+                                            {% if kids|length > 0 %}
+                                                <ul class="cat-bar__dropdown-kids" id="cat-bar-more-{{ loop.index }}">
+                                                    {% include 'components.header.cat-tree' with { items: kids, li_class: 'has-children', ul_class: 'cat-bar__nested' } %}
+                                                </ul>
+                                            {% endif %}
+                                        </div>
                                     {% endfor %}
                                 </div>
                             </li>

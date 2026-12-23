@@ -12,13 +12,18 @@
 {% block title %}{{ trans('thank_you.title') }} — {{ store.name }}{% endblock %}
 
 {% block content %}
+    {# A booking, a download, a voucher: nothing is shipped, so no courier and no
+       tracking number. `default(true)` would turn the server's false into true. #}
+    {% set order = order|default(null) %}
+    {% set ships = not order or order.requires_shipping is not defined or order.requires_shipping is null or order.requires_shipping %}
+    {% set pays_on_site = not ships and order.payment_method|default('') == 'cash_on_delivery' %}
     <div class="container thank-you">
         <section class="thank-you__hero">
             <div class="thank-you__icon" aria-hidden="true">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
             </div>
             <h1>{{ trans('thank_you.title') }}</h1>
-            <p>{{ trans('thank_you.message') }}</p>
+            <p>{{ trans(ships ? 'thank_you.message' : 'thank_you.message_service') }}</p>
 
             {% if order|default(null) %}
                 {% if order.address.email|default(null) %}
@@ -75,7 +80,7 @@
                     {% set address = order.address|default(null) %}
                     {% if address and (address.name|default(null) or address.address|default(null)) %}
                         <section class="thank-you__card">
-                            <h2 class="thank-you__card-title">{{ trans('checkout.deliver_to') }}</h2>
+                            <h2 class="thank-you__card-title">{{ trans(ships ? 'checkout.deliver_to' : 'thank_you.your_details') }}</h2>
                             <p class="thank-you__card-text">
                                 {% if address.name|default(null) %}<strong>{{ address.name }}</strong><br>{% endif %}
                                 {% if address.address|default(null) %}{{ address.address }}{% if address.district|default(null) %}, {{ address.district }}{% endif %}<br>{% endif %}
@@ -93,7 +98,7 @@
                         <dl class="thank-you__facts">
                             <div>
                                 <dt>{{ trans('account.payment_method_label') }}</dt>
-                                <dd>{{ order.payment_method_name|default(null) ?: (methodLabel != methodKey ? methodLabel : order.payment_method|default('')|upper) }}</dd>
+                                <dd>{{ pays_on_site ? trans('thank_you.pay_on_site') : order.payment_method_name|default(null) ?: (methodLabel != methodKey ? methodLabel : order.payment_method|default('')|upper) }}</dd>
                             </div>
                             <div>
                                 <dt>{{ trans('checkout.payment_status') }}</dt>
@@ -114,13 +119,12 @@
                     <section class="thank-you__card">
                         <h2 class="thank-you__card-title">{{ trans('thank_you.what_next') }}</h2>
                         <ol class="thank-you__steps">
-                            <li>{{ trans('thank_you.next_processing') }}</li>
-                            {# A download, a voucher, a service: nothing is shipped, so nothing is promised. #}
-                            {% if order.requires_shipping|default(true) %}
+                            <li>{{ trans(ships ? 'thank_you.next_processing' : 'thank_you.next_service') }}</li>
+                            {% if ships %}
                                 <li>{{ trans('thank_you.next_shipping') }}</li>
                             {% endif %}
                             {% if order.payment_method == 'cash_on_delivery' %}
-                                <li>{{ trans('thank_you.next_cod') }}</li>
+                                <li>{{ trans(ships ? 'thank_you.next_cod' : 'thank_you.next_pay_on_site') }}</li>
                             {% endif %}
                         </ol>
                     </section>

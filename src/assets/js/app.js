@@ -878,6 +878,41 @@
     // attribute at click time and would otherwise head itself with the
     // product's base price next to the variant's line total.
 
+    // The buy box repeats the price, and both places carry a discount percent:
+    // all of it follows the variant, or goes back to the product's own.
+    var buyBoxBase = null;
+
+    function showBuyBoxPrice(payload) {
+        var values = document.querySelector('.product-single .buy-box__price-values');
+        if (!values) return;
+
+        var inline = document.querySelector('.product-single__discount-inline');
+        if (buyBoxBase === null) buyBoxBase = { html: values.innerHTML, pct: inline ? inline.textContent : '' };
+
+        if (payload.price === null || payload.price === undefined) {
+            values.innerHTML = buyBoxBase.html;
+            if (inline) {
+                inline.textContent = buyBoxBase.pct;
+                inline.hidden = false;
+            }
+            return;
+        }
+
+        var now = Number(payload.price);
+        var was = Number(payload.comparePrice) || 0;
+        var pct = was > now ? Math.round((was - now) / was * 100) + '%' : '';
+        var html = '<strong class="buy-box__price-now">' + window.falak.money(payload.price) + '</strong>';
+        if (pct) {
+            html += ' <del class="buy-box__price-was">' + window.falak.money(payload.comparePrice) + '</del>'
+                + ' <span class="buy-box__discount-pill">' + pct + '</span>';
+        }
+        values.innerHTML = html;
+        if (inline) {
+            inline.textContent = pct;
+            inline.hidden = !pct;
+        }
+    }
+
     if (window.falak) {
         window.falak.event.on('product::options.changed', function (payload) {
             var el = document.querySelector('[data-product-price]');
@@ -896,6 +931,8 @@
             buyNow.forEach(function (btn) {
                 if (btn.dataset.basePrice === undefined) btn.dataset.basePrice = btn.getAttribute('product-price');
             });
+
+            showBuyBoxPrice(payload);
 
             if (payload.price === null || payload.price === undefined) {
                 el.innerHTML = el.dataset.basePrice;
@@ -4141,20 +4178,32 @@
 (function () {
     'use strict';
 
-    document.addEventListener('fetched', function (event) {
-        var host = event.target;
-        if (!host || !host.getAttribute) return;
-
+    function trim(host, products) {
         var exclude = host.getAttribute('data-exclude-product');
-        var products = event.detail && event.detail.products;
-        if (!exclude || !Array.isArray(products)) return;
+        if (!exclude || !Array.isArray(products)) return false;
 
+        var before = products.length;
         for (var i = products.length - 1; i >= 0; i--) {
             if (String(products[i].id) === exclude) products.splice(i, 1);
         }
 
         var max = parseInt(host.getAttribute('data-max-cards') || '', 10);
         if (max > 0 && products.length > max) products.length = max;
+
+        return products.length !== before;
+    }
+
+    document.addEventListener('fetched', function (event) {
+        var host = event.target;
+        if (!host || !host.getAttribute) return;
+
+        trim(host, event.detail && event.detail.products);
+    });
+
+    // On a quick connection the rail can fetch and draw before this file has
+    // run, so its event is already gone: trim what it holds and redraw it.
+    document.querySelectorAll('[data-exclude-product]').forEach(function (host) {
+        if (trim(host, host.products) && typeof host.render === 'function') host.render();
     });
 })();
 
@@ -4365,6 +4414,48 @@
         var moreWrap = catBar.querySelector('[data-cat-more]');
         var moreBtn = catBar.querySelector('[data-cat-more-btn]');
         if (moreWrap && moreBtn) {
+            /* The merchant's limit is a maximum: long names can fill the row
+               sooner, so chips move into "More" until the strip fits. */
+            var catChips = Array.from(catBar.querySelectorAll('[data-cat-item]'));
+            var catGroups = catBar.querySelectorAll('[data-cat-dropdown-group]');
+            var moreCount = catBar.querySelector('[data-cat-more-count]');
+            var chipLimit = Math.min(Number(catBar.getAttribute('data-desktop-limit')) || 7, catChips.length);
+            var wideStrip = window.matchMedia('(min-width: 861px)');
+
+            var showChips = function (visible) {
+                catChips.forEach(function (chip, index) {
+                    chip.classList.toggle('cat-bar__item--overflow', index >= visible);
+                    if (catGroups[index]) catGroups[index].hidden = index < visible;
+                });
+                moreWrap.hidden = visible >= catChips.length;
+                if (moreCount) moreCount.textContent = String(catChips.length - visible);
+            };
+
+            var stripFits = function () {
+                var first = catChips[0].getBoundingClientRect();
+                var last = (moreWrap.hidden ? catChips[catChips.length - 1] : moreWrap).getBoundingClientRect();
+                return Math.max(first.right, last.right) - Math.min(first.left, last.left) <= document.documentElement.clientWidth - 48;
+            };
+
+            var fitChips = function () {
+                var visible = chipLimit;
+                showChips(visible);
+                if (!wideStrip.matches) return;
+                while (visible > 1 && !stripFits()) showChips(--visible);
+            };
+
+            fitChips();
+            window.addEventListener('resize', fitChips);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitChips);
+
+            /* An arrow in "More" folds a category's sub-categories out below it. */
+            catBar.querySelectorAll('[data-cat-dropdown-toggle]').forEach(function (toggle) {
+                toggle.addEventListener('click', function () {
+                    var expanded = toggle.closest('[data-cat-dropdown-group]').classList.toggle('is-expanded');
+                    toggle.setAttribute('aria-expanded', String(expanded));
+                });
+            });
+
             moreBtn.addEventListener('click', function (e) {
                 e.stopPropagation();
                 var open = moreWrap.classList.toggle('is-open');
